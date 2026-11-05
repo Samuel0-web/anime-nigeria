@@ -18,12 +18,12 @@
     font-size: 11px;
     font-weight: $fw-bold;
     letter-spacing: 0.06em;
-    color: $sakura;
+    color: var(--an-accent);
     text-decoration: none;
     transition: color $transition-fast;
 
     &:hover {
-        color: color.adjust($sakura, $lightness: 8%);
+        color: var(--an-accent-hover);
     }
 }
 
@@ -149,17 +149,17 @@
     color: $white-muted;
 
     a {
-        color: $sakura;
+        color: var(--an-accent);
         text-decoration: underline;
         text-underline-offset: 2px;
         transition: color $transition-fast;
 
         &:hover {
-            color: color.adjust($sakura, $lightness: 8%);
+            color: var(--an-accent-hover);
         }
 
         &:focus-visible {
-            outline: 2px solid $sakura;
+            outline: 2px solid var(--an-accent);
             outline-offset: 2px;
         }
     }
@@ -179,7 +179,7 @@
 .akd-post-content__quote {
     margin: 0;
     padding: $space-sm $space-md;
-    border-left: 3px solid $sakura;
+    border-left: 3px solid var(--an-accent);
     background: rgba($white, 0.02);
     border-radius: 0 $radius-md $radius-md 0;
 
@@ -269,11 +269,11 @@
         transition: color $transition-fast;
 
         &:hover {
-            color: $sakura;
+            color: var(--an-accent);
         }
 
         &:focus-visible {
-            outline: 2px solid $sakura;
+            outline: 2px solid var(--an-accent);
             outline-offset: 2px;
         }
     }
@@ -315,13 +315,13 @@
     transition: all $transition-fast;
 
     &:hover {
-        background: $sakura-dim;
-        border-color: rgba($sakura, 0.3);
-        color: $sakura;
+        background: var(--an-accent-dim);
+        border-color: rgba(var(--an-accent-rgb), 0.3);
+        color: var(--an-accent);
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 }
@@ -444,7 +444,7 @@
 
     &:focus {
         outline: none;
-        border-color: rgba($sakura, 0.5);
+        border-color: rgba(var(--an-accent-rgb), 0.5);
         background: rgba($white, 0.04);
     }
 }
@@ -480,21 +480,21 @@
 
 .akd-comment-composer__submit {
     padding: $space-xxs $space-md;
-    background: $sakura-dim;
-    border: 1px solid rgba($sakura, 0.3);
+    background: var(--an-accent-dim);
+    border: 1px solid rgba(var(--an-accent-rgb), 0.3);
     border-radius: $radius-sm;
-    color: $sakura;
+    color: var(--an-accent);
     font-size: $fs-sm;
     font-weight: $fw-semibold;
     cursor: pointer;
     transition: all $transition-fast;
 
     &:hover:not(:disabled) {
-        background: rgba($sakura, 0.22);
+        background: rgba(var(--an-accent-rgb), 0.22);
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 
@@ -520,7 +520,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 }
@@ -567,7 +567,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 
@@ -662,7 +662,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
         border-radius: 2px;
     }
@@ -722,7 +722,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
         border-radius: 2px;
     }
@@ -781,11 +781,11 @@
     transition: color $transition-fast;
 
     &:hover {
-        color: $sakura;
+        color: var(--an-accent);
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
         border-radius: 2px;
     }
@@ -862,10 +862,10 @@
 
     i { font-size: 10px; }
 
-    &:hover { color: $sakura; }
+    &:hover { color: var(--an-accent); }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
         border-radius: 2px;
     }

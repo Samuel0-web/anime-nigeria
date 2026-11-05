@@ -18,7 +18,7 @@
     width: 620px;
     height: 620px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba($sakura, 0.14), transparent 70%);
+    background: radial-gradient(circle, rgba(var(--an-accent-rgb), 0.14), transparent 70%);
     filter: blur(10px);
     pointer-events: none;
     z-index: 0;
@@ -48,7 +48,7 @@
 }
 
 .an-blog-hero__eyebrow {
-    color: $sakura;
+    color: var(--an-accent);
     margin-bottom: $space-md;
 }
 
@@ -85,12 +85,12 @@
     transition: border-color $transition-base, box-shadow $transition-base, transform $transition-base;
 
     &:hover {
-        border-color: rgba($sakura, 0.3);
+        border-color: rgba(var(--an-accent-rgb), 0.3);
     }
 
     &:focus-within {
-        border-color: $sakura;
-        box-shadow: 0 0 0 4px rgba($sakura, 0.16), 0 20px 40px rgba(0, 0, 0, 0.36);
+        border-color: var(--an-accent);
+        box-shadow: 0 0 0 4px rgba(var(--an-accent-rgb), 0.16), 0 20px 40px rgba(0, 0, 0, 0.36);
         transform: translateY(-2px);
     }
 
@@ -108,7 +108,7 @@
     transition: color $transition-fast;
 
     .an-blog-hero__search:focus-within & {
-        color: $sakura;
+        color: var(--an-accent);
     }
 }
 
@@ -141,7 +141,7 @@
     gap: $space-xxs;
     padding: 0.75rem 1.4rem;
     border-radius: $radius-full;
-    background: $sakura;
+    background: var(--an-accent);
     color: $black;
     font-size: $fs-sm;
     font-weight: $fw-bold;
@@ -158,7 +158,7 @@
     &:active { transform: scale(0.97); }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 3px;
     }
 
@@ -176,7 +176,7 @@
     min-height: 1.2em;
     margin-top: $space-sm;
     font-size: $fs-sm;
-    color: $sakura;
+    color: var(--an-accent);
     opacity: 0;
     transition: opacity $transition-base;
 
@@ -220,17 +220,17 @@
 
     &:hover {
         color: $white;
-        border-color: rgba($sakura, 0.35);
+        border-color: rgba(var(--an-accent-rgb), 0.35);
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 
     &[aria-checked="true"] {
         color: $black;
-        background: $sakura;
-        border-color: $sakura;
+        background: var(--an-accent);
+        border-color: var(--an-accent);
     }
 }

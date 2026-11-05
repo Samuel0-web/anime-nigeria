@@ -1,7 +1,7 @@
 <?php
 /** @var array $notifications */
 ?>
-<div class="akd-notify-empty" data-notify-empty<?= empty($notifications) ? '' : ' hidden' ?>>
+<div class="akd-notify-empty" data-notify-empty<?= (empty($notifications) && empty($notifLoadError)) ? '' : ' hidden' ?>>
     <div class="akd-notify-empty__icon" aria-hidden="true">
         <i class="fa-solid fa-bell"></i>
     </div>

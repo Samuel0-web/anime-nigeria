@@ -2,7 +2,7 @@
 <?php if ($majorEvent): ?>
 <section class="akd-dash-banner" aria-labelledby="dash-banner-heading">
     <?php if (!empty($majorEvent['image'])): ?>
-        <span class="akd-dash-banner__image" style="background-image:url('<?= htmlspecialchars(str_replace(' ', '%20', $majorEvent['image'])) ?>');" aria-hidden="true"></span>
+        <span class="akd-dash-banner__image" data-style="background-image:url('<?= htmlspecialchars(str_replace(' ', '%20', $majorEvent['image'])) ?>');" aria-hidden="true"></span>
         <span class="akd-dash-banner__overlay" aria-hidden="true"></span>
     <?php endif; ?>
     <div class="akd-dash-banner__content">

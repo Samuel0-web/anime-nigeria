@@ -150,6 +150,13 @@ class BlogComment {
         return $deleted;
     }
 
+    /** Every persisted comment and reply by this member (rows are hard-deleted, so this is the real count). */
+    public function countByUser(int $userId): int {
+        $stmt = $this->db->prepare('SELECT COUNT(*) FROM blog_comments WHERE user_id = :u');
+        $stmt->execute([':u' => $userId]);
+        return (int) $stmt->fetchColumn();
+    }
+
     // ---- abuse guards --------------------------------------------------------
     public function countRecentByUser(int $userId, int $seconds): int {
         $stmt = $this->db->prepare('SELECT COUNT(*) FROM blog_comments WHERE user_id = :u

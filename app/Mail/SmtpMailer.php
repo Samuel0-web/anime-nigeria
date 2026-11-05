@@ -1,32 +1,83 @@
 <?php
 namespace App\Mail;
-use App\Core\Config;
+
+use App\Core\Logger;
+use App\Services\SystemConfigService;
 use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\PHPMailer;
-use App\Core\Logger;
 use RuntimeException;
 
 class SmtpMailer implements Mailer {
-    private PHPMailer $mail;
+    public const ERROR_CONNECT = 'Could not connect to the SMTP server. Check the host, port and encryption.';
+    public const ERROR_AUTH = 'The SMTP server rejected the username or password.';
 
-    public function __construct() {
+    private const TIMEOUT = 15;
+
+    /**
+     * @param array|null $config Explicit settings (to verify or test proposed values).
+     *                           Null means "the effective configuration", read when a message is sent,
+     *                           so an administrator's change applies to the very next email.
+     */
+    public function __construct(private ?array $config = null) {}
+
+    public function send(string $to, string $subject, #[\SensitiveParameter] string $html, ?string $text = null): bool {
+        try {
+            $mail = $this->build();
+            $mail->addAddress($to);
+            $mail->Subject = $subject;
+            $mail->Body = $html;
+            $mail->AltBody = $text ?? strip_tags($html);
+
+            return $mail->send();
+        } catch (Exception $e) {
+            // Log a fresh exception: a PHPMailer trace can carry the first characters of the
+            // password as a call argument.
+            Logger::error(new RuntimeException('SMTP send failed: ' . $e->getMessage()));
+
+            throw new RuntimeException('Unable to send verification email. Please try again.');
+        }
+    }
+
+    /**
+     * Opens a connection and authenticates, without sending anything.
+     * @throws RuntimeException with a message that is safe to show an administrator.
+     */
+    public function verify(): void {
+        $mail = null;
+
+        try {
+            $mail = $this->build();
+
+            if (!$mail->smtpConnect()) {
+                throw new RuntimeException(self::ERROR_CONNECT);
+            }
+        } catch (Exception $e) {
+            Logger::error(new RuntimeException('SMTP verification failed: ' . $e->getMessage()));
+
+            throw new RuntimeException(
+                stripos($e->getMessage(), 'authenticate') !== false ? self::ERROR_AUTH : self::ERROR_CONNECT
+            );
+        } finally {
+            $mail?->smtpClose();
+        }
+    }
+
+    private function build(): PHPMailer {
+        $config = $this->config ?? SystemConfigService::make()->smtpEffective();
+
         $mail = new PHPMailer(true);
         $mail->isSMTP();
-        $mail->Host = Config::get('MAIL_HOST');
-        $mail->Port = (int) Config::get('MAIL_PORT');
-        
-        if (empty(Config::get('MAIL_HOST')) || empty(Config::get('MAIL_PORT')) ||
-            empty(Config::get('MAIL_FROM_ADDRESS'))) {
-            throw new \RuntimeException('Mail configuration is incomplete.');
-        }
+        $mail->Host = (string) $config['host'];
+        $mail->Port = (int) $config['port'];
+        $mail->Timeout = self::TIMEOUT;
 
-        if (!empty(Config::get('MAIL_USERNAME'))) {
+        if ((string) $config['username'] !== '') {
             $mail->SMTPAuth = true;
-            $mail->Username = Config::get('MAIL_USERNAME');
-            $mail->Password = Config::get('MAIL_PASSWORD');
+            $mail->Username = (string) $config['username'];
+            $mail->Password = (string) $config['password'];
         }
 
-        $mail->SMTPSecure = match (Config::get('MAIL_ENCRYPTION')) {
+        $mail->SMTPSecure = match ($config['encryption']) {
             'tls' => PHPMailer::ENCRYPTION_STARTTLS,
             'ssl' => PHPMailer::ENCRYPTION_SMTPS,
             default => false,
@@ -34,32 +85,9 @@ class SmtpMailer implements Mailer {
 
         $mail->CharSet = 'UTF-8';
         $mail->Encoding = 'base64';
-        $mail->setFrom(Config::get('MAIL_FROM_ADDRESS'), Config::get('MAIL_FROM_NAME'));
+        $mail->setFrom((string) $config['from_address'], (string) $config['from_name']);
         $mail->isHTML(true);
 
-        if (Config::bool('APP_DEBUG')) {
-            $mail->SMTPDebug = 0;
-            $mail->Debugoutput = 'html';
-        }
-
-        $this->mail = $mail;
-    }
-
-    public function send(string $to, string $subject, string $html, ?string $text = null): bool {
-        try {
-            $this->mail->clearAddresses();
-            $this->mail->clearAttachments();
-            $this->mail->addAddress($to);
-            $this->mail->Subject = $subject;
-            $this->mail->Body = $html;
-            $this->mail->AltBody = $text ?? strip_tags($html);
-            return $this->mail->send();
-        } catch (Exception $e) {
-            Logger::error($e);
-
-            throw new RuntimeException('Unable to send verification email. Please try again.',
-                0, $e
-            );
-        }
+        return $mail;
     }
 }

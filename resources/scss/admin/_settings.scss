@@ -1,0 +1,126 @@
+@use '../tokens' as *;
+@use 'frame' as frame;
+@use 'profile' as profile;
+
+// Shared modals, dialogs and Settings rows build buttons with the member classes (.akd-btn...).
+// In the admin bundle those classes are mapped onto the admin button styles. The member bundle
+// never loads this file.
+.akd-btn,
+.akd-btn--secondary {
+    @extend .akd-admin-btn;
+}
+
+.akd-btn--primary {
+    @extend .akd-admin-btn--primary;
+}
+
+.akd-btn--danger {
+    @extend .akd-admin-btn--danger;
+}
+
+// Admin Settings reuses the Profile page's section layout (.akd-admin-section) and the
+// shared row and modal styles from member/_settings.scss. Only the list framing is new.
+.akd-admin-settings__list {
+    min-width: 0;
+    border-block: 1px solid $admin-border;
+
+    .akd-settings-row { padding: $space-sm 0; }
+}
+
+// The page header already draws a hairline, so the first section doesn't need its own.
+.akd-admin-settings > .akd-admin-section:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+// -----------------------------------------------------------------------------
+// System Configuration (admin only)
+// -----------------------------------------------------------------------------
+.akd-admin-settings__divider {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-xxs $space-sm;
+    margin-top: $space-lg;
+    font-family: $font-mono;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $white-faint;
+
+    span:last-child { color: var(--an-accent); }
+}
+
+.akd-admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: $space-xs;
+    padding: 4px 10px 4px 8px;
+    border: 1px solid $admin-border-strong;
+    border-radius: $radius-full;
+    background-color: rgba($white, 0.04);
+    color: $white-muted;
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+
+    &__dot {
+        width: 7px;
+        height: 7px;
+        border-radius: $radius-full;
+        background-color: $white-faint;
+    }
+
+    &[data-state='ok'] {
+        color: $accent-teal;
+        background-color: $accent-teal-dim;
+        border-color: rgba($accent-teal, 0.3);
+
+        .akd-admin-status__dot { background-color: $accent-teal; }
+    }
+
+    &[data-state='warn'] {
+        color: $gold;
+        background-color: $gold-dim;
+        border-color: rgba($gold, 0.3);
+
+        .akd-admin-status__dot { background-color: $gold; }
+    }
+
+    &[data-state='error'] {
+        color: $accent-crimson;
+        background-color: $accent-crimson-dim;
+        border-color: rgba($accent-crimson, 0.3);
+
+        .akd-admin-status__dot { background-color: $accent-crimson; }
+    }
+}
+
+.akd-admin-form__alert {
+    padding: 0.625rem 0.875rem;
+    border: 1px solid rgba($accent-crimson, 0.3);
+    border-radius: $radius-md;
+    background-color: $accent-crimson-dim;
+    color: $white;
+    font-size: $fs-sm;
+    line-height: $lh-snug;
+}
+
+.akd-admin-field__input--textarea {
+    height: auto;
+    min-height: 7rem;
+    padding: 0.75rem 0.875rem;
+    line-height: $lh-normal;
+    resize: vertical;
+}
+
+.akd-admin-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-sm;
+    padding: $space-xs 0;
+
+    .akd-admin-field__hint { margin: 2px 0 0; }
+}

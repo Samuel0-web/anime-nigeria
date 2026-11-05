@@ -125,7 +125,7 @@ body {
         min-width: 17px;
         padding: 0 4px;
         border-radius: $radius-full;
-        background-color: $sakura;
+        background-color: var(--an-accent);
         color: $black;
         font-size: 10px;
         font-weight: $fw-bold;
@@ -674,7 +674,7 @@ body {
         min-width: 18px;
         padding: 0 6px;
         border-radius: $radius-full;
-        background-color: $sakura;
+        background-color: var(--an-accent);
         color: $black;
         font-size: 10px;
         font-weight: $fw-bold;
@@ -706,8 +706,8 @@ body {
     // Active route (any depth)
     &__item--active > &__link,
     &__item--active > &__row > &__link {
-        background-color: $sakura-dim;
-        color: $sakura;
+        background-color: var(--an-accent-dim);
+        color: var(--an-accent);
 
         .akd-admin-nav__dot { opacity: 1; }
     }
@@ -717,7 +717,7 @@ body {
 
     &__item--branch > &__row &__icon,
     &__item--branch > &__row &__dot {
-        color: $sakura;
+        color: var(--an-accent);
         opacity: 1;
     }
 

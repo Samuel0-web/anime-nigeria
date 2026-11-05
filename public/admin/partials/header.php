@@ -52,13 +52,42 @@ $avatarSeed = ($user['username'] ?? '') !== '' ? $user['username'] : ($user['ful
 $avatarColor = Avatar::color((string) $avatarSeed);
 $csrfToken = Csrf::token();
 
-// Pages may define $adminNotifications before including this header:
-// [['title' => '...', 'time' => '5m', 'url' => '/admin/...', 'unread' => true], ...]
-$adminNotifications ??= [];
-$adminNotifUnread = count(array_filter(
-    $adminNotifications,
-    static fn ($n) => !empty($n['unread'])
-));
+$userTimezone = \App\Services\PreferencesService::DEFAULT_TIMEZONE;
+
+try {
+    $userTimezone = \App\Services\PreferencesService::make()->timezone((int) $user['id']);
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
+}
+
+// ---- Notifications (this account only; admins and moderators share the system) ----
+// The full /admin/notifications page sets $openNotificationsPage = true before including
+// this header: the boundary capture, first-batch read and mark-read happen here, BEFORE
+// the badge count is read, and the page takes the result from $notifOpened.
+$adminNotifications = [];
+$adminNotifUnread = 0;
+$adminNotifUnreadAt = 0;
+$notifOpened = null;
+
+try {
+    $notifService = \App\Services\NotificationService::make();
+
+    if (!empty($openNotificationsPage)) {
+        $notifOpened = $notifService->openPage((int) $user['id']);
+    }
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
+}
+
+try {
+    $notifService ??= \App\Services\NotificationService::make();
+    $adminNotifUnread = $notifService->unreadCount((int) $user['id']);
+    $adminNotifications = $notifService->recent((int) $user['id'], 5);
+    // Stamped AFTER the count: the live stream ignores events computed earlier.
+    $adminNotifUnreadAt = (int) round(microtime(true) * 1000);
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
+}
 
 // Navigation structure. Same shape as the member side: 'label', 'icon',
 // 'url' (null for pure parents), 'children' (any depth), optional 'badge'.
@@ -102,6 +131,12 @@ $navGroups = [
         ],
         ['label' => 'Announcements', 'icon' => 'fa-solid fa-bullhorn', 'url' => '/admin/announcements'],
         ['label' => 'Blog', 'icon' => 'fa-solid fa-blog', 'url' => '/admin/blog'],
+        ...(($user['role'] ?? '') === 'admin'
+            ? [
+                ['label' => 'Help Centre', 'icon' => 'fa-solid fa-circle-question', 'url' => '/admin/help'],
+                ['label' => 'Bug Reports', 'icon' => 'fa-solid fa-bug', 'url' => '/admin/bug-reports'],
+            ]
+            : []),
         [
             'label' => 'Awards',
             'icon' => 'fa-solid fa-trophy',
@@ -114,6 +149,9 @@ $navGroups = [
     ],
     'System' => [
         ['label' => 'Settings', 'icon' => 'fa-solid fa-cog', 'url' => '/admin/settings'],
+        ...(($user['role'] ?? '') === 'admin'
+            ? [['label' => 'Audit Logs', 'icon' => 'fa-solid fa-clipboard-list', 'url' => '/admin/audit-logs']]
+            : []),
     ],
 ];
 
@@ -258,17 +296,16 @@ if (!function_exists('akd_admin_render_nav_items')) {
 // Avatar markup shared by the topbar, the account menu and the mobile sidebar.
 // Keeps the data-user-avatar* hooks the member profile code updates.
 if (!function_exists('akd_admin_render_avatar')) {
-    function akd_admin_render_avatar(array $user, string $initials, string $color, string $modifier = ''): void
-    {
+    function akd_admin_render_avatar(array $user, string $initials, string $color, string $modifier = ''): void {
         $hasAvatar = !empty($user['avatar']);
         ?>
         <span class="akd-admin-avatar<?= $modifier !== '' ? ' ' . htmlspecialchars($modifier) : '' ?>" data-user-avatar-container>
             <img data-user-avatar class="akd-admin-avatar__img"
                 src="<?= htmlspecialchars($user['avatar'] ?? '') ?>" alt=""
-                <?= $hasAvatar ? '' : 'style="display:none"' ?>
+                <?= $hasAvatar ? '' : 'data-style="display:none"' ?>
             >
             <span data-user-avatar-initials class="akd-admin-avatar__initials"
-                style="<?= $hasAvatar ? 'display:none;' : 'display:flex;' ?> background-color: <?= htmlspecialchars($color) ?>;"
+                data-style="<?= $hasAvatar ? 'display:none;' : 'display:flex;' ?> background-color: <?= htmlspecialchars($color) ?>;"
             ><?= htmlspecialchars($initials) ?></span>
         </span>
         <?php
@@ -286,6 +323,7 @@ if (!function_exists('akd_admin_render_avatar')) {
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
     <meta name="theme-color" content="#09090b">
     <meta name="csrf-token" content="<?= htmlspecialchars($csrfToken) ?>">
+    <meta name="user-timezone" content="<?= htmlspecialchars($userTimezone) ?>">
     <meta name="robots" content="noindex, nofollow">
 
     <link rel="icon" type="image/png" sizes="192x192" href="/uploads/logos/upscalemedia-transformed (1).png">
@@ -304,6 +342,17 @@ if (!function_exists('akd_admin_render_avatar')) {
         })();
     </script>
 
+    <script<?= \App\Security\Nonce::attr() ?>>
+    (function () {
+        try {
+            var accent = localStorage.getItem('anime-nigeria:accent');
+            if (accent === 'emerald') accent = 'lime';
+            if (accent === 'rose') accent = 'orange';
+            if (typeof accent === 'string') document.documentElement.setAttribute('data-an-accent', accent);
+        } catch (e) {}
+    })();
+</script>
+
     <?php vite('admin'); ?>
 
     <?php if (vite_is_dev()): ?>
@@ -316,187 +365,184 @@ if (!function_exists('akd_admin_render_avatar')) {
         </script>
     <?php endif; ?>
 </head>
-<body>
-<div class="preloader" id="preloader">
-    <svg class="preloader__wheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-            <linearGradient id="wheel-grad" x1="10%" y1="10%" x2="90%" y2="90%">
-                <stop offset="0%" stop-color="#937C49" />
-                <stop offset="50%" stop-color="#C5B173" />
-                <stop offset="100%" stop-color="#A59152" />
-            </linearGradient>
-            <linearGradient id="rim-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#8A7B4B" />
-                <stop offset="100%" stop-color="#5C502A" />
-            </linearGradient>
-        </defs>
+<body data-admin-page="<?= htmlspecialchars($page_key ?? 'dashboard', ENT_QUOTES, 'UTF-8') ?>">
+    <div class="preloader" id="preloader">
+        <svg class="preloader__wheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <linearGradient id="wheel-grad" x1="10%" y1="10%" x2="90%" y2="90%">
+                    <stop offset="0%" stop-color="#937C49" />
+                    <stop offset="50%" stop-color="#C5B173" />
+                    <stop offset="100%" stop-color="#A59152" />
+                </linearGradient>
+                <linearGradient id="rim-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8A7B4B" />
+                    <stop offset="100%" stop-color="#5C502A" />
+                </linearGradient>
+            </defs>
 
-        <g stroke="url(#rim-grad)" fill="url(#rim-grad)" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="50" cy="50" r="28" fill="none" stroke-width="6.5" />
-            <path d="M50 12 L50 88 M12 50 L88 50 M23.13 23.13 L76.87 76.87 M23.13 76.87 L76.87 23.13" stroke-width="5.5" />
-            <circle cx="50" cy="12" r="6" stroke="none" />
-            <circle cx="50" cy="88" r="6" stroke="none" />
-            <circle cx="12" cy="50" r="6" stroke="none" />
-            <circle cx="88" cy="50" r="6" stroke="none" />
-            <circle cx="23.13" cy="23.13" r="6" stroke="none" />
-            <circle cx="76.87" cy="76.87" r="6" stroke="none" />
-            <circle cx="23.13" cy="76.87" r="6" stroke="none" />
-            <circle cx="76.87" cy="23.13" r="6" stroke="none" />
-        </g>
+            <g stroke="url(#rim-grad)" fill="url(#rim-grad)" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="50" cy="50" r="28" fill="none" stroke-width="6.5" />
+                <path d="M50 12 L50 88 M12 50 L88 50 M23.13 23.13 L76.87 76.87 M23.13 76.87 L76.87 23.13" stroke-width="5.5" />
+                <circle cx="50" cy="12" r="6" stroke="none" />
+                <circle cx="50" cy="88" r="6" stroke="none" />
+                <circle cx="12" cy="50" r="6" stroke="none" />
+                <circle cx="88" cy="50" r="6" stroke="none" />
+                <circle cx="23.13" cy="23.13" r="6" stroke="none" />
+                <circle cx="76.87" cy="76.87" r="6" stroke="none" />
+                <circle cx="23.13" cy="76.87" r="6" stroke="none" />
+                <circle cx="76.87" cy="23.13" r="6" stroke="none" />
+            </g>
 
-        <g stroke="url(#wheel-grad)" fill="url(#wheel-grad)" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="50" cy="50" r="28" fill="none" stroke-width="4.5" />
-            <path d="M50 12 L50 88 M12 50 L88 50 M23.13 23.13 L76.87 76.87 M23.13 76.87 L76.87 23.13" stroke-width="3.5" />
-            <circle cx="50" cy="12" r="5" stroke="none" />
-            <circle cx="50" cy="88" r="5" stroke="none" />
-            <circle cx="12" cy="50" r="5" stroke="none" />
-            <circle cx="88" cy="50" r="5" stroke="none" />
-            <circle cx="23.13" cy="23.13" r="5" stroke="none" />
-            <circle cx="76.87" cy="76.87" r="5" stroke="none" />
-            <circle cx="23.13" cy="76.87" r="5" stroke="none" />
-            <circle cx="76.87" cy="23.13" r="5" stroke="none" />
-        </g>
-    </svg>
-</div>
+            <g stroke="url(#wheel-grad)" fill="url(#wheel-grad)" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="50" cy="50" r="28" fill="none" stroke-width="4.5" />
+                <path d="M50 12 L50 88 M12 50 L88 50 M23.13 23.13 L76.87 76.87 M23.13 76.87 L76.87 23.13" stroke-width="3.5" />
+                <circle cx="50" cy="12" r="5" stroke="none" />
+                <circle cx="50" cy="88" r="5" stroke="none" />
+                <circle cx="12" cy="50" r="5" stroke="none" />
+                <circle cx="88" cy="50" r="5" stroke="none" />
+                <circle cx="23.13" cy="23.13" r="5" stroke="none" />
+                <circle cx="76.87" cy="76.87" r="5" stroke="none" />
+                <circle cx="23.13" cy="76.87" r="5" stroke="none" />
+                <circle cx="76.87" cy="23.13" r="5" stroke="none" />
+            </g>
+        </svg>
+    </div>
 
-<div class="akd-layout" id="akdLayout">
+    <div class="akd-layout" id="akdLayout">
 
-    <!-- Top bar: full width, global controls only -->
-    <header class="akd-admin-topbar">
-        <div class="akd-admin-topbar__start">
-            <button type="button" class="akd-admin-icon-btn" id="sidebarToggle"
-                aria-controls="akdSidebar" aria-expanded="true" aria-label="Hide sidebar"
-            >
-                <i class="fas fa-bars akd-admin-icon-btn__glyph akd-admin-icon-btn__glyph--mobile" aria-hidden="true"></i>
-                <i class="bi bi-layout-sidebar-inset akd-admin-icon-btn__glyph akd-admin-icon-btn__glyph--desktop akd-admin-icon-btn__glyph--expanded" aria-hidden="true"></i>
-                <i class="bi bi-layout-sidebar-inset-reverse akd-admin-icon-btn__glyph akd-admin-icon-btn__glyph--desktop akd-admin-icon-btn__glyph--collapsed" aria-hidden="true"></i>
-            </button>
-
-            <a href="/home" class="akd-admin-topbar__brand" aria-label="Anime Nigeria Admin">
-                <img src="/uploads/logos/Landscape-Anime-Nigeria-Logo.png" alt="Anime Nigeria" class="akd-admin-topbar__logo">
-            </a>
-        </div>
-
-        <div class="akd-admin-topbar__end">
-            <div class="akd-admin-menu" data-admin-menu>
-                <button type="button" class="akd-admin-icon-btn"
-                    data-admin-menu-trigger aria-haspopup="true" aria-expanded="false"
-                    aria-controls="adminNotifPanel"
-                    aria-label="Notifications<?= $adminNotifUnread > 0 ? ', ' . $adminNotifUnread . ' unread' : '' ?>"
+        <!-- Top bar: full width, global controls only -->
+        <header class="akd-admin-topbar">
+            <div class="akd-admin-topbar__start">
+                <button type="button" class="akd-admin-icon-btn" id="sidebarToggle"
+                    aria-controls="akdSidebar" aria-expanded="true" aria-label="Hide sidebar"
                 >
-                    <i class="fas fa-bell" aria-hidden="true"></i>
-                    <?php if ($adminNotifUnread > 0): ?>
-                        <span class="akd-admin-icon-btn__badge"><?= $adminNotifUnread > 9 ? '9+' : $adminNotifUnread ?></span>
-                    <?php endif; ?>
+                    <i class="fas fa-bars akd-admin-icon-btn__glyph akd-admin-icon-btn__glyph--mobile" aria-hidden="true"></i>
+                    <i class="bi bi-layout-sidebar-inset akd-admin-icon-btn__glyph akd-admin-icon-btn__glyph--desktop akd-admin-icon-btn__glyph--expanded" aria-hidden="true"></i>
+                    <i class="bi bi-layout-sidebar-inset-reverse akd-admin-icon-btn__glyph akd-admin-icon-btn__glyph--desktop akd-admin-icon-btn__glyph--collapsed" aria-hidden="true"></i>
                 </button>
 
-                <div class="akd-admin-menu__panel" id="adminNotifPanel" data-admin-menu-panel>
-                    <div class="akd-admin-menu__head">Notifications</div>
+                <a href="/home" class="akd-admin-topbar__brand" aria-label="Anime Nigeria Admin">
+                    <img src="/uploads/logos/Landscape-Anime-Nigeria-Logo.png" alt="Anime Nigeria" class="akd-admin-topbar__logo">
+                </a>
+            </div>
 
-                    <?php if (empty($adminNotifications)): ?>
-                        <p class="akd-admin-menu__empty">No notifications yet</p>
-                    <?php else: ?>
-                        <ul class="akd-admin-menu__list">
-                            <?php foreach ($adminNotifications as $notif): ?>
-                                <?php $notifTag = !empty($notif['url']) ? 'a' : 'div'; ?>
-                                <li>
-                                    <<?= $notifTag ?>
-                                        class="akd-admin-menu__notif<?= !empty($notif['unread']) ? ' akd-admin-menu__notif--unread' : '' ?>"
-                                        <?= $notifTag === 'a' ? 'href="' . htmlspecialchars($notif['url']) . '"' : '' ?>
-                                    >
-                                        <span class="akd-admin-menu__notif-title"><?= htmlspecialchars($notif['title'] ?? '') ?></span>
-                                        <span class="akd-admin-menu__notif-time"><?= htmlspecialchars($notif['time'] ?? '') ?></span>
-                                    </<?= $notifTag ?>>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    <?php endif; ?>
+            <div class="akd-admin-topbar__end">
+                <div class="akd-admin-menu" data-admin-menu data-admin-notif
+                    data-unread-at="<?= (int) $adminNotifUnreadAt ?>" data-unread-count="<?= (int) $adminNotifUnread ?>"
+                >
+                    <button type="button" class="akd-admin-icon-btn"
+                        data-admin-menu-trigger data-admin-notif-trigger aria-haspopup="true" aria-expanded="false"
+                        aria-controls="adminNotifPanel"
+                        aria-label="Notifications<?= $adminNotifUnread > 0 ? ', ' . $adminNotifUnread . ' unread' : '' ?>"
+                    >
+                        <i class="fas fa-bell" aria-hidden="true"></i>
+                        <?php if ($adminNotifUnread > 0): ?>
+                            <span class="akd-admin-icon-btn__badge"><?= $adminNotifUnread > 9 ? '9+' : $adminNotifUnread ?></span>
+                        <?php endif; ?>
+                    </button>
+
+                    <div class="akd-admin-menu__panel" id="adminNotifPanel" data-admin-menu-panel>
+                        <div class="akd-admin-menu__head">Notifications</div>
+
+                        <div data-admin-notif-body>
+                            <?php if (empty($adminNotifications)): ?>
+                                <p class="akd-admin-menu__empty">No notifications yet</p>
+                            <?php else: ?>
+                                <ul class="akd-admin-menu__list">
+                                    <?php foreach ($adminNotifications as $notif): ?>
+                                        <?php require __DIR__ . '/notifications/menu-item.php'; ?>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
+                        </div>
+
+                        <a href="/admin/notifications" class="akd-admin-menu__footer-link">View all notifications</a>
+                    </div>
+                </div>
+
+                <!-- Account menu: desktop only. On mobile the account lives at the bottom of the sidebar. -->
+                <div class="akd-admin-menu akd-admin-menu--account" data-admin-menu>
+                    <button type="button" class="akd-admin-topbar__avatar-btn"
+                        data-admin-menu-trigger aria-haspopup="true" aria-expanded="false"
+                        aria-controls="adminAccountPanel" aria-label="Account menu"
+                    >
+                        <?php akd_admin_render_avatar($user, $userInitials, $avatarColor); ?>
+                    </button>
+
+                    <div class="akd-admin-menu__panel akd-admin-menu__panel--narrow" id="adminAccountPanel" data-admin-menu-panel>
+                        <div class="akd-admin-menu__identity">
+                            <span class="akd-admin-menu__identity-name" data-user-fullname><?= htmlspecialchars($user['fullname'] ?? 'User') ?></span>
+                            <span class="akd-admin-menu__identity-handle" data-user-username>@<?= htmlspecialchars($user['username'] ?? 'admin') ?></span>
+                        </div>
+
+                        <div class="akd-admin-menu__divider"></div>
+
+                        <a href="/admin/profile" class="akd-admin-menu__item">
+                            <i class="fas fa-user" aria-hidden="true"></i> View Profile
+                        </a>
+
+                        <div class="akd-admin-menu__divider"></div>
+
+                        <form action="/logout" method="POST" class="akd-admin-menu__logout-form" data-logout-form>
+                            <input type="hidden" name="_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                            <button type="submit" class="akd-admin-menu__item akd-admin-menu__item--danger">
+                                <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sign Out
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile overlay (dims the page during a partial swipe) -->
+        <div class="akd-admin-overlay" id="akdOverlay"></div>
+
+        <!-- Sidebar: underneath the topbar on desktop, full-screen on mobile -->
+        <nav class="akd-admin-sidebar" id="akdSidebar" data-user-id="<?= (int) $user['id'] ?>" aria-label="Admin navigation">
+            <div class="akd-admin-sidebar__mobile-head">
+                <a href="/home" class="akd-admin-sidebar__brand" aria-label="Anime Nigeria Admin">
+                    <img src="/uploads/logos/Landscape-Anime-Nigeria-Logo.png" alt="Anime Nigeria" class="akd-admin-topbar__logo">
+                </a>
+
+                <button type="button" class="akd-admin-icon-btn" id="sidebarClose" aria-label="Close menu">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="akd-admin-sidebar__scroll">
+                <div class="akd-admin-nav">
+                    <?php foreach ($navGroups as $groupName => $items): ?>
+                        <div class="akd-admin-nav__group">
+                            <div class="akd-admin-nav__group-label"><?= htmlspecialchars($groupName) ?></div>
+                            <ul class="akd-admin-nav__list">
+                                <?php akd_admin_render_nav_items($items, $currentPath); ?>
+                            </ul>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
             </div>
 
-            <!-- Account menu: desktop only. On mobile the account lives at the bottom of the sidebar. -->
-            <div class="akd-admin-menu akd-admin-menu--account" data-admin-menu>
-                <button type="button" class="akd-admin-topbar__avatar-btn"
-                    data-admin-menu-trigger aria-haspopup="true" aria-expanded="false"
-                    aria-controls="adminAccountPanel" aria-label="Account menu"
-                >
-                    <?php akd_admin_render_avatar($user, $userInitials, $avatarColor); ?>
-                </button>
+            <div class="akd-admin-sidebar__account">
+                <a href="/admin/profile" class="akd-admin-sidebar__account-link">
+                    <?php akd_admin_render_avatar($user, $userInitials, $avatarColor, 'akd-admin-avatar--md'); ?>
 
-                <div class="akd-admin-menu__panel akd-admin-menu__panel--narrow" id="adminAccountPanel" data-admin-menu-panel>
-                    <div class="akd-admin-menu__identity">
-                        <span class="akd-admin-menu__identity-name" data-user-fullname><?= htmlspecialchars($user['fullname'] ?? 'User') ?></span>
-                        <span class="akd-admin-menu__identity-handle" data-user-username>@<?= htmlspecialchars($user['username'] ?? 'admin') ?></span>
+                    <div class="akd-admin-sidebar__account-info">
+                        <span class="akd-admin-sidebar__account-name" data-user-fullname><?= htmlspecialchars($user['fullname'] ?? 'User') ?></span>
+                        <span class="akd-admin-sidebar__account-handle" data-user-username>@<?= htmlspecialchars($user['username'] ?? 'admin') ?></span>
                     </div>
+                </a>
 
-                    <div class="akd-admin-menu__divider"></div>
-
-                    <a href="/admin/profile" class="akd-admin-menu__item">
-                        <i class="fas fa-user" aria-hidden="true"></i> View Profile
-                    </a>
-
-                    <div class="akd-admin-menu__divider"></div>
-
-                    <form action="/logout" method="POST" class="akd-admin-menu__logout-form" data-logout-form>
+                <div class="akd-admin-sidebar__account-actions">
+                    <form action="/logout" method="POST" class="akd-admin-sidebar__account-form" data-logout-form>
                         <input type="hidden" name="_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-                        <button type="submit" class="akd-admin-menu__item akd-admin-menu__item--danger">
-                            <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sign Out
+                        <button type="submit" class="akd-admin-icon-btn" aria-label="Sign out">
+                            <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
                         </button>
                     </form>
                 </div>
             </div>
-        </div>
-    </header>
+        </nav>
 
-    <!-- Mobile overlay (dims the page during a partial swipe) -->
-    <div class="akd-admin-overlay" id="akdOverlay"></div>
-
-    <!-- Sidebar: underneath the topbar on desktop, full-screen on mobile -->
-    <nav class="akd-admin-sidebar" id="akdSidebar" data-user-id="<?= (int) $user['id'] ?>" aria-label="Admin navigation">
-        <div class="akd-admin-sidebar__mobile-head">
-            <a href="/home" class="akd-admin-sidebar__brand" aria-label="Anime Nigeria Admin">
-                <img src="/uploads/logos/Landscape-Anime-Nigeria-Logo.png" alt="Anime Nigeria" class="akd-admin-topbar__logo">
-            </a>
-
-            <button type="button" class="akd-admin-icon-btn" id="sidebarClose" aria-label="Close menu">
-                <i class="fas fa-xmark" aria-hidden="true"></i>
-            </button>
-        </div>
-
-        <div class="akd-admin-sidebar__scroll">
-            <div class="akd-admin-nav">
-                <?php foreach ($navGroups as $groupName => $items): ?>
-                    <div class="akd-admin-nav__group">
-                        <div class="akd-admin-nav__group-label"><?= htmlspecialchars($groupName) ?></div>
-                        <ul class="akd-admin-nav__list">
-                            <?php akd_admin_render_nav_items($items, $currentPath); ?>
-                        </ul>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-
-        <div class="akd-admin-sidebar__account">
-            <a href="/admin/profile" class="akd-admin-sidebar__account-link">
-                <?php akd_admin_render_avatar($user, $userInitials, $avatarColor, 'akd-admin-avatar--md'); ?>
-
-                <div class="akd-admin-sidebar__account-info">
-                    <span class="akd-admin-sidebar__account-name" data-user-fullname><?= htmlspecialchars($user['fullname'] ?? 'User') ?></span>
-                    <span class="akd-admin-sidebar__account-handle" data-user-username>@<?= htmlspecialchars($user['username'] ?? 'admin') ?></span>
-                </div>
-            </a>
-
-            <div class="akd-admin-sidebar__account-actions">
-                <form action="/logout" method="POST" class="akd-admin-sidebar__account-form" data-logout-form>
-                    <input type="hidden" name="_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-                    <button type="submit" class="akd-admin-icon-btn" aria-label="Sign out">
-                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Pinned corner mask: cuts the large top-left radius out of .akd-content -->
-    <div class="akd-admin-corner" aria-hidden="true"></div>
-</div>
+        <!-- Pinned corner mask: cuts the large top-left radius out of .akd-content -->
+        <div class="akd-admin-corner" aria-hidden="true"></div>
+    </div>

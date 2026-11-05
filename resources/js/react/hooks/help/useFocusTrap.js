@@ -13,7 +13,6 @@ export default function useFocusTrap(containerRef, active) {
 
     useEffect(() => {
         if (!active) return undefined;
-
         previouslyFocused.current = document.activeElement;
         const container = containerRef.current;
 
@@ -21,6 +20,7 @@ export default function useFocusTrap(containerRef, active) {
             const focusable = container?.querySelectorAll(FOCUSABLE_SELECTOR);
             focusable?.[0]?.focus();
         };
+
         const frame = requestAnimationFrame(focusFirst);
 
         const handleKeyDown = (event) => {
@@ -31,7 +31,6 @@ export default function useFocusTrap(containerRef, active) {
             ).filter((el) => el.offsetParent !== null);
 
             if (focusable.length === 0) return;
-
             const first = focusable[0];
             const last = focusable[focusable.length - 1];
 

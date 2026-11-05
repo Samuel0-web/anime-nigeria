@@ -82,14 +82,14 @@
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 
     &.is-active {
-        background: $sakura-dim;
-        border-color: rgba($sakura, 0.4);
-        color: $sakura;
+        background: var(--an-accent-dim);
+        border-color: rgba(var(--an-accent-rgb), 0.4);
+        color: var(--an-accent);
         font-weight: $fw-semibold;
     }
 }
@@ -126,7 +126,7 @@
     transition: transform $transition-base, width $transition-base, opacity $transition-fast;
 
     &:focus-within {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 
@@ -344,7 +344,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid $sakura;
+            outline: 2px solid var(--an-accent);
             outline-offset: 2px;
         }
     }

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../bootstrap.php';
 use App\Http\Middleware\VerifyCsrf;
+use App\Http\Middleware\MaintenanceMode;
 /*
 |--------------------------------------------------------------------------
 | Current URI
@@ -67,6 +68,11 @@ if ($apiIndex !== false) {
 
     $directory = array_slice($pathSegments, 0, $apiIndex);
     $endpoint  = array_slice($pathSegments, $apiIndex + 1);
+
+    // Member APIs respect maintenance mode. Admin, auth and public APIs never do.
+    if (($directory[0] ?? '') === 'member') {
+        MaintenanceMode::enforce($auth, 'api');
+    }
 
     /*
     |--------------------------------------------------------------------------
@@ -159,6 +165,10 @@ $streamIndex = array_search('stream', $pathSegments, true);
 if ($streamIndex !== false) {
     $directory = array_slice($pathSegments, 0, $streamIndex);
     $endpoint = array_slice($pathSegments, $streamIndex + 1);
+
+    if (($directory[0] ?? '') === 'member') {
+        MaintenanceMode::enforce($auth, 'stream');
+    }
 
     if (empty($endpoint)) {
         http_response_code(404);
@@ -274,8 +284,13 @@ $routes = [
 
     '/home'                                  => 'admin/index.php',
     '/admin/profile'                         => 'admin/profile.php',
+    '/admin/notifications'                   => 'admin/notifications.php',
     '/admin/announcements'                   => 'admin/announcements.php',
     '/admin/blog'                            => 'admin/blog.php',
+    '/admin/help'                            => 'admin/help.php',
+    '/admin/bug-reports'                     => 'admin/bug-reports.php',
+    '/admin/settings'                        => 'admin/settings.php',
+    '/admin/audit-logs'                      => 'admin/audit-logs.php',
 ];
 
 /*
@@ -308,6 +323,11 @@ foreach ($routes as $route => $file) {
             continue;
         }
 
+        // Every page file under member/ is the member area (this includes /dashboard).
+        if (str_starts_with($file, 'member/')) {
+            MaintenanceMode::enforce($auth, 'page');
+        }
+
         // Make route parameters available to the page
         foreach ($parameterNames as $index => $name) {
             ${$name} = urldecode($matches[$index]);
@@ -331,6 +351,10 @@ http_response_code(404);
  * requested URI belongs to.
  */
 $firstSegment = $pathSegments[0] ?? '';
+
+if ($firstSegment === 'member') {
+    MaintenanceMode::enforce($auth, 'page');
+}
 
 switch ($firstSegment) {
     case 'member':

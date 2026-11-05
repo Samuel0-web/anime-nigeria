@@ -1,0 +1,52 @@
+@use '../tokens' as *;
+
+// Six digit boxes that read as one continuous field.
+.akd-otp--joined {
+    gap: 0;
+
+    .akd-otp__box {
+        width: 3rem;
+        height: 3.5rem;
+        margin-left: -1px;
+        border-radius: 0;
+
+        &:first-child {
+            margin-left: 0;
+            border-radius: $radius-sm 0 0 $radius-sm;
+        }
+
+        &:last-child { border-radius: 0 $radius-sm $radius-sm 0; }
+
+        &:focus,
+        &[aria-invalid='true'] {
+            position: relative;
+            z-index: 1;
+        }
+
+        &:disabled { opacity: 0.5; }
+    }
+}
+
+@media (max-width: $bp-sm) {
+    .akd-otp--joined .akd-otp__box {
+        width: 2.5rem;
+        height: 3rem;
+    }
+}
+
+.akd-stepup {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+
+    .akd-otp { margin-block: $space-xxs; }
+}
+
+.akd-stepup__meta {
+    margin: 0;
+    color: $white-faint;
+    font-size: $fs-xs;
+    text-align: center;
+}
+
+.akd-modal--stepup .akd-delete-confirm__error { text-align: center; }

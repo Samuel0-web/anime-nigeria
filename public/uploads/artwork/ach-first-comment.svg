@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#E8A3B3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Comment Bubble -->
+  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+  <!-- Number "1" inside -->
+  <path d="M10.5 11l2-1.5v6.5" />
+  <path d="M10.5 16h4" />
+</svg>

@@ -20,8 +20,9 @@ class Headers {
         // CSP nonce for this request
         $nonce = Nonce::get();
 
-        // Prevent MIME sniffing
-        header('X-Content-Type-Options: nosniff');
+        // Production: no 'unsafe-inline'. Dev: Vite injects <style> tags at runtime.
+        $styleSrc = $isDev ? "'self' 'unsafe-inline' " . $viteHttp
+            : "'self' 'nonce-" . $nonce . "'";
 
         // Prevent clickjacking
         header('X-Frame-Options: DENY');
@@ -34,11 +35,6 @@ class Headers {
             . 'geolocation=(), microphone=(), camera=(), payment=(), '
             . 'usb=(), browsing-topics=()'
         );
-
-        // Enforce HTTPS (only when the request is actually HTTPS)
-        if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
-            header('Strict-Transport-Security: max-age=31536000; includeSubDomains; preload');
-        }
 
         // Content Security Policy
         header('Content-Security-Policy: '
@@ -58,14 +54,14 @@ class Headers {
             . "worker-src 'self' " . $viteWorker . "; "
             . "child-src 'self' "  . $viteWorker . "; "
 
-            // Styles — keep 'unsafe-inline' (see note below)
-            . "style-src 'self' 'unsafe-inline' " . $viteHttp . "; "
+            // Styles
+            . "style-src " . $styleSrc . "; "
 
             // Fonts
             . "font-src 'self' data: " . $viteHttp . "; "
 
             // Images
-            . "img-src 'self' data: blob: https:; "
+            . "img-src 'self' data: blob: https://lh3.googleusercontent.com; "
 
             // AJAX / Fetch / WebSocket
             . "connect-src 'self' " . $viteHttp . ' ' . $viteWs . "; "

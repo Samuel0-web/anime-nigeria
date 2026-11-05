@@ -1,4 +1,32 @@
 @use 'tokens' as *;
+@use 'sass:color';
+@use 'sass:map';
+
+// Runtime accent tokens ----------------------------------------------------
+// The selected identifier is applied to <html data-an-accent="?"> before
+// styles load. This gives every Sass bundle one CSS source of truth while
+// JavaScript persists only a safe identifier.
+$accent-foreground: #0a0a0c;
+
+:root {
+    --an-accent: #{map.get($accent-palette, 'sakura')};
+    --an-accent-rgb: 232, 163, 179;
+    --an-accent-hover: #{color.scale(map.get($accent-palette, 'sakura'), $lightness: -12%)};
+    --an-accent-pressed: #{color.scale(map.get($accent-palette, 'sakura'), $lightness: -24%)};
+    --an-accent-foreground: #{$accent-foreground};
+    --an-accent-dim: rgba(var(--an-accent-rgb), 0.14);
+    --an-accent-border: rgba(var(--an-accent-rgb), 0.4);
+    --an-accent-focus: rgba(var(--an-accent-rgb), 0.6);
+}
+
+@each $name, $value in $accent-palette {
+    html[data-an-accent="#{$name}"] {
+        --an-accent: #{$value};
+        --an-accent-rgb: #{color.channel($value, 'red', $space: rgb)}, #{color.channel($value, 'green', $space: rgb)}, #{color.channel($value, 'blue', $space: rgb)};
+        --an-accent-hover: #{color.scale($value, $lightness: -12%)};
+        --an-accent-pressed: #{color.scale($value, $lightness: -24%)};
+    }
+}
 
 // Reset ---------------------------------------------------------------------
 *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +48,7 @@ a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
 :focus-visible {
-    outline: 2px solid $sakura;
+    outline: 2px solid var(--an-accent);
     outline-offset: 3px;
     border-radius: $radius-sm;
 }
@@ -50,7 +78,7 @@ p { margin: 0; line-height: $lh-normal; color: $white-muted; }
     font-size: $fs-xs;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: $sakura;
+    color: var(--an-accent);
 }
 
 // Layout primitives -------------------------------------------------------

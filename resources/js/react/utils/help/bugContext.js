@@ -1,40 +1,24 @@
-function detectBrowser(userAgent) {
-    if (/edg\//i.test(userAgent)) return "Edge";
-    if (/chrome\//i.test(userAgent) && !/edg\//i.test(userAgent)) return "Chrome";
-    if (/firefox\//i.test(userAgent)) return "Firefox";
-    if (/safari\//i.test(userAgent) && !/chrome\//i.test(userAgent)) return "Safari";
-    return "Unknown";
-}
-
-function detectOS(userAgent) {
-    if (/windows/i.test(userAgent)) return "Windows";
-    if (/mac os/i.test(userAgent)) return "macOS";
-    if (/android/i.test(userAgent)) return "Android";
-    if (/iphone|ipad|ios/i.test(userAgent)) return "iOS";
-    if (/linux/i.test(userAgent)) return "Linux";
-    return "Unknown";
-}
-
 /**
- * Assembles context the application already knows, so the user never has
- * to type it manually. `accountId` reads from `window.AKD_USER` if the
- * layout exposes the authenticated user there — adjust once a real
- * bug-report endpoint exists and the session shape is confirmed.
+ * Diagnostics only the browser can know. Browser, OS and device are NOT detected here: the server
+ * derives them from the User-Agent and client hints with the same device-detector the Active Sessions
+ * feature uses, which is accurate where regexes were not (iPhones read as macOS, Chrome on iOS read as
+ * Safari). Account, IP and timestamp are deliberately absent: the server takes those itself.
  */
 export function getAutoBugContext() {
-    const userAgent = window.navigator.userAgent;
+    let timezone = null;
+
+    try {
+        timezone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? null;
+    } catch {
+        // leave it out
+    }
 
     return {
-        accountId: window.AKD_USER?.id ?? null,
-        url: window.location.href,
-        browser: detectBrowser(userAgent),
-        os: detectOS(userAgent),
-        device: /mobile/i.test(userAgent) ? "Mobile" : "Desktop",
-        screen: {
-            width: window.screen.width,
-            height: window.screen.height,
-        },
-        userAgent,
-        timestamp: new Date().toISOString(),
+        viewport: { width: window.innerWidth, height: window.innerHeight },
+        screen: { width: window.screen.width, height: window.screen.height },
+        pixelRatio: window.devicePixelRatio || 1,
+        language: window.navigator.language ?? null,
+        timezone,
+        touchPoints: window.navigator.maxTouchPoints ?? 0,
     };
 }

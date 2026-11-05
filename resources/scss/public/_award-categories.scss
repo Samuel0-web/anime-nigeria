@@ -32,7 +32,7 @@
     bottom: -18%;
     width: 480px;
     height: 480px;
-    background: $sakura;
+    background: var(--an-accent);
     opacity: .05;
 }
 
@@ -322,8 +322,8 @@
 
 .an-category-group--sakura{
     .an-category-group__icon{
-        background:$sakura-dim;
-        color:$sakura;
+        background:var(--an-accent-dim);
+        color:var(--an-accent);
     }
 }
 

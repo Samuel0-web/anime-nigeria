@@ -99,7 +99,7 @@
             &:active { transform: scale(0.97); }
 
             &:focus-visible {
-                outline: 2px solid $sakura;
+                outline: 2px solid var(--an-accent);
                 outline-offset: 3px;
             }
         }

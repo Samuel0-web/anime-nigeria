@@ -241,8 +241,8 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
 
         input:checked + &__box,
         input:indeterminate + &__box {
-            background-color: $sakura;
-            border-color: $sakura;
+            background-color: var(--an-accent);
+            border-color: var(--an-accent);
         }
 
         input:checked + &__box .fa-check { opacity: 1; }
@@ -250,7 +250,7 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
         input:indeterminate:checked + &__box .fa-check { opacity: 0; }
 
         input:focus-visible + &__box {
-            outline: 2px solid $sakura;
+            outline: 2px solid var(--an-accent);
             outline-offset: 2px;
         }
     }
@@ -286,7 +286,7 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
         &:hover { background-color: rgba($white, 0.025); }
 
         &.is-selected {
-            background-color: rgba($sakura, 0.07);
+            background-color: rgba(var(--an-accent-rgb), 0.07);
 
             &::before {
                 content: '';
@@ -296,7 +296,7 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
                 bottom: 0.75rem;
                 width: 3px;
                 border-radius: 0 3px 3px 0;
-                background-color: $sakura;
+                background-color: var(--an-accent);
             }
         }
 
@@ -322,7 +322,7 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
             text-align: left;
             transition: color $transition-fast;
 
-            &:hover { color: $sakura; }
+            &:hover { color: var(--an-accent); }
         }
 
         &__excerpt {
@@ -713,7 +713,7 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
         color: $white;
     }
 
-    input:focus-visible + &__body { outline: 2px solid $sakura; outline-offset: 2px; }
+    input:focus-visible + &__body { outline: 2px solid var(--an-accent); outline-offset: 2px; }
 }
 
 .akd-ann-switch {
@@ -757,13 +757,13 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
     }
 
     input:checked + &__track {
-        background-color: $sakura-dim;
-        border-color: rgba($sakura, 0.6);
+        background-color: var(--an-accent-dim);
+        border-color: rgba(var(--an-accent-rgb), 0.6);
 
-        &::after { transform: translateX(1rem); background-color: $sakura; }
+        &::after { transform: translateX(1rem); background-color: var(--an-accent); }
     }
 
-    input:focus-visible + &__track { outline: 2px solid $sakura; outline-offset: 2px; }
+    input:focus-visible + &__track { outline: 2px solid var(--an-accent); outline-offset: 2px; }
     &__text { font-size: $fs-sm; color: $white-muted; }
 }
 
@@ -886,7 +886,7 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
         .akd-ann-swatch__dot i { opacity: 1; }
     }
 
-    input:focus-visible + &__body { outline: 2px solid $sakura; outline-offset: 2px; }
+    input:focus-visible + &__body { outline: 2px solid var(--an-accent); outline-offset: 2px; }
 
     &.is-disabled {
         cursor: not-allowed;
@@ -945,9 +945,9 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
         align-items: center;
         gap: 0.75rem;
         padding: 0.75rem;
-        border: 1px solid rgba($sakura, 0.35);
+        border: 1px solid rgba(var(--an-accent-rgb), 0.35);
         border-radius: $radius-md;
-        background-color: $sakura-dim;
+        background-color: var(--an-accent-dim);
     }
 
     &__icon {
@@ -958,7 +958,7 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
         height: 2.25rem;
         border-radius: $radius-sm;
         background-color: rgba($white, 0.08);
-        color: $sakura;
+        color: var(--an-accent);
     }
 
     &__text {
@@ -1019,7 +1019,7 @@ $ann-cols-categories-plain:    minmax(0, 3fr) 11rem 8rem 5rem;
 
         &:hover,
         &:focus-visible { background-color: rgba($white, 0.07); }
-        &:focus-visible { outline: 2px solid $sakura; outline-offset: -2px; }
+        &:focus-visible { outline: 2px solid var(--an-accent); outline-offset: -2px; }
     }
 
     &__title {

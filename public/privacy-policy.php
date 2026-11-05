@@ -26,20 +26,16 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div class="an-legals-hero__meta">
                     <span>Last Updated</span>
-                    <strong>July 2026</strong>
+                    <strong>October 2026</strong>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- =============================================================================
-    PRIVACY CONTENT
-    ============================================================================= -->
     <section class="an-legals">
         <div class="an-container">
             <div class="an-legals__layout">
 
-                <!-- Sidebar -->
                 <aside class="an-legals__sidebar">
                     <div class="an-legals__nav">
                         <p class="an-legals__nav-title">Table of Content</p>
@@ -50,6 +46,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <a href="#cookies">Cookies</a>
                             <a href="#voting">Voting Information</a>
                             <a href="#content">User Content</a>
+                            <a href="#bug-reports">Bug Reports</a>
                             <a href="#security">Data Security</a>
                             <a href="#rights">Your Rights</a>
                             <a href="#third-party">Third-Party Services</a>
@@ -60,7 +57,6 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                 </aside>
 
-                <!-- Content -->
                 <div class="an-legals__content">
                     <section class="an-legal-card" id="information">
                         <div class="an-legal-card__number">01</div>
@@ -82,13 +78,11 @@ require_once __DIR__ . '/../includes/header.php';
                                 <li>Community comments</li>
                                 <li>Uploaded artwork, cosplay, voice submissions and media</li>
                                 <li>Device information such as browser, IP address and cookies</li>
+                                <li>Bug reports, including any screenshots you attach</li>
                             </ul>
                         </div>
                     </section>
 
-                    <!-- =============================================================================
-                    02. HOW WE USE YOUR INFORMATION
-                    ============================================================================= -->
                     <section class="an-legal-card" id="usage">
                         <div class="an-legal-card__number">02</div>
 
@@ -112,9 +106,6 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </section>
 
-                    <!-- =============================================================================
-                    03. COOKIES
-                    ============================================================================= -->
                     <section class="an-legal-card" id="cookies">
                         <div class="an-legal-card__number">03</div>
 
@@ -149,9 +140,6 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </section>
 
-                    <!-- =============================================================================
-                    04. VOTING INFORMATION
-                    ============================================================================= -->
                     <section class="an-legal-card" id="voting">
                         <div class="an-legal-card__number">04</div>
 
@@ -185,9 +173,6 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </section>
 
-                    <!-- ======================================================================
-                    05. USER CONTENT
-                    ========================================================================== -->
                     <section class="an-legal-card" id="content">
                         <div class="an-legal-card__number">05</div>
 
@@ -221,11 +206,72 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </section>
 
-                    <!-- =======================================================================
-                    06. DATA SECURITY
-                    ========================================================================= -->
-                    <section class="an-legal-card" id="security">
+                    <section class="an-legal-card" id="bug-reports">
                         <div class="an-legal-card__number">06</div>
+
+                        <div class="an-legal-card__body">
+                            <h2>Bug Reports</h2>
+                            <p>When you report a problem from the Help Centre, we collect:</p>
+
+                            <ul>
+                                <li>Your description and the page you tell us the problem happened on.</li>
+                                <li>Up to two screenshots, if you attach them.</li>
+                                <li>Your username, so the report is linked to your account.</li>
+
+                                <li>
+                                    Technical details: IP address, user-agent string, browser, operating
+                                    system, device type, screen and window size, pixel ratio, language,
+                                    time zone and touch support.
+                                </li>
+                            </ul>
+
+                            <p>
+                                Screenshots can show personal information. Please hide anything you don't
+                                want us to see before attaching one.
+                            </p>
+
+                            <h3>Who can see reports</h3>
+
+                            <p>
+                                Only administrators can view bug reports. Screenshots are stored privately
+                                and are never publicly accessible.
+                            </p>
+
+                            <h3>How long we keep them</h3>
+
+                            <ul>
+                                <li>The text of a report is kept until an administrator deletes the report.</li>
+                                <li>
+                                    The IP address, screenshots, user-agent string and the technical details
+                                    above are normally kept until 90 days after the report was most recently
+                                    closed, then deleted.
+                                </li>
+                                <li>
+                                    If a closed report is reopened before the 90 days pass, that deletion is
+                                    postponed. When it is closed again, a new 90-day period begins.
+                                </li>
+                                <li>
+                                    A report that is never closed has no automatic deletion date. An
+                                    administrator can delete it at any time.
+                                </li>
+                            </ul>
+
+                            <h3>If you delete your account</h3>
+
+                            <p>
+                                When you delete your account,the bug reports you sent will be 
+                                anonymized: we remove the link to your account and your username, 
+                                and immediately delete the IP address, screenshots, user-agent 
+                                string and technical details instead of waiting 90 days. The text 
+                                of the report is kept for troubleshooting and administration until 
+                                an administrator deletes it. It will no longer be linked to you, 
+                                but it may contain whatever you chose to write in it.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="an-legal-card" id="security">
+                        <div class="an-legal-card__number">07</div>
 
                         <div class="an-legal-card__body">
                             <h2>Data Security</h2>
@@ -245,11 +291,8 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </section>
 
-                    <!-- =============================================================================
-                    07. YOUR RIGHTS
-                    ============================================================================= -->
                     <section class="an-legal-card" id="rights">
-                        <div class="an-legal-card__number">07</div>
+                        <div class="an-legal-card__number">08</div>
 
                         <div class="an-legal-card__body">
                             <h2>Your Rights</h2>
@@ -286,16 +329,15 @@ require_once __DIR__ . '/../includes/header.php';
                             <p>
                                 Some information, such as verified voting records or data required
                                 for security, fraud prevention, or legal compliance, may be retained
-                                even after an account is deleted where necessary.
+                                even after an account is deleted where necessary. The text of bug 
+                                reports you have sent may also be kept after your account is deleted; 
+                                it is anonymized first (see Bug Reports above).
                             </p>
                         </div>
                     </section>
 
-                    <!-- =============================================================================
-                    08. THIRD-PARTY SERVICES
-                    ============================================================================= -->
                     <section class="an-legal-card" id="third-party">
-                        <div class="an-legal-card__number">08</div>
+                        <div class="an-legal-card__number">09</div>
 
                         <div class="an-legal-card__body">
                             <h2>Third-Party Services</h2>
@@ -314,6 +356,19 @@ require_once __DIR__ . '/../includes/header.php';
                                     Analytics services to better understand website performance and
                                     visitor activity (where enabled).
                                 </li>
+
+                                <li>
+                                    ipapi.co (operated by Kloudend, Inc., United States) for approximate location. When
+                                    a login session is created, including when "Remember Me" restores one, our server
+                                    sends your public IP address to ipapi.co to look up an approximate city, region and
+                                    country. No name, email or other account details are included, and private or local
+                                    addresses are never sent. The result is stored with that session and shown to you
+                                    under Active Sessions. ipapi.co states that it does not sell or share IP address
+                                    queries and keeps them in log files for a limited time; see its
+                                    <a href="https://ipapi.co/privacy/" target="_blank" rel="noopener noreferrer">
+                                        privacy policy
+                                    </a>.
+                                </li>
                             </ul>
 
                             <p>
@@ -323,11 +378,8 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </section>
 
-                    <!-- =============================================================================
-                    9. CHILDREN'S PRIVACY
-                    ============================================================================= -->
                     <section class="an-legal-card" id="children">
-                        <div class="an-legal-card__number">09</div>
+                        <div class="an-legal-card__number">10</div>
 
                         <div class="an-legal-card__body">
                             <h2>Children's Privacy</h2>
@@ -350,11 +402,8 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </section>
 
-                    <!-- =============================================================================
-                    10. CHANGES
-                    ============================================================================= -->
                     <section class="an-legal-card" id="changes">
-                        <div class="an-legal-card__number">10</div>
+                        <div class="an-legal-card__number">11</div>
 
                         <div class="an-legal-card__body">
                             <h2>Changes to this Policy</h2>
@@ -372,11 +421,8 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </section>
 
-                    <!-- =============================================================================
-                    11. CONTACT
-                    ============================================================================= -->
                     <section class="an-legal-card" id="contact">
-                        <div class="an-legal-card__number">11</div>
+                        <div class="an-legal-card__number">12</div>
 
                         <div class="an-legal-card__body">
                             <h2>Contact Us</h2>
@@ -396,10 +442,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
     </section>
-
-    <!-- =============================================================================
-    PRIVACY CTA
-    ============================================================================= -->
+    
     <section class="an-legals-cta">
         <div class="an-legals-cta__glow"></div>
 

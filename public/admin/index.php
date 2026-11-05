@@ -10,6 +10,7 @@ $pageActions = [
     ['label' => 'Create User', 'url' => '/admin/users/create', 'primary' => true],
 ];
 
+$page_key = 'dashboard';
 require_once __DIR__ . '/partials/header.php';
 ?>
 

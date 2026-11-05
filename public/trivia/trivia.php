@@ -13,7 +13,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-trivia-hero__glow" aria-hidden="true"></div>
 
         <div class="an-container an-trivia-hero__inner">
-            <div class="an-trivia-hero__content an-reveal" style="--i:0">
+            <div class="an-trivia-hero__content an-reveal" data-i="0">
                 <span class="an-eyebrow an-trivia-hero__eyebrow">Anime Trivia</span>
 
                 <h1 class="an-trivia-hero__heading" id="an-trivia-hero-heading">Put Your Anime Knowledge to the Test</h1>
@@ -54,7 +54,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 <div class="an-trivia-steps__track" aria-hidden="true"></div>
 
                 <ol class="an-trivia-steps__list">
-                    <li class="an-trivia-steps__step an-reveal" style="--i:0">
+                    <li class="an-trivia-steps__step an-reveal" data-i="0">
                         <span class="an-trivia-steps__icon">
                             <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
                             <span class="an-trivia-steps__number" aria-hidden="true">01</span>
@@ -63,7 +63,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-trivia-steps__text">Access Anime Trivia by signing in to your Anime Nigeria account.</p>
                     </li>
 
-                    <li class="an-trivia-steps__step an-reveal" style="--i:1">
+                    <li class="an-trivia-steps__step an-reveal" data-i="1">
                         <span class="an-trivia-steps__icon">
                             <i class="fa-solid fa-list-check" aria-hidden="true"></i>
                             <span class="an-trivia-steps__number" aria-hidden="true">02</span>
@@ -72,7 +72,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-trivia-steps__text">Browse the available trivia challenges and pick one to begin.</p>
                     </li>
 
-                    <li class="an-trivia-steps__step an-reveal" style="--i:2">
+                    <li class="an-trivia-steps__step an-reveal" data-i="2">
                         <span class="an-trivia-steps__icon">
                             <i class="fa-regular fa-clock" aria-hidden="true"></i>
                             <span class="an-trivia-steps__number" aria-hidden="true">03</span>
@@ -81,7 +81,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-trivia-steps__text">Each quiz is timed. Answer every question as quickly and accurately as possible to maximise your score.</p>
                     </li>
 
-                    <li class="an-trivia-steps__step an-reveal" style="--i:3">
+                    <li class="an-trivia-steps__step an-reveal" data-i="3">
                         <span class="an-trivia-steps__icon">
                             <i class="fa-solid fa-ranking-star" aria-hidden="true"></i>
                             <span class="an-trivia-steps__number" aria-hidden="true">04</span>
@@ -112,37 +112,37 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-trivia-rules__grid">
-                <article class="an-trivia-rules__card an-reveal" style="--i:0">
+                <article class="an-trivia-rules__card an-reveal" data-i="0">
                     <span class="an-trivia-rules__icon"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-rules__card-title">Timed Questions</h3>
                     <p class="an-trivia-rules__card-text">Every quiz has a time limit. Answer each question before the timer expires.</p>
                 </article>
 
-                <article class="an-trivia-rules__card an-reveal" style="--i:1">
+                <article class="an-trivia-rules__card an-reveal" data-i="1">
                     <span class="an-trivia-rules__icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-rules__card-title">One Attempt Per Quiz</h3>
                     <p class="an-trivia-rules__card-text">Each quiz can only be attempted once, so make every answer count.</p>
                 </article>
 
-                <article class="an-trivia-rules__card an-reveal" style="--i:2">
+                <article class="an-trivia-rules__card an-reveal" data-i="2">
                     <span class="an-trivia-rules__icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-rules__card-title">Speed Matters</h3>
                     <p class="an-trivia-rules__card-text">Correct answers submitted more quickly earn higher scores than slower correct answers.</p>
                 </article>
 
-                <article class="an-trivia-rules__card an-reveal" style="--i:3">
+                <article class="an-trivia-rules__card an-reveal" data-i="3">
                     <span class="an-trivia-rules__icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-rules__card-title">Earn Points</h3>
                     <p class="an-trivia-rules__card-text">Every correct answer contributes to your total score and overall progress.</p>
                 </article>
 
-                <article class="an-trivia-rules__card an-reveal" style="--i:4">
+                <article class="an-trivia-rules__card an-reveal" data-i="4">
                     <span class="an-trivia-rules__icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-rules__card-title">Climb the Leaderboard</h3>
                     <p class="an-trivia-rules__card-text">Perform well across multiple quizzes to improve your position on the community leaderboard.</p>
                 </article>
 
-                <article class="an-trivia-rules__card an-reveal" style="--i:5">
+                <article class="an-trivia-rules__card an-reveal" data-i="5">
                     <span class="an-trivia-rules__icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-rules__card-title">Play Fair</h3>
                     <p class="an-trivia-rules__card-text">Cheating, exploiting bugs or attempting to manipulate scores may result in disqualification.</p>
@@ -233,7 +233,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-trivia-access__glow" aria-hidden="true"></div>
 
         <div class="an-container an-trivia-access__inner">
-            <div class="an-trivia-access__card an-reveal" style="--i:0">
+            <div class="an-trivia-access__card an-reveal" data-i="0">
                 <span class="an-trivia-access__label">Members Only</span>
 
                 <h2 class="an-trivia-access__heading" id="an-trivia-access-heading">Ready to Take on Your First Challenge?</h2>

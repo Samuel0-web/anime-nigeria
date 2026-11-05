@@ -35,17 +35,32 @@ $xpProgress  = (int) round(($xpCurrent / $xpToNext) * 100);
 $rankLabel   = 'Top 5%';
 $rankCaption = 'Higher than 95% of members';
 
+// ---- Achievements (AchievementService; same cards as /member/achievements.php) ----
+$achievementCards       = [];
+$achievementEarnedCount = 0;
+$achievementsFailed     = false;
+$achievementsOwner      = true;
+
+try {
+    $memberId               = (int) $user['id'];
+    $achievementCards       = \App\Services\AchievementService::make()->cards($memberId, $memberId);
+    // Counted from the SAME cards that are displayed, so total and cards can never disagree.
+    $achievementEarnedCount = \App\Support\AchievementPresenter::earnedCount($achievementCards);
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
+    $achievementsFailed = true;
+}
+
+$achievementsPreview = array_slice($achievementCards, 0, 8); // 8 newest cards, same order as the full page
+
 $stats = [
     ['label' => 'Votes Cast',       'value' => 128, 'icon' => 'fa-solid fa-check-square', 'trend' => '+12 this month'],
     ['label' => 'Trivia Completed', 'value' => 34,  'icon' => 'fa-solid fa-brain',        'trend' => null],
     ['label' => 'Trivia Wins',      'value' => 21,  'icon' => 'fa-solid fa-crown',        'trend' => null],
-    ['label' => 'Badges Earned',    'value' => 9,   'icon' => 'fa-solid fa-medal',        'trend' => null],
+    ['label' => 'Badges Earned',    'value' => $achievementEarnedCount,   'icon' => 'fa-solid fa-medal', 'trend' => null],
 ];
 
-// ---- SECTION 3 — Badges (hardcoded placeholder data) ----
-// ---- SECTION 3 — Achievements (shared with /member/achievements.php) ----
-$achievements = require __DIR__ . '/includes/data/achievements.php';
-$achievementsPreview = array_slice($achievements, -8); // 8 most recent — fixed count on every screen size
+// ---- SECTION 3 — Achievements: data is prepared above ($achievementsPreview) ----
 
 // ---- SECTION 4 — Activity Timeline (hardcoded, except the join date which is real) ----
 $activityGroups = [
@@ -94,18 +109,18 @@ $activityGroups = [
                     <a class="akd-avatar-ring__link" data-user-avatar-link
                         href="<?= htmlspecialchars($avatarUrl ?? '') ?>" data-fancybox
                         aria-label="View profile picture"
-                        <?= $avatarUrl ? '' : 'style="display:none"' ?>
+                        <?= $avatarUrl ? '' : 'data-style="display:none"' ?>
                     >
                         <img data-user-avatar
                             src="<?= htmlspecialchars($avatarUrl ?? '') ?>"
                             alt="<?= htmlspecialchars($fullname) ?>"
                             class="akd-avatar-ring__image"
-                            <?= $avatarUrl ? '' : 'style="display:none"' ?>
+                            <?= $avatarUrl ? '' : 'data-style="display:none"' ?>
                         >
                     </a>
 
                     <div data-user-avatar-initials class="akd-avatar-ring__image akd-avatar-ring__image--initials"
-                        style="<?= $avatarUrl ? 'display:none;' : 'display:flex;' ?>; background-color: <?= htmlspecialchars($avatarColor) ?>;"
+                        data-style="<?= $avatarUrl ? 'display:none;' : 'display:flex;' ?>; background-color: <?= htmlspecialchars($avatarColor) ?>;"
                     >
                         <?= htmlspecialchars($userInitials) ?>
                     </div>
@@ -167,7 +182,7 @@ $activityGroups = [
 
                 <div class="akd-identity-card__xp">
                     <div class="akd-xp-bar">
-                        <div class="akd-xp-bar__fill" style="width: <?= $xpProgress ?>%"></div>
+                        <div class="akd-xp-bar__fill" data-style="width: <?= $xpProgress ?>%"></div>
                     </div>
                     <div class="akd-identity-card__xp-meta">
                         <span><?= $xpProgress ?>%</span>
@@ -223,12 +238,15 @@ $activityGroups = [
                 <a href="/member/achievements" class="akd-section-heading__action">View All <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
-            <div class="akd-achievements-grid">
-                <?php foreach ($achievementsPreview as $achievement): ?>
-                    <?php require __DIR__ . '/includes/partials/achievement-card.php'; ?>
-                <?php endforeach; ?>
-                
-            </div>
+            <?php if ($achievementsPreview === []): ?>
+                <?php require __DIR__ . '/includes/partials/achievement-empty.php'; ?>
+            <?php else: ?>
+                <div class="akd-achievements-grid">
+                    <?php foreach ($achievementsPreview as $card): ?>
+                        <?php require __DIR__ . '/includes/partials/achievement-card.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </section>
 
         <!-- Awards Earned -->
@@ -333,7 +351,7 @@ $activityGroups = [
         </section>
 
         <!-- SECTION 4 — Activity Timeline -->
-        <section class="akd-timeline" style="margin-top: 2.5rem;">
+        <section class="akd-timeline akd-timeline--spaced">
             <div class="akd-section-heading">
                 <div class="akd-section-heading__text">
                     <h2 class="akd-section-heading__title">Activity Timeline</h2>

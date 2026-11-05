@@ -13,7 +13,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-voting-hero__glow" aria-hidden="true"></div>
 
         <div class="an-container an-voting-hero__inner">
-            <div class="an-voting-hero__content an-reveal" style="--i:0">
+            <div class="an-voting-hero__content an-reveal" data-i="0">
                 <span class="an-eyebrow an-voting-hero__eyebrow">Anime Nigeria Awards</span>
                 <h1 class="an-voting-hero__heading" id="an-voting-hero-heading">How Community Voting Works</h1>
 
@@ -54,7 +54,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 <div class="an-voting-steps__track" aria-hidden="true"></div>
 
                 <ol class="an-voting-steps__list">
-                    <li class="an-voting-steps__step an-reveal" style="--i:0">
+                    <li class="an-voting-steps__step an-reveal" data-i="0">
                         <span class="an-voting-steps__icon">
                             <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
                             <span class="an-voting-steps__number" aria-hidden="true">01</span>
@@ -64,7 +64,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-voting-steps__text">After nominations close, eligible entries are reviewed and the official nominees are announced.</p>
                     </li>
 
-                    <li class="an-voting-steps__step an-reveal" style="--i:1">
+                    <li class="an-voting-steps__step an-reveal" data-i="1">
                         <span class="an-voting-steps__icon">
                             <i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i>
                             <span class="an-voting-steps__number" aria-hidden="true">02</span>
@@ -74,7 +74,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-voting-steps__text">Registered Anime Nigeria members vote for their favourite nominees in each award category.</p>
                     </li>
 
-                    <li class="an-voting-steps__step an-reveal" style="--i:2">
+                    <li class="an-voting-steps__step an-reveal" data-i="2">
                         <span class="an-voting-steps__icon">
                             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                             <span class="an-voting-steps__number" aria-hidden="true">03</span>
@@ -84,7 +84,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-voting-steps__text">Submitted votes are reviewed to help ensure a fair and transparent outcome.</p>
                     </li>
 
-                    <li class="an-voting-steps__step an-reveal" style="--i:3">
+                    <li class="an-voting-steps__step an-reveal" data-i="3">
                         <span class="an-voting-steps__icon">
                             <i class="fa-solid fa-trophy" aria-hidden="true"></i>
                             <span class="an-voting-steps__number" aria-hidden="true">04</span>
@@ -118,37 +118,37 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-voting-rules__grid">
-                <article class="an-voting-rules__card an-reveal" style="--i:0">
+                <article class="an-voting-rules__card an-reveal" data-i="0">
                     <span class="an-voting-rules__icon"><i class="fa-solid fa-ballot" aria-hidden="true"></i></span>
                     <h3 class="an-voting-rules__card-title">One Ballot Per Day</h3>
                     <p class="an-voting-rules__card-text">Members may submit one complete voting ballot each day throughout the voting period.</p>
                 </article>
 
-                <article class="an-voting-rules__card an-reveal" style="--i:1">
+                <article class="an-voting-rules__card an-reveal" data-i="1">
                     <span class="an-voting-rules__icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
                     <h3 class="an-voting-rules__card-title">Members Only</h3>
                     <p class="an-voting-rules__card-text">Only registered Anime Nigeria members can participate in community voting.</p>
                 </article>
 
-                <article class="an-voting-rules__card an-reveal" style="--i:2">
+                <article class="an-voting-rules__card an-reveal" data-i="2">
                     <span class="an-voting-rules__icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
                     <h3 class="an-voting-rules__card-title">Vote Fairly</h3>
                     <p class="an-voting-rules__card-text">Vote based on merit and genuine preference to help celebrate deserving nominees.</p>
                 </article>
 
-                <article class="an-voting-rules__card an-reveal" style="--i:3">
+                <article class="an-voting-rules__card an-reveal" data-i="3">
                     <span class="an-voting-rules__icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
                     <h3 class="an-voting-rules__card-title">Votes Are Final</h3>
                     <p class="an-voting-rules__card-text">Once a ballot has been submitted for the day, it cannot be edited until the next voting period.</p>
                 </article>
 
-                <article class="an-voting-rules__card an-reveal" style="--i:4">
+                <article class="an-voting-rules__card an-reveal" data-i="4">
                     <span class="an-voting-rules__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
                     <h3 class="an-voting-rules__card-title">Fair Play Matters</h3>
                     <p class="an-voting-rules__card-text">Fraudulent, automated or abusive voting activity may be removed to protect the integrity of the awards.</p>
                 </article>
 
-                <article class="an-voting-rules__card an-reveal" style="--i:5">
+                <article class="an-voting-rules__card an-reveal" data-i="5">
                     <span class="an-voting-rules__icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
                     <h3 class="an-voting-rules__card-title">Community Decides</h3>
                     <p class="an-voting-rules__card-text">Verified community votes determine the winners in each award category.</p>

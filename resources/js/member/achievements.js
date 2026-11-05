@@ -1,3 +1,8 @@
+import { createAchievementCarousel } from './achievement-carousel';
+
+const FALLBACK_ICON_CLASS = 'fa-solid fa-medal';
+const FOCUSABLE_SELECTOR = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+
 let modalRefs = null;
 
 function buildModal() {
@@ -8,20 +13,14 @@ function buildModal() {
     overlay.id = 'akdAchievementModalOverlay';
 
     overlay.innerHTML = `
-        <div class="akd-modal akd-achievement-modal" role="dialog" aria-modal="true" aria-labelledby="akdAchievementModalTitle">
+        <div class="akd-modal akd-achievement-modal" role="dialog" aria-modal="true" aria-labelledby="akdAchievementModalTitle" tabindex="-1">
             <div class="akd-modal__header">
                 <h2 class="akd-modal__title" id="akdAchievementModalTitle">Achievement</h2>
                 <button type="button" class="akd-modal__close" data-achievement-modal-close aria-label="Close">
-                    <i class="fa-solid fa-xmark"></i>
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
             </div>
-            <div class="akd-modal__body akd-achievement-modal__body">
-                <span class="akd-achievement-modal__art" data-achievement-modal-icon></span>
-                <h3 class="akd-achievement-modal__name" data-achievement-modal-name></h3>
-                <p class="akd-achievement-modal__desc" data-achievement-modal-desc></p>
-                <span class="akd-achievement-modal__date" data-achievement-modal-date></span>
-                <p class="akd-achievement-modal__story" data-achievement-modal-story></p>
-            </div>
+            <div class="akd-modal__body akd-achievement-modal__body" data-achievement-modal-body></div>
         </div>
     `;
 
@@ -32,49 +31,75 @@ function buildModal() {
         modal: overlay.querySelector('.akd-achievement-modal'),
         closeBtn: overlay.querySelector('[data-achievement-modal-close]'),
         titleEl: overlay.querySelector('#akdAchievementModalTitle'),
-        artEl: overlay.querySelector('[data-achievement-modal-icon]'),
-        nameEl: overlay.querySelector('[data-achievement-modal-name]'),
-        descEl: overlay.querySelector('[data-achievement-modal-desc]'),
-        dateEl: overlay.querySelector('[data-achievement-modal-date]'),
-        storyEl: overlay.querySelector('[data-achievement-modal-story]'),
+        bodyEl: overlay.querySelector('[data-achievement-modal-body]'),
     };
 
     return modalRefs;
 }
 
+// Swap a failed <img> artwork for the fallback icon so the layout never shows a broken image.
+function swapBrokenArtwork(img) {
+    const icon = document.createElement('i');
+    icon.className = `${FALLBACK_ICON_CLASS} akd-artwork akd-artwork--icon`;
+    icon.setAttribute('aria-hidden', 'true');
+    img.replaceWith(icon);
+}
+
 /**
- * Creates the achievement modal once (appended to document.body) and wires
- * a single delegated click listener for ANY .akd-achievement-card on the
- * page — Profile preview, the full Achievements page, or anywhere else
- * this class shows up later. No IDs, no per-page re-binding.
+ * Creates the achievement modal once (appended to document.body) and wires a single delegated
+ * click listener for ANY .akd-achievement-card on the page. Each card carries a server-rendered
+ * <template data-achievement-slides>: one slide shows a plain detail view, two or more show the
+ * swipeable carousel. Carousel controls live inside the modal, never inside a card, so they
+ * cannot trigger the card handler, and the backdrop only closes when the press STARTED on it.
  */
 export function initAchievementModal() {
     let refs = null;
+    let carousel = null;
     let lastFocusedEl = null;
-    const focusableSelector = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+    let pointerDownTarget = null;
 
     function getFocusable() {
-        return Array.from(refs.modal.querySelectorAll(focusableSelector));
+        return Array.from(refs.modal.querySelectorAll(FOCUSABLE_SELECTOR))
+            .filter((el) => el.getClientRects().length > 0); // skips display:none controls
     }
 
     function openAchievementModal(trigger) {
+        const template = trigger.querySelector('template[data-achievement-slides]');
+        if (!template) return;
+
+        const fragment = document.importNode(template.content, true);
+        const slideEls = Array.from(fragment.querySelectorAll('[data-achievement-slide]'));
+        if (!slideEls.length) return;
+
         if (!refs) {
             refs = buildModal();
             refs.closeBtn.addEventListener('click', closeAchievementModal);
+            refs.overlay.addEventListener('pointerdown', (e) => {
+                pointerDownTarget = e.target;
+            });
             refs.overlay.addEventListener('click', (e) => {
-                if (e.target === refs.overlay) closeAchievementModal();
+                const startedOnOverlay = pointerDownTarget === null || pointerDownTarget === refs.overlay;
+                pointerDownTarget = null;
+                if (e.target === refs.overlay && startedOnOverlay) closeAchievementModal();
             });
         }
 
-        const { overlay, modal } = refs;
+        const { overlay, modal, titleEl, bodyEl } = refs;
         lastFocusedEl = trigger;
 
-        refs.titleEl.textContent = trigger.dataset.achievementName;
-        refs.artEl.innerHTML = `<i class="${trigger.dataset.achievementIcon}"></i>`;
-        refs.nameEl.textContent = trigger.dataset.achievementName;
-        refs.descEl.textContent = trigger.dataset.achievementDesc;
-        refs.dateEl.textContent = `Earned ${trigger.dataset.achievementDate}`;
-        refs.storyEl.textContent = trigger.dataset.achievementStory;
+        carousel?.destroy();
+        carousel = null;
+
+        titleEl.textContent = trigger.querySelector('.akd-achievement-card__name')?.textContent.trim() || 'Achievement';
+
+        bodyEl.replaceChildren();
+        if (slideEls.length > 1) {
+            carousel = createAchievementCarousel(slideEls);
+            bodyEl.append(carousel.element);
+        } else {
+            bodyEl.append(slideEls[0]);
+        }
+        bodyEl.scrollTop = 0;
 
         overlay.classList.add('is-open');
         document.body.style.overflow = 'hidden';
@@ -84,8 +109,7 @@ export function initAchievementModal() {
 
     function closeAchievementModal() {
         if (!refs) return;
-        const { overlay } = refs;
-        overlay.classList.remove('is-open');
+        refs.overlay.classList.remove('is-open');
         document.body.style.overflow = '';
         document.removeEventListener('keydown', handleKeydown);
         lastFocusedEl?.focus();
@@ -93,10 +117,24 @@ export function initAchievementModal() {
 
     function handleKeydown(e) {
         if (!refs) return;
+
         if (e.key === 'Escape') {
             e.preventDefault();
             closeAchievementModal();
             return;
+        }
+
+        if (carousel && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                carousel.prev();
+                return;
+            }
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                carousel.next();
+                return;
+            }
         }
 
         if (e.key === 'Tab') {
@@ -118,5 +156,20 @@ export function initAchievementModal() {
     document.addEventListener('click', (e) => {
         const trigger = e.target.closest('.akd-achievement-card');
         if (trigger) openAchievementModal(trigger);
+    });
+
+    // Image artwork failures (error events don't bubble, so listen in the capture phase).
+    document.addEventListener('error', (e) => {
+        const img = e.target;
+        if (img instanceof HTMLImageElement && img.hasAttribute('data-achievement-artwork')) {
+            swapBrokenArtwork(img);
+        }
+    }, true);
+
+    // Images that failed before this script ran. SVGs are skipped: they can report a natural
+    // width of 0 without being broken.
+    document.querySelectorAll('img[data-achievement-artwork]').forEach((img) => {
+        const isSvg = /\.svg(?:$|\?)/i.test(img.currentSrc || img.src);
+        if (img.complete && img.naturalWidth === 0 && !isSvg) swapBrokenArtwork(img);
     });
 }

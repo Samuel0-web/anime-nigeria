@@ -10,7 +10,7 @@
 $anca-accents: (
     'gold':    $gold,
     'teal':    $accent-teal,
-    'sakura':  $sakura,
+    'sakura':  var(--an-accent),
     'violet':  $accent-violet,
     'ember':   $accent-ember,
     'crimson': $accent-crimson,
@@ -230,14 +230,14 @@ $anca-accents: (
 
     &--nominations &__dot,
     &--voting &__dot {
-        background: $sakura;
+        background: var(--an-accent);
         animation: anca-pulse 2.2s ease-out infinite;
     }
 
     &--nominations,
     &--voting {
-        border-color: rgba($sakura, 0.35);
-        color: $sakura;
+        border-color: rgba(var(--an-accent-rgb), 0.35);
+        color: var(--an-accent);
     }
 
     &--winners {
@@ -252,9 +252,9 @@ $anca-accents: (
 }
 
 @keyframes anca-pulse {
-    0%   { box-shadow: 0 0 0 0 rgba($sakura, 0.5); }
-    70%  { box-shadow: 0 0 0 6px rgba($sakura, 0); }
-    100% { box-shadow: 0 0 0 0 rgba($sakura, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(var(--an-accent-rgb), 0.5); }
+    70%  { box-shadow: 0 0 0 6px rgba(var(--an-accent-rgb), 0); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--an-accent-rgb), 0); }
 }
 
 // ==========================================
@@ -360,7 +360,11 @@ $anca-accents: (
         &--#{$name} {
             border-left-color: $color;
 
-            .akd-anca-category__name { color: color.adjust($color, $lightness: 12%); }
+            @if $name == 'sakura' {
+                .akd-anca-category__name { color: var(--an-accent-hover); }
+            } @else {
+                .akd-anca-category__name { color: color.adjust($color, $lightness: 12%); }
+            }
         }
     }
 }
@@ -410,8 +414,8 @@ $anca-accents: (
 
         &--open,
         &--available {
-            color: $sakura;
-            border-color: rgba($sakura, 0.35);
+            color: var(--an-accent);
+            border-color: rgba(var(--an-accent-rgb), 0.35);
         }
 
         &--closed {

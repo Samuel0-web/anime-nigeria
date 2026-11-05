@@ -60,6 +60,21 @@ class RateLimiter {
             'window' => 900, // 15 minutes
             'block' => 900,  // 15 minutes
         ],
+
+        'bug_report' => [
+            'max' => 5,
+            'window' => 3600,
+            'block' => 3600,
+        ],
+
+        // Step-up verification (see StepUpService)
+        'step_up_issue' => ['max' => 5, 'window' => 3600, 'block' => 3600],
+        'step_up_verify' => ['max' => 10, 'window' => 900, 'block' => 900],
+        'step_up_password' => ['max' => 5, 'window' => 900, 'block' => 900],
+
+        // SMTP test emails, and the cap on audit rows written for denied / rate-limited events
+        'config_test' => ['max' => 6, 'window' => 600, 'block' => 300],
+        'audit_event' => ['max' => 5, 'window' => 600, 'block' => 600],
     ];
 
     private string $ip;

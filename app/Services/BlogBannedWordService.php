@@ -16,6 +16,9 @@ final class BlogBannedWordService {
     private const MAX_BULK = 200;
     private const WORD = '[\p{L}\p{N}\p{M}_]';
 
+    // Allowlist for admin-entered banned words/phrases. Add characters here if you need them.
+    private const PHRASE_PATTERN = '/^[\p{L}\p{N}\p{M}][\p{L}\p{N}\p{M} &+#.\'’_@$*!-]*$/u';
+
     public function __construct(private BlogBannedWord $words, private FileCache $cache) {}
 
     public static function make(): self {
@@ -154,8 +157,8 @@ final class BlogBannedWordService {
             $errors['word'] = 'Enter a word or phrase.';
         } elseif (mb_strlen($word) < 2 || mb_strlen($word) > 60) {
             $errors['word'] = 'Use between 2 and 60 characters.';
-        } elseif (!preg_match('/[\p{L}\p{N}]/u', $word) || preg_match('/[\x00-\x1F\x7F]/', $word)) {
-            $errors['word'] = 'Use letters or numbers, without control characters.';
+        } elseif (!preg_match(self::PHRASE_PATTERN, $word) || str_contains($word, '..')) {
+            $errors['word'] = 'Use letters, numbers, spaces and & + # . _ @ $ * ! - only.';
         } else {
             $found = $this->words->findByWord($word);
 

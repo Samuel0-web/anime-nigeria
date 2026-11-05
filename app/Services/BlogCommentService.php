@@ -219,6 +219,7 @@ final class BlogCommentService {
         }
 
         $this->invalidate($articleId);
+        AchievementTriggers::afterComment($user); // same namespace, so no `use` needed; never throws
 
         return [
             'success' => true,

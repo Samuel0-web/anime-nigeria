@@ -145,7 +145,7 @@ export function initAdminAnnouncements() {
     const categoryById = (id) => state.categories.items.find((c) => c.id === id);
 
     const chipHtml = (name, token) => `
-        <span class="akd-ann-chip" style="--accent:${hexFor(token)}">
+        <span class="akd-ann-chip" data-style="--accent:${hexFor(token)}">
             <span class="akd-ann-chip__dot" aria-hidden="true"></span>
             <span class="akd-ann-chip__name">${escapeHtml(name)}</span>
         </span>`;
@@ -223,7 +223,7 @@ export function initAdminAnnouncements() {
             <li class="akd-ann-row akd-ann-row--category${selected ? ' is-selected' : ''}" data-id="${item.id}">
                 ${state.canDelete ? checkboxHtml('data-select-row', `Select ${item.name}`, selected) : ''}
                 <div class="akd-ann-row__main">
-                    <span class="akd-ann-accentmark" style="--accent:${hexFor(item.accent)}" aria-hidden="true"></span>
+                    <span class="akd-ann-accentmark" data-style="--accent:${hexFor(item.accent)}" aria-hidden="true"></span>
                     <div class="akd-ann-row__text">
                         <div class="akd-ann-row__titleline">
                             <button type="button" class="akd-ann-row__title" data-action="edit">${escapeHtml(item.name)}</button>
@@ -579,7 +579,7 @@ export function initAdminAnnouncements() {
         };
 
         const categoryChoices = state.categories.items.map((category) => `
-            <label class="akd-ann-choice__item" style="--accent:${hexFor(category.accent)}">
+            <label class="akd-ann-choice__item" data-style="--accent:${hexFor(category.accent)}">
                 <input type="radio" name="category_id" value="${category.id}" ${category.id === v.category_id ? 'checked' : ''}>
                 <span class="akd-ann-choice__body">
                     <span class="akd-ann-chip__dot" aria-hidden="true"></span>
@@ -1204,7 +1204,7 @@ export function initAdminAnnouncements() {
             const holder = holders[token];
 
             return `
-                <label class="akd-ann-swatch${taken ? ' is-disabled' : ''}" style="--accent:${hexFor(token)}"
+                <label class="akd-ann-swatch${taken ? ' is-disabled' : ''}" data-style="--accent:${hexFor(token)}"
                     ${taken ? `title="Used by ${escapeHtml(holder.name)}"` : ''}>
                     <input type="radio" name="accent" value="${escapeHtml(token)}" ${token === startAccent ? 'checked' : ''} ${taken ? 'disabled' : ''}>
                     <span class="akd-ann-swatch__body">
@@ -1221,7 +1221,7 @@ export function initAdminAnnouncements() {
             <form class="akd-ann-form" id="annCategoryForm" novalidate>
                 <div class="akd-ann-preview" aria-live="polite">
                     <span class="akd-ann-preview__label">Preview</span>
-                    <span class="akd-ann-chip" data-preview style="--accent:${hexFor(startAccent)}">
+                    <span class="akd-ann-chip" data-preview data-style="--accent:${hexFor(startAccent)}">
                         <span class="akd-ann-chip__dot" aria-hidden="true"></span>
                         <span class="akd-ann-chip__name" data-preview-name></span>
                     </span>
@@ -1408,7 +1408,7 @@ export function initAdminAnnouncements() {
             </li>`).join('');
 
         const choices = targets.map((category) => `
-            <label class="akd-ann-choice__item" style="--accent:${hexFor(category.accent)}">
+            <label class="akd-ann-choice__item" data-style="--accent:${hexFor(category.accent)}">
                 <input type="radio" name="target" value="${category.id}">
                 <span class="akd-ann-choice__body">
                     <span class="akd-ann-chip__dot" aria-hidden="true"></span>

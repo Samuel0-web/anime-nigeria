@@ -121,7 +121,7 @@ $header-height: 7.25rem;    // reserved space for the taller two-line header
         position: absolute;
         top: -3px;
         right: -3px;
-        background-color: $sakura;
+        background-color: var(--an-accent);
         color: $black;
         font-size: 10px;
         font-weight: $fw-bold;
@@ -221,9 +221,9 @@ $header-height: 7.25rem;    // reserved space for the taller two-line header
 }
 
 @keyframes akd-badge-pulse {
-    0% { box-shadow: 0 0 0 0 rgba($sakura, 0.5); }
-    70% { box-shadow: 0 0 0 6px rgba($sakura, 0); }
-    100% { box-shadow: 0 0 0 0 rgba($sakura, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(var(--an-accent-rgb), 0.5); }
+    70% { box-shadow: 0 0 0 6px rgba(var(--an-accent-rgb), 0); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--an-accent-rgb), 0); }
 }
 
 // Breadcrumbs
@@ -399,7 +399,7 @@ $header-height: 7.25rem;    // reserved space for the taller two-line header
         }
 
         &:focus-visible {
-            outline: 2px solid $sakura;
+            outline: 2px solid var(--an-accent);
             outline-offset: -2px;
         }
 
@@ -481,11 +481,11 @@ $header-height: 7.25rem;    // reserved space for the taller two-line header
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: $sakura-dim;
+            background-color: var(--an-accent-dim);
             color: $white;
             font-weight: $fw-bold;
             font-size: $fs-lg;
-            border: 1px solid $sakura-dim;
+            border: 1px solid var(--an-accent-dim);
         }
     }
 
@@ -674,7 +674,7 @@ $header-height: 7.25rem;    // reserved space for the taller two-line header
         min-width: 18px;
         padding: 0 6px;
         border-radius: $radius-full;
-        background-color: $sakura;
+        background-color: var(--an-accent);
         color: $black;
         font-size: 10px;
         font-weight: $fw-bold;
@@ -685,13 +685,13 @@ $header-height: 7.25rem;    // reserved space for the taller two-line header
 
     // Active state
     &__item--active &__link {
-        background: $sakura-dim;
-        color: $sakura;
-        box-shadow: 0 0 20px rgba($sakura, 0.03);
+        background: var(--an-accent-dim);
+        color: var(--an-accent);
+        box-shadow: 0 0 20px rgba(var(--an-accent-rgb), 0.03);
     }
 
     &__item--active &__icon {
-        color: $sakura;
+        color: var(--an-accent);
     }
 
     &__item--active::after {
@@ -702,7 +702,7 @@ $header-height: 7.25rem;    // reserved space for the taller two-line header
         transform: translateY(-50%);
         width: 3px;
         height: 17px;
-        background: $sakura;
+        background: var(--an-accent);
         border-radius: 0 $radius-sm $radius-sm 0;
     }
 
@@ -751,7 +751,7 @@ $header-height: 7.25rem;    // reserved space for the taller two-line header
         }
 
         &:focus-visible {
-            outline: 2px solid $sakura;
+            outline: 2px solid var(--an-accent);
             outline-offset: -2px;
         }
     }
@@ -805,7 +805,7 @@ $header-height: 7.25rem;    // reserved space for the taller two-line header
 .akd-sidebar__item--branch-active {
     > .akd-sidebar__row .akd-sidebar__icon,
     > .akd-sidebar__row .akd-sidebar__label {
-        color: $sakura;
+        color: var(--an-accent);
     }
 }
 

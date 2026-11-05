@@ -1,18 +1,47 @@
+import { api } from "../../../modules/api";
+
+const ENDPOINT = "/member/api/bug-reports";
+
+function failureMessage(error) {
+    switch (error?.status) {
+        case 0:
+            return "You're offline. Check your connection and try again.";
+        case 401:
+        case 403:
+            return error.data?.message ?? "Your session has expired. Refresh the page and try again.";
+        case 413:
+            return error.data?.message ?? "Your report is too large. Try smaller screenshots.";
+        case 429:
+            return error.data?.message ?? "You've sent several reports recently. Please try again later.";
+        default:
+            return "Something went wrong sending your report. Please try again.";
+    }
+}
+
 /**
- * Submits a bug report.
- *
- * No backend endpoint exists yet, so this logs the assembled payload and
- * resolves after a short delay to simulate a network request. Swap the body
- * of this function for a real API call (e.g. via the existing `api.js`
- * module) once an endpoint is available — callers don't need to change.
+ * Sends a bug report. Resolves { ok: true } only after the server confirms the report was saved.
+ * Never throws: failures resolve { ok: false, message, errors } so the form can show them.
  *
  * @param {{ description: string, page: string, images: File[], context: object }} payload
- * @returns {Promise<{ ok: boolean }>}
  */
-export async function submitBugReport(payload) {
-    console.log("Bug report submitted (mock)", payload);
+export async function submitBugReport({ description, page, images, context }) {
+    const body = new FormData();
+    body.append("description", description);
+    body.append("page", page);
+    body.append("context", JSON.stringify(context));
+    images.forEach((file) => body.append("images[]", file, file.name));
 
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    try {
+        const result = await api(ENDPOINT, { method: "POST", body });
+        if (result.success === true) return { ok: true };
 
-    return { ok: true };
+        // api() returns validation (422) bodies instead of throwing them.
+        return {
+            ok: false,
+            message: result.message ?? "Please check your report and try again.",
+            errors: result.errors ?? {},
+        };
+    } catch (error) {
+        return { ok: false, message: failureMessage(error), errors: {} };
+    }
 }

@@ -644,7 +644,7 @@ final class BlogAdminService {
         /** Blog images: seed artwork in /uploads, files uploaded through the blog, or http(s). Nothing else in storage. */
     private static function resolveImage(?string $src): ?string {
         $src = trim((string) $src);
-        $allowed = preg_match('#^(https?://|/uploads/|/storage/uploads/blog/[a-f0-9]{32}\.(png|jpg|webp)$)#i', $src) === 1;
+        $allowed = preg_match('#^(/uploads/|/storage/uploads/blog/[a-f0-9]{32}\.(png|jpg|webp)$)#i', $src) === 1;
 
         return $allowed ? AnnouncementService::resolveImageUrl($src) : null;
     }

@@ -7,7 +7,7 @@ $imageUrl = str_replace(' ', '%20', $event['image']);
 ?>
 <li class="akd-dash-event-card akd-dash-event-card--<?= htmlspecialchars($event['status']) ?>" role="listitem">
     <a class="akd-dash-event-card__link" href="<?= htmlspecialchars($event['url']) ?>">
-        <span class="akd-dash-event-card__image" style="background-image:url('<?= $imageUrl ?>');" aria-hidden="true"></span>
+        <span class="akd-dash-event-card__image" data-style="background-image:url('<?= $imageUrl ?>');" aria-hidden="true"></span>
         <span class="akd-dash-event-card__overlay" aria-hidden="true"></span>
 
         <span class="akd-dash-event-card__content">

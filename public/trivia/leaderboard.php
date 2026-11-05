@@ -13,7 +13,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-leaderboard-hero__glow" aria-hidden="true"></div>
 
         <div class="an-container an-leaderboard-hero__inner">
-            <div class="an-leaderboard-hero__content an-reveal" style="--i:0">
+            <div class="an-leaderboard-hero__content an-reveal" data-i="0">
                 <span class="an-eyebrow an-leaderboard-hero__eyebrow">Anime Trivia</span>
 
                 <h1 class="an-leaderboard-hero__heading" id="an-leaderboard-hero-heading">Climb the Community Leaderboard</h1>
@@ -54,7 +54,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 <div class="an-leaderboard-steps__track" aria-hidden="true"></div>
 
                 <ol class="an-leaderboard-steps__list">
-                    <li class="an-leaderboard-steps__step an-reveal" style="--i:0">
+                    <li class="an-leaderboard-steps__step an-reveal" data-i="0">
                         <span class="an-leaderboard-steps__icon">
                             <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
                             <span class="an-leaderboard-steps__number" aria-hidden="true">01</span>
@@ -63,7 +63,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-leaderboard-steps__text">Participate in available Anime Trivia challenges and answer every question before time runs out.</p>
                     </li>
 
-                    <li class="an-leaderboard-steps__step an-reveal" style="--i:1">
+                    <li class="an-leaderboard-steps__step an-reveal" data-i="1">
                         <span class="an-leaderboard-steps__icon">
                             <i class="fa-solid fa-star" aria-hidden="true"></i>
                             <span class="an-leaderboard-steps__number" aria-hidden="true">02</span>
@@ -72,7 +72,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-leaderboard-steps__text">Correct answers contribute to your total score, while faster responses earn even more points.</p>
                     </li>
 
-                    <li class="an-leaderboard-steps__step an-reveal" style="--i:2">
+                    <li class="an-leaderboard-steps__step an-reveal" data-i="2">
                         <span class="an-leaderboard-steps__icon">
                             <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
                             <span class="an-leaderboard-steps__number" aria-hidden="true">03</span>
@@ -81,7 +81,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-leaderboard-steps__text">Your accumulated points determine your position on the Anime Trivia Leaderboard.</p>
                     </li>
 
-                    <li class="an-leaderboard-steps__step an-reveal" style="--i:3">
+                    <li class="an-leaderboard-steps__step an-reveal" data-i="3">
                         <span class="an-leaderboard-steps__icon">
                             <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
                             <span class="an-leaderboard-steps__number" aria-hidden="true">04</span>
@@ -112,37 +112,37 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-leaderboard-rules__grid">
-                <article class="an-leaderboard-rules__card an-reveal" style="--i:0">
+                <article class="an-leaderboard-rules__card an-reveal" data-i="0">
                     <span class="an-leaderboard-rules__icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>
                     <h3 class="an-leaderboard-rules__card-title">Total Points Matter</h3>
                     <p class="an-leaderboard-rules__card-text">Your leaderboard position is determined by the total number of points you've earned across completed quizzes.</p>
                 </article>
 
-                <article class="an-leaderboard-rules__card an-reveal" style="--i:1">
+                <article class="an-leaderboard-rules__card an-reveal" data-i="1">
                     <span class="an-leaderboard-rules__icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
                     <h3 class="an-leaderboard-rules__card-title">Faster Answers Earn More</h3>
                     <p class="an-leaderboard-rules__card-text">Correct answers submitted more quickly receive higher scores than slower correct answers.</p>
                 </article>
 
-                <article class="an-leaderboard-rules__card an-reveal" style="--i:2">
+                <article class="an-leaderboard-rules__card an-reveal" data-i="2">
                     <span class="an-leaderboard-rules__icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
                     <h3 class="an-leaderboard-rules__card-title">One Attempt Per Quiz</h3>
                     <p class="an-leaderboard-rules__card-text">Every quiz can only be completed once, ensuring a level playing field for all members.</p>
                 </article>
 
-                <article class="an-leaderboard-rules__card an-reveal" style="--i:3">
+                <article class="an-leaderboard-rules__card an-reveal" data-i="3">
                     <span class="an-leaderboard-rules__icon"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span>
                     <h3 class="an-leaderboard-rules__card-title">Rankings Update Automatically</h3>
                     <p class="an-leaderboard-rules__card-text">Once a completed quiz has been processed, your leaderboard position updates automatically.</p>
                 </article>
 
-                <article class="an-leaderboard-rules__card an-reveal" style="--i:4">
+                <article class="an-leaderboard-rules__card an-reveal" data-i="4">
                     <span class="an-leaderboard-rules__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
                     <h3 class="an-leaderboard-rules__card-title">Fair Play Comes First</h3>
                     <p class="an-leaderboard-rules__card-text">Suspicious activity, cheating or attempts to manipulate scores may result in score removal or disqualification.</p>
                 </article>
 
-                <article class="an-leaderboard-rules__card an-reveal" style="--i:5">
+                <article class="an-leaderboard-rules__card an-reveal" data-i="5">
                     <span class="an-leaderboard-rules__icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span>
                     <h3 class="an-leaderboard-rules__card-title">Keep Improving</h3>
                     <p class="an-leaderboard-rules__card-text">Every new trivia challenge gives you another opportunity to earn points and move higher in the rankings.</p>

@@ -240,9 +240,9 @@ $profile-split-width: 52rem;  // section intro moves beside its form
     text-transform: uppercase;
 
     &--admin {
-        color: $sakura;
-        background-color: $sakura-dim;
-        border-color: rgba($sakura, 0.3);
+        color: var(--an-accent);
+        background-color: var(--an-accent-dim);
+        border-color: rgba(var(--an-accent-rgb), 0.3);
     }
 
     &--moderator {
@@ -376,8 +376,8 @@ $profile-split-width: 52rem;  // section intro moves beside its form
 
         &:focus {
             outline: none;
-            border-color: rgba($sakura, 0.7);
-            box-shadow: 0 0 0 3px $sakura-dim;
+            border-color: rgba(var(--an-accent-rgb), 0.7);
+            box-shadow: 0 0 0 3px var(--an-accent-dim);
         }
 
         &[aria-invalid="true"] {

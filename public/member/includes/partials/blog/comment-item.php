@@ -22,11 +22,11 @@ $commentInitials = $isOwnComment ? $userInitials : $comment['initials'];
 ?>
 <article class="akd-comment akd-comment-thread" data-comment-id="<?= (int) $comment['id'] ?>">
     <?php if ($isOwnComment): ?>
-        <span class="akd-comment-avatar" style="background-color: <?= htmlspecialchars($commentColor) ?>;" aria-hidden="true">
+        <span class="akd-comment-avatar" data-style="background-color: <?= htmlspecialchars($commentColor) ?>;" aria-hidden="true">
             <?= htmlspecialchars($commentInitials) ?>
         </span>
     <?php else: ?>
-        <a class="akd-comment-avatar" style="background-color: <?= htmlspecialchars($commentColor) ?>;" href="/member/player/<?= htmlspecialchars($comment['username']) ?>" aria-hidden="true">
+        <a class="akd-comment-avatar" data-style="background-color: <?= htmlspecialchars($commentColor) ?>;" href="/member/player/<?= htmlspecialchars($comment['username']) ?>" aria-hidden="true">
             <?= htmlspecialchars($commentInitials) ?>
         </a>
     <?php endif; ?>
@@ -95,11 +95,11 @@ $commentInitials = $isOwnComment ? $userInitials : $comment['initials'];
                         data-reply-index="<?= $index ?>"
                     >
                         <?php if ($isOwnReply): ?>
-                            <span class="akd-comment-avatar akd-comment-avatar--sm" style="background-color: <?= htmlspecialchars($replyColor) ?>;" aria-hidden="true">
+                            <span class="akd-comment-avatar akd-comment-avatar--sm" data-style="background-color: <?= htmlspecialchars($replyColor) ?>;" aria-hidden="true">
                                 <?= htmlspecialchars($replyInitials) ?>
                             </span>
                         <?php else: ?>
-                            <a class="akd-comment-avatar akd-comment-avatar--sm" style="background-color: <?= htmlspecialchars($replyColor) ?>;" href="/member/player/<?= htmlspecialchars($reply['username']) ?>" aria-hidden="true">
+                            <a class="akd-comment-avatar akd-comment-avatar--sm" data-style="background-color: <?= htmlspecialchars($replyColor) ?>;" href="/member/player/<?= htmlspecialchars($reply['username']) ?>" aria-hidden="true">
                                 <?= htmlspecialchars($replyInitials) ?>
                             </a>
                         <?php endif; ?>

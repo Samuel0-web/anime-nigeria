@@ -57,7 +57,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <defs>
                         <linearGradient id="beam">
                             <stop offset="0%" stop-color="transparent"/>
-                            <stop offset="50%" stop-color="#e8a3b3"/>
+                            <stop offset="50%" stop-color="var(--an-accent)"/>
                             <stop offset="100%" stop-color="transparent"/>
                         </linearGradient>
                     </defs>
@@ -131,7 +131,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-community-story__glow an-community-story__glow--two" aria-hidden="true"></div>
 
         <div class="an-container an-community-story__panel">
-            <div class="an-community-story__content an-reveal" style="--i:1">
+            <div class="an-community-story__content an-reveal" data-i="1">
                 <span class="an-eyebrow an-community-story__eyebrow">Our Story</span>
                 <h2 class="an-community-story__heading" id="an-community-story-heading">Built by Anime Fans. Made for the Community.</h2>
 
@@ -174,7 +174,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 </div>
             </div>
 
-            <div class="an-community-story__visual an-reveal" style="--i:2">
+            <div class="an-community-story__visual an-reveal" data-i="2">
                 <div class="an-community-story__visual-glow" aria-hidden="true"></div>
 
                 <img src="/uploads/logos/Icon-Anime-Nigeria-Logo-768x752.png"
@@ -219,28 +219,28 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-community-values__grid">
-                <article class="an-community-values__card an-reveal" style="--i:0">
+                <article class="an-community-values__card an-reveal" data-i="0">
                     <span class="an-community-values__card-glow an-community-values__card-glow--sakura" aria-hidden="true"></span>
                     <span class="an-community-values__icon an-community-values__icon--sakura"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
                     <h3 class="an-community-values__card-title">Respect Everyone</h3>
                     <p class="an-community-values__card-text">Every anime fan deserves to feel welcome. We celebrate different opinions, tastes and experiences with kindness and mutual respect.</p>
                 </article>
 
-                <article class="an-community-values__card an-reveal" style="--i:1">
+                <article class="an-community-values__card an-reveal" data-i="1">
                     <span class="an-community-values__card-glow an-community-values__card-glow--violet" aria-hidden="true"></span>
                     <span class="an-community-values__icon an-community-values__icon--violet"><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
                     <h3 class="an-community-values__card-title">Celebrate Creativity</h3>
                     <p class="an-community-values__card-text">From cosplay and fan art to photography and writing, we encourage members to express their creativity and share what they love.</p>
                 </article>
 
-                <article class="an-community-values__card an-reveal" style="--i:2">
+                <article class="an-community-values__card an-reveal" data-i="2">
                     <span class="an-community-values__card-glow an-community-values__card-glow--teal" aria-hidden="true"></span>
                     <span class="an-community-values__icon an-community-values__icon--teal"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
                     <h3 class="an-community-values__card-title">Build Friendships</h3>
                     <p class="an-community-values__card-text">Anime is better together. We create opportunities for meaningful conversations, lasting friendships and unforgettable memories.</p>
                 </article>
 
-                <article class="an-community-values__card an-reveal" style="--i:3">
+                <article class="an-community-values__card an-reveal" data-i="3">
                     <span class="an-community-values__card-glow an-community-values__card-glow--gold" aria-hidden="true"></span>
                     <span class="an-community-values__icon an-community-values__icon--gold"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
                     <h3 class="an-community-values__card-title">Share the Passion</h3>
@@ -272,7 +272,7 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-community-involve__grid">
-                <a href="/community/discussions" class="an-community-involve__card an-reveal" style="--i:0" aria-label="Join Discussions — Explore Discussions">
+                <a href="/community/discussions" class="an-community-involve__card an-reveal" data-i="0" aria-label="Join Discussions — Explore Discussions">
                     <span class="an-community-involve__card-glow an-community-involve__card-glow--sakura" aria-hidden="true"></span>
                     <span class="an-community-involve__icon an-community-involve__icon--sakura"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
                     <h3 class="an-community-involve__card-title">Join Discussions</h3>
@@ -280,7 +280,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="an-community-involve__cta">Explore Discussions <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </a>
 
-                <a href="/community/challenges" class="an-community-involve__card an-reveal" style="--i:1" aria-label="Weekly Challenges — View Challenges">
+                <a href="/community/challenges" class="an-community-involve__card an-reveal" data-i="1" aria-label="Weekly Challenges — View Challenges">
                     <span class="an-community-involve__card-glow an-community-involve__card-glow--ember" aria-hidden="true"></span>
                     <span class="an-community-involve__icon an-community-involve__icon--ember"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
                     <h3 class="an-community-involve__card-title">Weekly Challenges</h3>
@@ -288,7 +288,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="an-community-involve__cta">View Challenges <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </a>
 
-                <a href="/trivia" class="an-community-involve__card an-reveal" style="--i:2" aria-label="Anime Trivia — Play Trivia">
+                <a href="/trivia" class="an-community-involve__card an-reveal" data-i="2" aria-label="Anime Trivia — Play Trivia">
                     <span class="an-community-involve__card-glow an-community-involve__card-glow--violet" aria-hidden="true"></span>
                     <span class="an-community-involve__icon an-community-involve__icon--violet"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
                     <h3 class="an-community-involve__card-title">Anime Trivia</h3>
@@ -296,7 +296,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="an-community-involve__cta">Play Trivia <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </a>
 
-                <a href="/community/awards" class="an-community-involve__card an-reveal" style="--i:3" aria-label="Community Awards — Discover Awards">
+                <a href="/community/awards" class="an-community-involve__card an-reveal" data-i="3" aria-label="Community Awards — Discover Awards">
                     <span class="an-community-involve__card-glow an-community-involve__card-glow--crimson" aria-hidden="true"></span>
                     <span class="an-community-involve__icon an-community-involve__icon--crimson"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
                     <h3 class="an-community-involve__card-title">Community Awards</h3>
@@ -304,7 +304,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="an-community-involve__cta">Discover Awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </a>
 
-                <a href="/gallery" class="an-community-involve__card an-reveal" style="--i:4" aria-label="Community Gallery — Browse Gallery">
+                <a href="/gallery" class="an-community-involve__card an-reveal" data-i="4" aria-label="Community Gallery — Browse Gallery">
                     <span class="an-community-involve__card-glow an-community-involve__card-glow--gold" aria-hidden="true"></span>
                     <span class="an-community-involve__icon an-community-involve__icon--gold"><i class="fa-solid fa-images" aria-hidden="true"></i></span>
                     <h3 class="an-community-involve__card-title">Community Gallery</h3>
@@ -313,7 +313,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 </a>
 
                 <a href="https://chat.whatsapp.com/ExampleInviteCode"
-                    class="an-community-involve__card an-reveal" style="--i:5" target="_blank"
+                    class="an-community-involve__card an-reveal" data-i="5" target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Join the Conversation — Join WhatsApp (opens in a new tab)"
                 >
@@ -341,14 +341,14 @@ require_once __DIR__ . '/../../includes/header.php';
                 <div class="an-community-council__rule" aria-hidden="true"></div>
             </div>
 
-            <p class="an-community-council__note an-reveal" style="--i:0">
+            <p class="an-community-council__note an-reveal" data-i="0">
                 <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
                 Interested in helping the community? As Anime Nigeria grows, dedicated members may have
                 opportunities to join the Student Council.
             </p>
 
             <div class="an-community-council__grid">
-                <article class="an-community-council__card an-reveal" style="--i:1">
+                <article class="an-community-council__card an-reveal" data-i="1">
                     <span class="an-community-council__avatar an-community-council__avatar--gold">
                         <img src="https://i.pravatar.cc/300?u=an-council-mosh-kim" alt="" class="an-community-council__photo">
                         <span class="an-community-council__crown" aria-hidden="true"><i class="fa-solid fa-crown"></i></span>
@@ -358,7 +358,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="an-community-council__name">Mosh Kim</span>
                 </article>
 
-                <article class="an-community-council__card an-reveal" style="--i:2">
+                <article class="an-community-council__card an-reveal" data-i="2">
                     <span class="an-community-council__avatar an-community-council__avatar--sakura">
                         <img src="https://i.pravatar.cc/300?u=an-council-charles-odigbo" alt="" class="an-community-council__photo">
                     </span>
@@ -367,7 +367,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="an-community-council__name">Charles Odigbo</span>
                 </article>
 
-                <article class="an-community-council__card an-reveal" style="--i:3">
+                <article class="an-community-council__card an-reveal" data-i="3">
                     <span class="an-community-council__avatar an-community-council__avatar--ember">
                         <img src="https://i.pravatar.cc/300?u=an-council-jumoke" alt="" class="an-community-council__photo">
                     </span>
@@ -376,7 +376,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="an-community-council__name">Jumoke</span>
                 </article>
 
-                <article class="an-community-council__card an-reveal" style="--i:4">
+                <article class="an-community-council__card an-reveal" data-i="4">
                     <span class="an-community-council__avatar an-community-council__avatar--violet">
                         <img src="https://i.pravatar.cc/300?u=an-council-bella" alt="" class="an-community-council__photo">
                     </span>
@@ -385,7 +385,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <span class="an-community-council__name">Bella</span>
                 </article>
 
-                <article class="an-community-council__card an-reveal" style="--i:5">
+                <article class="an-community-council__card an-reveal" data-i="5">
                     <span class="an-community-council__avatar an-community-council__avatar--teal">
                         <img src="https://i.pravatar.cc/300?u=an-council-kami" alt="" class="an-community-council__photo">
                     </span>
@@ -418,7 +418,7 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-community-gallery__masonry">
-                <a href="/gallery/lagos-anime-meetup" class="an-community-gallery__item an-community-gallery__item--portrait an-reveal" style="--i:0">
+                <a href="/gallery/lagos-anime-meetup" class="an-community-gallery__item an-community-gallery__item--portrait an-reveal" data-i="0">
                     <img src="https://picsum.photos/seed/an2-lagos-meetup/500/650" alt="Lagos Anime Meetup" class="an-community-gallery__image" loading="lazy">
                     <span class="an-community-gallery__overlay" aria-hidden="true"></span>
 
@@ -428,7 +428,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/cosplay-competition" class="an-community-gallery__item an-community-gallery__item--square an-reveal" style="--i:1">
+                <a href="/gallery/cosplay-competition" class="an-community-gallery__item an-community-gallery__item--square an-reveal" data-i="1">
                     <img src="https://picsum.photos/seed/an2-cosplay-comp/600/600" alt="Cosplay Competition" class="an-community-gallery__image" loading="lazy">
                     <span class="an-community-gallery__overlay" aria-hidden="true"></span>
 
@@ -438,7 +438,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/one-piece-watch-party" class="an-community-gallery__item an-community-gallery__item--landscape an-reveal" style="--i:2">
+                <a href="/gallery/one-piece-watch-party" class="an-community-gallery__item an-community-gallery__item--landscape an-reveal" data-i="2">
                     <img src="https://picsum.photos/seed/an2-op-watch-party/700/525" alt="One Piece Watch Party" class="an-community-gallery__image" loading="lazy">
                     <span class="an-community-gallery__overlay" aria-hidden="true"></span>
 
@@ -448,7 +448,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/anime-awards-night" class="an-community-gallery__item an-community-gallery__item--tall an-reveal" style="--i:3">
+                <a href="/gallery/anime-awards-night" class="an-community-gallery__item an-community-gallery__item--tall an-reveal" data-i="3">
                     <img src="https://picsum.photos/seed/an2-awards-night/500/750" alt="Anime Awards Night" class="an-community-gallery__image" loading="lazy">
                     <span class="an-community-gallery__overlay" aria-hidden="true"></span>
 
@@ -458,7 +458,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/community-game-night" class="an-community-gallery__item an-community-gallery__item--square an-reveal" style="--i:4">
+                <a href="/gallery/community-game-night" class="an-community-gallery__item an-community-gallery__item--square an-reveal" data-i="4">
                     <img src="https://picsum.photos/seed/an2-game-night/600/600" alt="Community Game Night" class="an-community-gallery__image" loading="lazy">
                     <span class="an-community-gallery__overlay" aria-hidden="true"></span>
 
@@ -468,7 +468,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/abuja-fan-gathering" class="an-community-gallery__item an-community-gallery__item--landscape an-reveal" style="--i:5">
+                <a href="/gallery/abuja-fan-gathering" class="an-community-gallery__item an-community-gallery__item--landscape an-reveal" data-i="5">
                     <img src="https://picsum.photos/seed/an2-abuja-gathering/700/525" alt="Abuja Fan Gathering" class="an-community-gallery__image" loading="lazy">
                     <span class="an-community-gallery__overlay" aria-hidden="true"></span>
 
@@ -478,7 +478,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/convention-highlights" class="an-community-gallery__item an-community-gallery__item--portrait an-reveal" style="--i:6">
+                <a href="/gallery/convention-highlights" class="an-community-gallery__item an-community-gallery__item--portrait an-reveal" data-i="6">
                     <img src="https://picsum.photos/seed/an2-convention/500/650" alt="Convention Highlights" class="an-community-gallery__image" loading="lazy">
                     <span class="an-community-gallery__overlay" aria-hidden="true"></span>
 
@@ -488,7 +488,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/otaku-hangout" class="an-community-gallery__item an-community-gallery__item--square an-reveal" style="--i:7">
+                <a href="/gallery/otaku-hangout" class="an-community-gallery__item an-community-gallery__item--square an-reveal" data-i="7">
                     <img src="https://picsum.photos/seed/an2-otaku-hangout/600/600" alt="Otaku Hangout" class="an-community-gallery__image" loading="lazy">
                     <span class="an-community-gallery__overlay" aria-hidden="true"></span>
                     

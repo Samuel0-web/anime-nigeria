@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/uploads/logos/upscalemedia-transformed (1).png">
     <title>404 - Page Not Found</title>
 
-    <style>
+    <style<?= \App\Security\Nonce::attr() ?>>
         /* ==========================================================================
            CORE ARCHITECTURE & CANVAS SETUP
            ========================================================================== */
@@ -252,9 +252,7 @@
     <div class="sakura-petal petal-2" aria-hidden="true"></div>
 
     <main class="error-wrapper">
-        
         <h1 class="dramatic-code">404</h1>
-        
         <div class="elegant-divider" aria-hidden="true">✧</div>
 
         <h2 class="title">Page not found.</h2>
@@ -266,7 +264,6 @@
             <a href="/" class="btn btn-primary">Return Home</a>
             <a href="/our-community" class="btn btn-secondary">Explore Community</a>
         </div>
-
     </main>
 </body>
 </html>

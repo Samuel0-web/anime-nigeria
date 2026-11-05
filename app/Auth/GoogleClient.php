@@ -1,7 +1,7 @@
 <?php
 namespace App\Auth;
 
-use App\Core\Config;
+use App\Services\SystemConfigService;
 use GuzzleHttp\Client;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
@@ -27,15 +27,23 @@ class GoogleClient {
     // =========================================================================
     // CONSTRUCTOR
     // =========================================================================
-    public function __construct() {
+    /**
+     * @param array|null $config {client_id, client_secret, redirect_uri}. Null reads the effective
+     *        configuration (an admin override, else the environment) when the client is created,
+     *        so a change applies to the next request and there is nothing to invalidate.
+     * @throws RuntimeException when Google sign-in is not configured or a saved override is unreadable.
+     */
+    public function __construct(?array $config = null) {
+        $config ??= SystemConfigService::make()->googleOAuthEffective();
+
         $this->http = new Client([
             'timeout' => self::HTTP_TIMEOUT,
             'http_errors' => false,
         ]);
 
-        $this->clientId = Config::get('GOOGLE_CLIENT_ID');
-        $this->clientSecret = Config::get('GOOGLE_CLIENT_SECRET');
-        $this->redirectUri = Config::get('GOOGLE_REDIRECT_URI');
+        $this->clientId = (string) $config['client_id'];
+        $this->clientSecret = (string) $config['client_secret'];
+        $this->redirectUri = (string) $config['redirect_uri'];
     }
 
     // =========================================================================
@@ -105,6 +113,40 @@ class GoogleClient {
         }
 
         return $user;
+    }
+
+    /**
+     * Checks the client ID and secret with Google WITHOUT a user: an authorization-code exchange
+     * using a deliberately invalid code. Wrong credentials give "invalid_client"; accepted
+     * credentials with the bogus code give "invalid_grant". It cannot prove the redirect URI is
+     * registered for the client: only a real sign-in can. Nothing here is logged.
+     *
+     * @return 'accepted'|'redirect_mismatch'|'rejected'|'unconfirmed'
+     */
+    public function verifyCredentials(): string {
+        try {
+            $response = $this->http->post(self::GOOGLE_TOKEN_URL, [
+                'form_params' => [
+                    'code' => 'anime-nigeria-credential-check',
+                    'client_id' => $this->clientId,
+                    'client_secret' => $this->clientSecret,
+                    'redirect_uri' => $this->redirectUri,
+                    'grant_type' => 'authorization_code',
+                ],
+            ]);
+            $body = json_decode((string) $response->getBody(), true);
+        } catch (\Throwable) {
+            return 'unconfirmed';
+        }
+
+        $error = is_array($body) ? (string) ($body['error'] ?? '') : '';
+
+        return match ($error) {
+            'invalid_client' => 'rejected',
+            'invalid_grant' => 'accepted',
+            'redirect_uri_mismatch' => 'redirect_mismatch',
+            default => 'unconfirmed',
+        };
     }
 
     // =========================================================================

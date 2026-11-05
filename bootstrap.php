@@ -41,3 +41,4 @@ Headers::send();
 define('ROOT_PATH', __DIR__);
 define('PUBLIC_PATH', ROOT_PATH . '/public');
 define('STORAGE_PATH', ROOT_PATH . '/storage');
+

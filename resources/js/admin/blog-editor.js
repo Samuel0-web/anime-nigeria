@@ -24,13 +24,12 @@ const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 const MAX_TAGS = 8;
 const TAG_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N} &+#.\-]*$/u;
+
 // Keep in step with BlogTitle::html(): _text_ renders as <em>text</em>.
 const ITALIC = /_([^_\s](?:[^_]*[^_\s])?)_/g;
 const SIMPLE_KEYS = ['title', 'excerpt', 'category_id', 'tags', 'cover_image', 'cover_image_alt', 'slug'];
-
 const modal = useModal();
 const confirmDialog = useConfirmDialog();
-
 const countWords = (text) => (text.trim() === '' ? 0 : text.trim().split(/\s+/u).length);
 const readingMinutes = (words) => Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -949,6 +948,7 @@ function mount(initial, ctx) {
             },
         },
         onUpdate: () => { contentVersion += 1; clearFieldError(fields.content_html); scheduleStats(); touch(); },
+        injectNonce: document.querySelector('script[nonce]')?.nonce || undefined,
         onTransaction: updateToolbar,
     });
 

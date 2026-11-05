@@ -10,7 +10,18 @@ $breadcrumbs = [
 
 require_once __DIR__ . '/includes/header.php';
 
-$achievements = require __DIR__ . '/includes/data/achievements.php';
+// Owner's own page: viewer === member, so the service includes this member's hidden achievements.
+$achievementCards   = [];
+$achievementsFailed = false;
+$achievementsOwner  = true;
+
+try {
+    $memberId         = (int) $user['id'];
+    $achievementCards = \App\Services\AchievementService::make()->cards($memberId, $memberId);
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
+    $achievementsFailed = true;
+}
 ?>
 
 <main class="akd-content">
@@ -23,11 +34,15 @@ $achievements = require __DIR__ . '/includes/data/achievements.php';
                 </div>
             </div>
 
-            <div class="akd-achievements-grid">
-                <?php foreach ($achievements as $achievement): ?>
-                    <?php require __DIR__ . '/includes/partials/achievement-card.php'; ?>
-                <?php endforeach; ?>
-            </div>
+            <?php if ($achievementCards === []): ?>
+                <?php require __DIR__ . '/includes/partials/achievement-empty.php'; ?>
+            <?php else: ?>
+                <div class="akd-achievements-grid">
+                    <?php foreach ($achievementCards as $card): ?>
+                        <?php require __DIR__ . '/includes/partials/achievement-card.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </section>
     </div>
 </main>

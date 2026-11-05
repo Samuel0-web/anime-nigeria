@@ -94,7 +94,7 @@
 }
 
 .akd-verified-icon {
-    color: $sakura;
+    color: var(--an-accent);
     font-size: $fs-xs;
     margin-left: 2px;
 }
@@ -148,7 +148,7 @@
         position: absolute;
         inset: 0;
         border-radius: $radius-full;
-        background: conic-gradient(from 0deg, $sakura, transparent 45%, $sakura 100%);
+        background: conic-gradient(from 0deg, var(--an-accent), transparent 45%, var(--an-accent) 100%);
         opacity: 0.85;
         animation: akd-ring-rotate 40s linear infinite;
     }
@@ -162,7 +162,7 @@
         cursor: zoom-in;
 
         &:focus-visible {
-            outline: 2px solid $sakura;
+            outline: 2px solid var(--an-accent);
             outline-offset: 3px;
         }
     }
@@ -204,7 +204,7 @@
     border-radius: $radius-full;
 
     &--member    { background: rgba($white, 0.06); color: $white-muted; }
-    &--moderator { background: $sakura-dim;        color: $sakura; }
+    &--moderator { background: var(--an-accent-dim);        color: var(--an-accent); }
     &--admin     { background: $gold-dim;          color: $gold; }
 }
 
@@ -231,7 +231,7 @@
         right: -20%;
         width: 60%;
         height: 60%;
-        background: radial-gradient(circle, rgba($sakura, 0.16), transparent 70%);
+        background: radial-gradient(circle, rgba(var(--an-accent-rgb), 0.16), transparent 70%);
         pointer-events: none;
     }
     
@@ -261,7 +261,7 @@
     &__rank-title {
         font-size: $fs-md;
         font-weight: $fw-semibold;
-        color: $sakura;
+        color: var(--an-accent);
         opacity: 0.85;
         margin-top: 2px;
     }
@@ -306,12 +306,12 @@
     gap: $space-xs;
     padding: 6px 10px;
     border-radius: $radius-full;
-    background: $sakura-dim;
-    color: $sakura;
+    background: var(--an-accent-dim);
+    color: var(--an-accent);
     font-weight: $fw-semibold;
     font-size: $fs-sm;
 
-    i { font-size: 1rem; color: $sakura; }
+    i { font-size: 1rem; color: var(--an-accent); }
 
     &__text {
         display: flex;
@@ -321,7 +321,7 @@
 
     &__label {
         font-size: $fs-xs;
-        color: $sakura;
+        color: var(--an-accent);
         opacity: 0.95;
     }
 
@@ -343,7 +343,7 @@
         position: relative;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, color.adjust($sakura, $lightness: -8%), $sakura);
+        background: linear-gradient(90deg, var(--an-accent-pressed), var(--an-accent));
         transform-origin: left;
         animation: akd-xp-grow 1.2s $ease-standard forwards;
 
@@ -385,10 +385,10 @@
     flex: 1;
 
     &--primary {
-        background: $sakura;
+        background: var(--an-accent);
         color: $black;
 
-        &:hover:not(:disabled) { background: color.adjust($sakura, $lightness: 6%); }
+        &:hover:not(:disabled) { background: var(--an-accent-hover); }
         &:disabled { cursor: default; opacity: 0.55; }
     }
 
@@ -435,8 +435,8 @@
 
     &:hover {
         transform: translateY(-1px);
-        border-color: rgba($sakura, 0.25);
-        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.38), 0 0 18px rgba($sakura, 0.06);
+        border-color: rgba(var(--an-accent-rgb), 0.25);
+        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.38), 0 0 18px rgba(var(--an-accent-rgb), 0.06);
     }
 }
 
@@ -449,7 +449,7 @@
 
     &__icon {
         font-size: $fs-xl;
-        color: $sakura;
+        color: var(--an-accent);
         opacity: 0.9;
         flex-shrink: 0;
     }
@@ -516,7 +516,7 @@
 
     &:hover &__icon {
         opacity: 0.12;
-        color: $sakura;
+        color: var(--an-accent);
     }
 
     &__body {
@@ -577,9 +577,9 @@
     }
 
     &--success {
-        background: $sakura-dim;
-        color: $sakura;
-        border: 1px solid rgba($sakura, 0.3);
+        background: var(--an-accent-dim);
+        color: var(--an-accent);
+        border: 1px solid rgba(var(--an-accent-rgb), 0.3);
     }
 }
 
@@ -634,7 +634,7 @@
     width: 31px;
     height: 31px;
     border-radius: $radius-full;
-    background: $sakura;
+    background: var(--an-accent);
     color: $black;
     border: 2px solid $black-soft;
     display: flex;
@@ -645,7 +645,7 @@
     transition: background $transition-fast, transform $transition-fast;
 
     &:hover {
-        background: color.adjust($sakura, $lightness: 6%);
+        background: var(--an-accent-hover);
         transform: scale(1.08);
     }
 }
@@ -716,7 +716,7 @@
         }
 
         &[aria-expanded="true"] {
-            border-color: rgba($sakura, 0.3);
+            border-color: rgba(var(--an-accent-rgb), 0.3);
             color: $white;
 
             .akd-password-collapse__chevron {
@@ -850,7 +850,7 @@
         &:hover { color: $white-muted; }
 
         &:focus-visible {
-            outline: 2px solid rgba($sakura, 0.6);
+            outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
             outline-offset: 1px;
         }
     }
@@ -876,7 +876,7 @@
 
         &:focus {
             outline: none;
-            border-color: rgba($sakura, 0.55);
+            border-color: rgba(var(--an-accent-rgb), 0.55);
             background: rgba($white, 0.05);
         }
 
@@ -972,7 +972,7 @@
         gap: 4px;
         font-size: $fs-xs;
         font-weight: $fw-semibold;
-        color: $sakura;
+        color: var(--an-accent);
         text-decoration: none;
         transition: gap $transition-fast, color $transition-fast;
 
@@ -982,7 +982,7 @@
         }
 
         &:hover {
-            color: color.adjust($sakura, $lightness: 8%);
+            color: var(--an-accent-hover);
             i { transform: translateX(2px); }
         }
     }
@@ -1013,6 +1013,7 @@
 
 .akd-achievement-card {
     @extend %akd-stat-surface;
+    position: relative;              // ensures ::after is clipped to the card
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1029,31 +1030,52 @@
         position: absolute;
         inset: 0;
         background: linear-gradient(120deg, transparent 30%, rgba($white, 0.07) 50%, transparent 70%);
-        background-size: 220% 100%;
-        background-position: -120% 0;
+        transform: translateX(-120%);
         opacity: 0;
         pointer-events: none;
+        will-change: transform, opacity;
     }
 
+    // One-shot sweep. `forwards` + opacity:0 at 100% means the shine
+    // exits and the card settles back to its original color instead of
+    // snapping back to the start of the animation.
     &:hover::after {
-        opacity: 1;
-        animation: akd-achievement-sweep 1s ease;
+        animation: akd-achievement-sweep 900ms ease-out forwards;
     }
 
-    &:hover .akd-achievement-card__icon-wrap i {
+    &:hover .akd-achievement-card__icon-wrap .akd-artwork {
         transform: scale(1.08);
     }
 
     &__new {
         position: absolute;
         top: $space-sm;
-        right: $space-sm;
+        left: $space-sm;
         font-size: 9px;
         font-weight: $fw-bold;
         letter-spacing: 0.05em;
         text-transform: uppercase;
-        color: $sakura;
-        background: $sakura-dim;
+        color: var(--an-accent);
+        background: var(--an-accent-dim);
+        padding: 2px 7px;
+        border-radius: $radius-full;
+        line-height: 1.4;
+        z-index: 1;
+    }
+
+    // Group count badge: mirrors __new on the right corner, same height and weight.
+    &__count {
+        position: absolute;
+        top: $space-sm;
+        right: $space-sm;
+        min-width: 20px;
+        text-align: center;
+        font-size: 9px;
+        font-weight: $fw-bold;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.4;
+        color: $white-muted;
+        background: rgba($white, 0.08);
         padding: 2px 7px;
         border-radius: $radius-full;
         z-index: 1;
@@ -1066,14 +1088,12 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: $sakura-dim;
-        color: $sakura;
+        background: var(--an-accent-dim);
+        color: var(--an-accent);
         font-size: $fs-md;
+        overflow: hidden;
 
-        i {
-            display: block;
-            transition: transform $transition-base;
-        }
+        .akd-artwork { transition: transform $transition-base; }
     }
 
     &__name {
@@ -1100,11 +1120,70 @@
 }
 
 @keyframes akd-achievement-sweep {
-    from { background-position: -120% 0; }
-    to   { background-position: 120% 0; }
+    0% {
+        opacity: 1;
+        transform: translateX(-120%);
+    }
+    99% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(120%);
+    }
 }
 
-// Achievement Detail Modal (reuses .akd-modal, generated by achievements.js)
+// Optional: respect reduced-motion preferences
+@media (prefers-reduced-motion: reduce) {
+    .akd-achievement-card:hover::after {
+        animation: none;
+    }
+}
+
+// ==========================================
+// SHARED ACHIEVEMENT ARTWORK (partials/achievement-artwork.php)
+// <i> for icons, <img> for svg/image. Each consumer owns its circular wrapper.
+// ==========================================
+// Image/svg artwork is drawn at the same size as a 2.75rem icon ($fs-2xl), whatever the size of the
+// circle that holds it. min(..., 100%) only stops it overflowing a circle smaller than that (the
+// 38px dashboard row), so it is never clipped. To change it for one consumer:
+//   .some-wrapper { --akd-artwork-size: 3.5rem; }
+:root {
+    --akd-artwork-size: 5rem;
+}
+
+.akd-artwork {
+    &--img {
+        display: block;
+        flex: 0 0 auto;
+        box-sizing: border-box;
+        max-width: none;
+        padding: 0;
+        object-fit: contain;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
+
+.akd-achievement-modal .akd-artwork {
+    &--img {
+        display: block;
+        flex: 0 0 auto;
+        box-sizing: border-box;
+        width: min(var(--akd-artwork-size), 100);
+        height: min(var(--akd-artwork-size), 100%);
+        max-width: none;
+        padding: 0;
+        object-fit: contain;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
+
+// ==========================================
+// ACHIEVEMENT DETAIL MODAL
+// Own overlay built by achievements.js; reuses the .akd-modal shell styles.
+// ==========================================
 .akd-achievement-modal__body {
     align-items: center;
     text-align: center;
@@ -1114,13 +1193,14 @@
     width: 96px;
     height: 96px;
     border-radius: $radius-full;
-    background: $sakura-dim;
-    color: $sakura;
+    background: var(--an-accent-dim);
+    color: var(--an-accent);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: $fs-2xl;
     margin: 0 auto;
+    overflow: hidden;
 }
 
 .akd-achievement-modal__name {
@@ -1136,6 +1216,14 @@
     margin-top: 4px;
 }
 
+.akd-achievement-modal__meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-xs;
+    margin-top: $space-xs;
+}
+
 .akd-achievement-modal__date {
     display: inline-block;
     font-size: 10px;
@@ -1143,7 +1231,19 @@
     color: $white-faint;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    margin-top: $space-xs;
+}
+
+// Per-slide New pill: only when THIS achievement qualifies.
+.akd-achievement-modal__new {
+    font-size: 9px;
+    font-weight: $fw-bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--an-accent);
+    background: var(--an-accent-dim);
+    padding: 2px 7px;
+    border-radius: $radius-full;
 }
 
 .akd-achievement-modal__story {
@@ -1155,6 +1255,162 @@
     padding-top: $space-md;
     border-top: 1px solid $black-line;
     width: 100%;
+}
+
+// ==========================================
+// ACHIEVEMENT CAROUSEL (achievement-carousel.js)
+// ==========================================
+.akd-achievement-carousel {
+    position: relative;
+    width: 100%;
+    touch-action: pan-y; // horizontal drags reach our pointer handlers, vertical scroll stays native
+
+    &__stage {
+        position: relative;
+    }
+
+    &__viewport {
+        overflow: hidden;
+    }
+
+    &__track {
+        display: flex;
+        will-change: transform;
+        transition: transform 320ms $ease-standard;
+    }
+
+    &__slide {
+        flex: 0 0 100%;
+        min-width: 0;
+    }
+
+    // Previous / next: desktop (fine pointer + hover) only; hidden on touch devices.
+    &__nav {
+        display: none;
+    }
+
+    &__story {
+        width: 100%;
+
+        &.is-entering {
+            animation: akd-achievement-story-in 240ms $ease-standard both;
+        }
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .akd-achievement-carousel__stage {
+        padding-inline: 52px; // gutters keep the arrows clear of the artwork and text
+    }
+
+    .akd-achievement-carousel__nav {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: $radius-full;
+        border: 1px solid $black-line;
+        background: rgba($white, 0.04);
+        color: $white-muted;
+        font-size: $fs-xs;
+        cursor: pointer;
+        transform: translateY(-50%);
+        transition: background $transition-fast, color $transition-fast,
+            border-color $transition-fast, opacity $transition-fast, transform $transition-fast;
+
+        &--prev { left: 0; }
+        &--next { right: 0; }
+
+        &:hover {
+            background: rgba($white, 0.09);
+            border-color: rgba($white, 0.2);
+            color: $white;
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
+            outline-offset: 2px;
+        }
+
+        &:active { transform: translateY(-50%) scale(0.94); }
+
+        // aria-disabled (not [disabled]) so a focused arrow never loses focus at the ends
+        &.is-disabled {
+            opacity: 0.3;
+            cursor: default;
+            background: rgba($white, 0.04);
+            border-color: $black-line;
+            color: $white-muted;
+            transform: translateY(-50%);
+        }
+    }
+}
+
+// Elastic dots: a resting dot per achievement and a stretching pill for the active one.
+// The pill is also taller than the dots, so position never relies on colour alone.
+.akd-achievement-dots {
+    --dot: 8px;
+    --gap: 8px;
+    display: flex;
+    justify-content: center;
+    margin-top: $space-md;
+
+    &[data-density="sm"] { --dot: 6px; --gap: 6px; }
+    &[data-density="xs"] { --dot: 4px; --gap: 4px; }
+
+    &__rail {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--gap);
+        max-width: 100%;
+        padding: 4px 0;
+    }
+
+    &__dot {
+        flex: 0 0 auto;
+        width: var(--dot);
+        height: var(--dot);
+        border-radius: $radius-full;
+        background: rgba($white, 0.22);
+    }
+
+    &__pill {
+        position: absolute;
+        top: 50%;
+        left: calc(var(--i, 0) * (var(--dot) + var(--gap)));
+        width: calc(var(--span, 0) * (var(--dot) + var(--gap)) + var(--dot));
+        height: calc(var(--dot) + 4px);
+        border-radius: $radius-full;
+        background: var(--an-accent);
+        transform: translateY(-50%);
+        transition: left 260ms $ease-standard, width 260ms $ease-standard;
+    }
+}
+
+@keyframes akd-achievement-story-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .akd-achievement-carousel__track,
+    .akd-achievement-carousel__nav,
+    .akd-achievement-dots__pill {
+        transition: none;
+    }
+
+    .akd-achievement-carousel__story.is-entering { animation: none; }
 }
 
 // ==========================================
@@ -1205,9 +1461,9 @@
         position: relative;
         
         &:hover .akd-timeline__node {
-            color: $sakura;
-            border-color: rgba($sakura, 0.4);
-            box-shadow: 0 0 12px rgba($sakura, 0.25);
+            color: var(--an-accent);
+            border-color: rgba(var(--an-accent-rgb), 0.4);
+            box-shadow: 0 0 12px rgba(var(--an-accent-rgb), 0.25);
         }
     }
     
@@ -1258,9 +1514,8 @@
     }
 }
 
-.akd-timeline__item:hover .akd-timeline__card {
-    transform: translateX(3px);
-}
+.akd-timeline.akd-timeline--spaced { margin-top: 2.5rem; }
+.akd-timeline__item:hover .akd-timeline__card { transform: translateX(3px); }
 
 // ==========================================
 // MOTION PREFERENCES — additions

@@ -4,9 +4,23 @@
  * Structure mirrors what a service/repository would return later —
  * swap each array for real data without touching the partials.
  */
+// ---- Achievements: AchievementService, same cards as the Achievements page ---
+// Rows are one per card (a group never repeats) and the total counts individual awards,
+// both derived from the same cards. On any failure the card shows its empty state and the
+// total stays 0 (the error is logged).
+$achievementRows        = [];
+$achievementEarnedCount = 0;
+
+try {
+    $memberId = (int) $auth->id();
+    $achievementCards       = \App\Services\AchievementService::make()->cards($memberId, $memberId);
+    $achievementRows        = \App\Support\AchievementPresenter::dashboardRows($achievementCards, 3);
+    $achievementEarnedCount = \App\Support\AchievementPresenter::earnedCount($achievementCards);
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
+}
 
 $dashboardData = [
-
     'welcome' => [
         'name'    => 'Emmanuel',
         'message' => "Here's what's happening around Anime Nigeria.",
@@ -55,60 +69,16 @@ $dashboardData = [
         ],
     ],
 
-    'notifications' => [
-        [
-            'icon'   => 'fa-trophy',
-            'accent' => 'gold',
-            'title'  => 'Achievement unlocked',
-            'text'   => 'You earned "First Blood" for your first trivia win.',
-            'time'   => '2h ago',
-            'unread' => true,
-        ],
-        [
-            'icon'   => 'fa-bell',
-            'accent' => 'sakura',
-            'title'  => 'Quiz reminder',
-            'text'   => 'Anime Trivia Night starts in 15 minutes.',
-            'time'   => '5h ago',
-            'unread' => true,
-        ],
-        [
-            'icon'   => 'fa-check-circle',
-            'accent' => 'teal',
-            'title'  => 'Voting is open',
-            'text'   => 'Community Awards voting is now open.',
-            'time'   => '1d ago',
-            'unread' => false,
-        ],
-    ],
+    'notifications' => [], // filled from the database below
 
     'progress' => [
         ['label' => 'Challenges Joined', 'value' => 14, 'icon' => 'fa-flag-checkered'],
         ['label' => 'Trivia Played',     'value' => 27, 'icon' => 'fa-brain'],
-        ['label' => 'Achievements',      'value' => 9,  'icon' => 'fa-medal'],
+        ['label' => 'Achievements',      'value' => $achievementEarnedCount,  'icon' => 'fa-medal'],
         ['label' => 'Awards Received',   'value' => 2,  'icon' => 'fa-trophy'],
     ],
 
-    'achievements' => [
-        [
-            'icon' => 'fa-bolt',
-            'name' => 'First Blood',
-            'text' => 'Won your first trivia round.',
-            'time' => '2h ago',
-        ],
-        [
-            'icon' => 'fa-fire',
-            'name' => 'On a Streak',
-            'text' => 'Joined 5 challenges in a row.',
-            'time' => '3d ago',
-        ],
-        [
-            'icon' => 'fa-star',
-            'name' => 'Fan Favourite',
-            'text' => 'Received 100 community votes.',
-            'time' => '1w ago',
-        ],
-    ],
+    'achievements' => $achievementRows, // artwork/name/text/time, derived above
 
     'announcements' => [], // filled from the database below
 
@@ -144,6 +114,28 @@ try {
             ];
         },
         \App\Services\AnnouncementService::make()->memberBatch(null, null, 4)['items']
+    );
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
+}
+
+// ---- Notifications preview ---------------------------------------------------
+// The member's own latest notifications, adapted to the icon/accent/title/text/
+// time/unread shape the dashboard partial renders. It asks for 4 and keeps 3 so it
+// shares the header dropdown's cached read (one cache entry, not two). The
+// dashboard never receives live notification objects; it is only ever as fresh
+// as the page load. On any failure the card shows its empty state.
+try {
+    $dashboardData['notifications'] = array_map(
+        static fn (array $item): array => [
+            'icon'   => $item['icon'],
+            'accent' => $item['accent'],
+            'title'  => $item['title'],
+            'text'   => $item['description'],
+            'time'   => $item['time'],
+            'unread' => $item['unread'],
+        ],
+        array_slice(\App\Services\NotificationService::make()->recent((int) $auth->id(), 4), 0, 3)
     );
 } catch (\Throwable $e) {
     \App\Core\Logger::error($e);

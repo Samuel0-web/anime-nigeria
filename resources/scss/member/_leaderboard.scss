@@ -49,8 +49,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: $sakura-dim;
-        color: $sakura;
+        background: var(--an-accent-dim);
+        color: var(--an-accent);
         font-weight: $fw-bold;
         font-family: $font-primary;
     }
@@ -91,7 +91,7 @@
 
         &:hover {
             transform: translateY(-2px) scale(1.01);
-            border-color: rgba($sakura, 0.2);
+            border-color: rgba(var(--an-accent-rgb), 0.2);
         }
 
         @media (min-width: $bp-md) {
@@ -125,8 +125,8 @@
         &--rank-3 .akd-podium__badge { background: $accent-ember-dim; color: $accent-ember; }
 
         &--current {
-            border-color: rgba($sakura, 0.45);
-            box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 1px rgba($sakura, 0.25),
+            border-color: rgba(var(--an-accent-rgb), 0.45);
+            box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 1px rgba(var(--an-accent-rgb), 0.25),
                 0 12px 32px rgba(0, 0, 0, 0.4);
         }
     }
@@ -190,8 +190,8 @@
         gap: 4px;
         font-size: 10px;
         font-weight: $fw-semibold;
-        color: $sakura;
-        background: $sakura-dim;
+        color: var(--an-accent);
+        background: var(--an-accent-dim);
         padding: 3px 8px;
         border-radius: $radius-full;
 
@@ -221,18 +221,18 @@
 
     &:hover {
         transform: translateY(-1px);
-        border-color: rgba($sakura, 0.2);
+        border-color: rgba(var(--an-accent-rgb), 0.2);
         background: rgba($white, 0.04);
     }
 
     &--current {
-        border-color: rgba($sakura, 0.4);
-        background: linear-gradient(135deg, rgba($sakura, 0.07), rgba($gold, 0.03));
-        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 1px rgba($sakura, 0.2);
+        border-color: rgba(var(--an-accent-rgb), 0.4);
+        background: linear-gradient(135deg, rgba(var(--an-accent-rgb), 0.07), rgba($gold, 0.03));
+        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 1px rgba(var(--an-accent-rgb), 0.2);
 
         &:hover {
-            background: linear-gradient(135deg, rgba($sakura, 0.07), rgba($gold, 0.03));
-            box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 1px rgba($sakura, 0.2);
+            background: linear-gradient(135deg, rgba(var(--an-accent-rgb), 0.07), rgba($gold, 0.03));
+            box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 1px rgba(var(--an-accent-rgb), 0.2);
         }
     }
 
@@ -283,8 +283,8 @@
     font-weight: $fw-bold;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: $sakura;
-    background: $sakura-dim;
+    color: var(--an-accent);
+    background: var(--an-accent-dim);
     padding: 1px 6px;
     border-radius: $radius-full;
 }
@@ -325,8 +325,8 @@
     gap: 4px;
     font-size: 10px;
     font-weight: $fw-semibold;
-    color: $sakura;
-    background: $sakura-dim;
+    color: var(--an-accent);
+    background: var(--an-accent-dim);
     padding: 3px 8px;
     border-radius: $radius-full;
     white-space: nowrap;
@@ -375,7 +375,7 @@
     transition: color $transition-fast;
 
     &:hover {
-        color: $sakura;
+        color: var(--an-accent);
         text-decoration: underline;
     }
 }
@@ -412,7 +412,7 @@
         padding-bottom: calc(#{$space-sm} + env(safe-area-inset-bottom));
         border-radius: $radius-lg;
         background: rgba($black-soft, 0.92);
-        border: 1px solid rgba($sakura, 0.3);
+        border: 1px solid rgba(var(--an-accent-rgb), 0.3);
         box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
         -webkit-backdrop-filter: blur(16px);
         backdrop-filter: blur(16px);
@@ -431,7 +431,7 @@
         font-weight: $fw-semibold;
         color: $white-muted;
 
-        strong { color: $sakura; }
+        strong { color: var(--an-accent); }
     }
 
     &__meta {
@@ -448,8 +448,8 @@
         gap: 4px;
         font-size: 10px;
         font-weight: $fw-semibold;
-        color: $sakura;
-        background: $sakura-dim;
+        color: var(--an-accent);
+        background: var(--an-accent-dim);
         padding: 3px 8px;
         border-radius: $radius-full;
         white-space: nowrap;
@@ -464,15 +464,15 @@
 // ==========================================
 @keyframes akd-highlight-pulse {
     0% {
-        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 0 rgba($sakura, 0.5);
-        border-color: rgba($sakura, 0.9);
+        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 0 rgba(var(--an-accent-rgb), 0.5);
+        border-color: rgba(var(--an-accent-rgb), 0.9);
     }
     70% {
-        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 14px rgba($sakura, 0);
-        border-color: rgba($sakura, 0.9);
+        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 14px rgba(var(--an-accent-rgb), 0);
+        border-color: rgba(var(--an-accent-rgb), 0.9);
     }
     100% {
-        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 0 rgba($sakura, 0);
+        box-shadow: 0 1px 0 rgba($white, 0.03) inset, 0 0 0 0 rgba(var(--an-accent-rgb), 0);
     }
 }
 

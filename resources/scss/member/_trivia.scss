@@ -82,10 +82,10 @@ $tf-purple: #8B5CF6;
     font-family: $font-primary;
 
     &--primary {
-        background: $sakura;
+        background: var(--an-accent);
         color: $black;
 
-        &:hover { background: color.adjust(#e8a3b3, $lightness: 6%); }
+        &:hover { background: var(--an-accent-hover); }
     }
 
     &--secondary {
@@ -116,9 +116,9 @@ $tf-purple: #8B5CF6;
     height: 56px;
     padding: 0 $space-sm;
     border-radius: $radius-full;
-    background: rgba($sakura, 0.12);
-    border: 1px solid rgba($sakura, 0.3);
-    color: $sakura;
+    background: rgba(var(--an-accent-rgb), 0.12);
+    border: 1px solid rgba(var(--an-accent-rgb), 0.3);
+    color: var(--an-accent);
     font-family: $font-mono;
     font-size: $fs-md;
     font-weight: $fw-bold;
@@ -193,7 +193,7 @@ $tf-purple: #8B5CF6;
         font-size: $fs-xs;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: $sakura;
+        color: var(--an-accent);
     }
 
     &__title {
@@ -261,7 +261,7 @@ $tf-purple: #8B5CF6;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 50% 30%, rgba($sakura, 0.1), $black-soft 70%);
+    background: radial-gradient(circle at 50% 30%, rgba(var(--an-accent-rgb), 0.1), $black-soft 70%);
 
     &__bg {
         position: absolute;
@@ -275,7 +275,7 @@ $tf-purple: #8B5CF6;
     &__shape {
         position: absolute;
         border-radius: $radius-full;
-        background: radial-gradient(circle, rgba($sakura, 0.22), transparent 70%);
+        background: radial-gradient(circle, rgba(var(--an-accent-rgb), 0.22), transparent 70%);
         filter: blur(8px);
         pointer-events: none;
     }
@@ -296,7 +296,7 @@ $tf-purple: #8B5CF6;
         font-size: $fs-xs;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: $sakura;
+        color: var(--an-accent);
         margin-top: $space-md;
     }
 
@@ -352,7 +352,7 @@ $tf-purple: #8B5CF6;
     max-height: calc(100vh - 12rem);
     border-radius: $radius-lg;
     border: 1px solid $black-line;
-    background: radial-gradient(circle at 50% 30%, rgba($sakura, 0.08), $black-soft 70%);
+    background: radial-gradient(circle at 50% 30%, rgba(var(--an-accent-rgb), 0.08), $black-soft 70%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -364,7 +364,7 @@ $tf-purple: #8B5CF6;
         height: 40px;
         border-radius: $radius-full;
         border: 3px solid rgba($white, 0.12);
-        border-top-color: $sakura;
+        border-top-color: var(--an-accent);
         animation: akd-trivia-spin 0.8s linear infinite;
     }
 
@@ -458,7 +458,7 @@ $tf-purple: #8B5CF6;
         left: 0;
         height: 4px;
         width: 100%;
-        background: $sakura;
+        background: var(--an-accent);
         transform-origin: left;
         animation: akd-trivia-shrink var(--duration, 5s) linear forwards;
     }
@@ -533,7 +533,7 @@ $tf-purple: #8B5CF6;
 
     &__points {
         font-size: 11px;
-        color: $sakura;
+        color: var(--an-accent);
         font-family: $font-mono;
     }
 }
@@ -558,7 +558,7 @@ $tf-purple: #8B5CF6;
         left: 0;
         height: 3px;
         width: 100%;
-        background: $sakura;
+        background: var(--an-accent);
         transform-origin: left;
         animation: akd-trivia-shrink var(--duration, 5s) linear forwards;
     }
@@ -791,7 +791,7 @@ $tf-purple: #8B5CF6;
     max-height: calc(100vh - 12rem);
     border-radius: $radius-lg;
     border: 1px solid $black-line;
-    background: radial-gradient(circle at 50% 15%, rgba($sakura, 0.14),
+    background: radial-gradient(circle at 50% 15%, rgba(var(--an-accent-rgb), 0.14),
         $black-soft 65%);
     display: flex;
     flex-direction: column;
@@ -808,7 +808,7 @@ $tf-purple: #8B5CF6;
         height: 96px;
         border-radius: $radius-full;
         object-fit: cover;
-        border: 3px solid $sakura;
+        border: 3px solid var(--an-accent);
         margin-bottom: $space-md;
     }
 
@@ -820,7 +820,7 @@ $tf-purple: #8B5CF6;
     }
 
     &__rank {
-        color: $sakura;
+        color: var(--an-accent);
         font-weight: $fw-semibold;
         margin: $space-xxs 0;
     }
@@ -918,7 +918,7 @@ $tf-purple: #8B5CF6;
 
     &__question-number {
         font-family: $font-mono;
-        color: $sakura;
+        color: var(--an-accent);
         font-size: $fs-xs;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -1357,7 +1357,7 @@ $tf-purple: #8B5CF6;
         height: 48px;
         border-radius: $radius-full;
         object-fit: cover;
-        border: 2px solid $sakura;
+        border: 2px solid var(--an-accent);
         flex-shrink: 0;
     }
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const COLORS = ["#e8a3b3", "#DF9A1B", "#6bbfba", "#a88cd8", "#e0935f"];
+const COLORS = ["var(--an-accent)", "#DF9A1B", "#6bbfba", "#a88cd8", "#e0935f"];
 const PRODUCTION_MS = 4200;
 const SPAWN_INTERVAL_MS = 300;
 const PIECES_PER_BATCH = 2;

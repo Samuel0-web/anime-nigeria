@@ -109,7 +109,7 @@
 .an-mobile-nav__link.is-active,
 .an-dropdown__link.is-active,
 .an-mobile-nav__sublink.is-active {
-    color: $sakura;
+    color: var(--an-accent);
 }
 
 .an-nav__caret {
@@ -172,7 +172,7 @@
     color: $white-muted;
     transition: background $transition-fast, color $transition-fast;
 
-    &:hover { background: $sakura-dim; color: $white; }
+    &:hover { background: var(--an-accent-dim); color: $white; }
 }
 
 
@@ -355,7 +355,7 @@
 
     &:hover {
         color: $white;
-        border-color: $sakura;
+        border-color: var(--an-accent);
     }
 }
 
@@ -381,7 +381,7 @@
     i { font-size: 1.1em; }
 
     &:hover { 
-        color: $sakura;
+        color: var(--an-accent);
     }
 }
 
@@ -396,7 +396,7 @@
 // matches the rest of the site.
 .fancybox__container {
     --fancybox-bg: #{rgba($black, 0.92)};
-    --fancybox-accent-color: #{$sakura};
+    --fancybox-accent-color: var(--an-accent);
 }
 
 .fancybox__caption {
@@ -411,6 +411,11 @@
 // =============================================================================
 .an-reveal {
     will-change: opacity, transform;
+}
+
+// Stagger index for .an-reveal. Replaces style="--i:N", which CSP blocks.
+@for $i from 0 through 15 {
+  [data-i="#{$i}"] { --i: #{$i}; }
 }
 
 .preloader {

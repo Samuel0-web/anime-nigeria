@@ -50,7 +50,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div class="an-features__grid">
-                <article class="an-features__card an-reveal" style="--i:0">
+                <article class="an-features__card an-reveal" data-i="0">
                     <div class="an-features__card-glow an-features__card-glow--sakura" aria-hidden="true"></div>
                     <div class="an-features__card-head">
                         <span class="an-features__icon an-features__icon--sakura"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <p class="an-features__card-text">Join conversations about the latest episodes, manga chapters, and anime news.</p>
                 </article>
 
-                <article class="an-features__card an-reveal" style="--i:1">
+                <article class="an-features__card an-reveal" data-i="1">
                     <div class="an-features__card-glow an-features__card-glow--ember" aria-hidden="true"></div>
                     <div class="an-features__card-head">
                         <span class="an-features__icon an-features__icon--ember"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
@@ -68,7 +68,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <p class="an-features__card-text">Complete weekly challenges and earn recognition within the community.</p>
                 </article>
 
-                <article class="an-features__card an-reveal" style="--i:2">
+                <article class="an-features__card an-reveal" data-i="2">
                     <div class="an-features__card-glow an-features__card-glow--violet" aria-hidden="true"></div>
                     <div class="an-features__card-head">
                         <span class="an-features__icon an-features__icon--violet"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
@@ -77,7 +77,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <p class="an-features__card-text">Test your anime knowledge against other fans in live events.</p>
                 </article>
 
-                <article class="an-features__card an-reveal" style="--i:3">
+                <article class="an-features__card an-reveal" data-i="3">
                     <div class="an-features__card-glow an-features__card-glow--gold" aria-hidden="true"></div>
                     <div class="an-features__card-head">
                         <span class="an-features__icon an-features__icon--gold"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span>
@@ -86,7 +86,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <p class="an-features__card-text">Discover articles, reviews, and editorials written by passionate community members.</p>
                 </article>
 
-                <article class="an-features__card an-reveal" style="--i:4">
+                <article class="an-features__card an-reveal" data-i="4">
                     <div class="an-features__card-glow an-features__card-glow--teal" aria-hidden="true"></div>
                     <div class="an-features__card-head">
                         <span class="an-features__icon an-features__icon--teal"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span>
@@ -95,7 +95,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <p class="an-features__card-text">Stay updated with online gatherings and physical anime events across Nigeria.</p>
                 </article>
 
-                <article class="an-features__card an-reveal" style="--i:5">
+                <article class="an-features__card an-reveal" data-i="5">
                     <div class="an-features__card-glow an-features__card-glow--crimson" aria-hidden="true"></div>
                     <div class="an-features__card-head">
                         <span class="an-features__icon an-features__icon--crimson"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
@@ -122,7 +122,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div class="an-blog__grid">
-                <article class="an-blog__featured-post an-reveal" style="--i:0">
+                <article class="an-blog__featured-post an-reveal" data-i="0">
                     <div class="an-blog__featured-media" aria-hidden="true">
                         <!-- Swap for a real <img class="an-blog__featured-image" src="..." alt="..."> once article images exist -->
                         <i class="fa-solid fa-clapperboard an-blog__media-icon" aria-hidden="true"></i>
@@ -148,7 +148,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </article>
 
                 <div class="an-blog__secondary">
-                    <article class="an-blog__post an-reveal" style="--i:1">
+                    <article class="an-blog__post an-reveal" data-i="1">
                         <div class="an-blog__post-media" aria-hidden="true">
                             <i class="fa-solid fa-fire an-blog__media-icon" aria-hidden="true"></i>
                         </div>
@@ -166,7 +166,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </article>
 
-                    <article class="an-blog__post an-reveal" style="--i:2">
+                    <article class="an-blog__post an-reveal" data-i="2">
                         <div class="an-blog__post-media" aria-hidden="true">
                             <i class="fa-solid fa-gem an-blog__media-icon" aria-hidden="true"></i>
                         </div>
@@ -184,7 +184,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </article>
 
-                    <article class="an-blog__post an-reveal" style="--i:3">
+                    <article class="an-blog__post an-reveal" data-i="3">
                         <div class="an-blog__post-media" aria-hidden="true">
                             <i class="fa-solid fa-users an-blog__media-icon" aria-hidden="true"></i>
                         </div>
@@ -227,7 +227,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div class="an-challenge__panel">
-                <div class="an-challenge__info an-reveal" style="--i:0">
+                <div class="an-challenge__info an-reveal" data-i="0">
                     <span class="an-challenge__status">
                         <span class="an-challenge__status-dot" aria-hidden="true"></span>
                         LIVE
@@ -277,7 +277,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                 </div>
 
-                <div class="an-challenge__visual an-reveal" style="--i:1">
+                <div class="an-challenge__visual an-reveal" data-i="1">
                     <div class="an-challenge__preview">
                         <div class="an-challenge__preview-glow" aria-hidden="true"></div>
                         <div class="an-challenge__preview-shape an-challenge__preview-shape--diamond" aria-hidden="true"></div>
@@ -346,7 +346,7 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="an-container an-spotlight__inner">
             <div class="an-spotlight__panel">
-                <div class="an-spotlight__content an-reveal" style="--i:0">
+                <div class="an-spotlight__content an-reveal" data-i="0">
                     <span class="an-eyebrow an-spotlight__eyebrow"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> This Week's Spotlight</span>
                     <span class="an-spotlight__category">Anime Recommendation</span>
 
@@ -362,7 +362,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                 </div>
 
-                <div class="an-spotlight__showcase an-reveal" style="--i:1">
+                <div class="an-spotlight__showcase an-reveal" data-i="1">
                     <div class="an-spotlight__image-frame">
                         <img class="an-spotlight__image" src="/uploads/frieren-poster.webp" alt="Frieren: Beyond Journey's End Poster" loading="lazy">
                         <div class="an-spotlight__image-overlay" aria-hidden="true"></div>
@@ -390,7 +390,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div class="an-gallery__grid">
-                <a href="/gallery/lagos-anime-meetup" class="an-gallery__item an-gallery__item--tall an-reveal" style="--i:0">
+                <a href="/gallery/lagos-anime-meetup" class="an-gallery__item an-gallery__item--tall an-reveal" data-i="0">
                     <img src="https://picsum.photos/seed/an-lagos-meetup/600/900" alt="" class="an-gallery__image" loading="lazy">
                     <span class="an-gallery__overlay" aria-hidden="true"></span>
                     <span class="an-gallery__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -400,7 +400,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/otaku-hangout" class="an-gallery__item an-gallery__item--square an-reveal" style="--i:2">
+                <a href="/gallery/otaku-hangout" class="an-gallery__item an-gallery__item--square an-reveal" data-i="2">
                     <img src="https://picsum.photos/seed/an-otaku-hangout/600/900" alt="" class="an-gallery__image" loading="lazy">
                     <span class="an-gallery__overlay" aria-hidden="true"></span>
                     <span class="an-gallery__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -410,7 +410,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/cosplay-competition" class="an-gallery__item an-gallery__item--wide an-reveal" style="--i:1">
+                <a href="/gallery/cosplay-competition" class="an-gallery__item an-gallery__item--wide an-reveal" data-i="1">
                     <img src="https://picsum.photos/seed/an-cosplay-comp/900/500" alt="" class="an-gallery__image" loading="lazy">
                     <span class="an-gallery__overlay" aria-hidden="true"></span>
                     <span class="an-gallery__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -420,7 +420,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/manga-reading-circle" class="an-gallery__item an-gallery__item--portrait an-reveal" style="--i:2">
+                <a href="/gallery/manga-reading-circle" class="an-gallery__item an-gallery__item--portrait an-reveal" data-i="2">
                     <img src="https://picsum.photos/seed/an-manga-reading/700/700" alt="" class="an-gallery__image" loading="lazy">
                     <span class="an-gallery__overlay" aria-hidden="true"></span>
                     <span class="an-gallery__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -430,7 +430,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/one-piece-watch-party" class="an-gallery__item an-gallery__item--square an-reveal" style="--i:2">
+                <a href="/gallery/one-piece-watch-party" class="an-gallery__item an-gallery__item--square an-reveal" data-i="2">
                     <img src="https://picsum.photos/seed/an-op-watch-party/700/700" alt="" class="an-gallery__image" loading="lazy">
                     <span class="an-gallery__overlay" aria-hidden="true"></span>
                     <span class="an-gallery__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -440,7 +440,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/community-game-night" class="an-gallery__item an-gallery__item--tall an-reveal" style="--i:3">
+                <a href="/gallery/community-game-night" class="an-gallery__item an-gallery__item--tall an-reveal" data-i="3">
                     <img src="https://picsum.photos/seed/an-game-night/600/900" alt="" class="an-gallery__image" loading="lazy">
                     <span class="an-gallery__overlay" aria-hidden="true"></span>
                     <span class="an-gallery__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -450,7 +450,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/anime-awards-volunteers" class="an-gallery__item an-gallery__item--landscape an-reveal" style="--i:4">
+                <a href="/gallery/anime-awards-volunteers" class="an-gallery__item an-gallery__item--landscape an-reveal" data-i="4">
                     <img src="https://picsum.photos/seed/an-awards-volunteers/1200/560" alt="" class="an-gallery__image" loading="lazy">
                     <span class="an-gallery__overlay" aria-hidden="true"></span>
                     <span class="an-gallery__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -460,7 +460,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </span>
                 </a>
 
-                <a href="/gallery/artist-alley-showcase" class="an-gallery__item an-gallery__item--portrait an-reveal" style="--i:5">
+                <a href="/gallery/artist-alley-showcase" class="an-gallery__item an-gallery__item--portrait an-reveal" data-i="5">
                     <img src="https://picsum.photos/seed/an-artist-alley/600/900" alt="" class="an-gallery__image" loading="lazy">
                     <span class="an-gallery__overlay" aria-hidden="true"></span>
                     <span class="an-gallery__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>

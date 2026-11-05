@@ -27,7 +27,7 @@ $percentFull = min(100, (int) round($capacity['total'] / max(1, $capacity['max']
 
     <div class="akd-challenge-capacity<?= $capacity['isFull'] ? ' akd-challenge-capacity--full' : '' ?>">
         <div class="akd-challenge-capacity__bar" aria-hidden="true">
-            <div class="akd-challenge-capacity__bar-fill" style="width: <?= $percentFull ?>%"></div>
+            <div class="akd-challenge-capacity__bar-fill" data-style="width: <?= $percentFull ?>%"></div>
         </div>
         <p class="akd-challenge-capacity__text">
             <?php if ($capacity['isFull']): ?>

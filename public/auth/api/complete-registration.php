@@ -19,6 +19,8 @@ $data = json_decode(file_get_contents('php://input'), true);
 $username = trim($data['username'] ?? '');
 
 if ($auth->completeRegistration($username)) {
+    \App\Services\AchievementTriggers::afterRegistration($userId); // $userId is read from the session at the top
+
     echo json_encode([
         'success' => true,
         'redirect' => '/dashboard'

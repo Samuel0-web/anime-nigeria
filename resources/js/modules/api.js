@@ -64,6 +64,11 @@ export async function api(url, options = {}) {
         return data;
     }
 
+    // Maintenance was switched on while this page was open: show the maintenance page.
+    if (response.status === 503 && data.maintenance === true) {
+        window.location.reload();
+    }
+
     // Everything else that's an error
     if (!response.ok) {
         const err = new Error(data.message || `HTTP ${response.status}`);

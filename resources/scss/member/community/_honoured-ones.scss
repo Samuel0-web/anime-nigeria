@@ -8,7 +8,7 @@
 $anca-accents: (
     'gold':    $gold,
     'teal':    $accent-teal,
-    'sakura':  $sakura,
+    'sakura':  var(--an-accent),
     'violet':  $accent-violet,
     'ember':   $accent-ember,
     'crimson': $accent-crimson,
@@ -335,7 +335,11 @@ $anca-accents: (
 
         @each $name, $color in $anca-accents {
             &--#{$name} {
-                background: linear-gradient(160deg, rgba($color, 0.5), rgba($color, 0.14));
+                @if $name == 'sakura' {
+                    background: linear-gradient(160deg, rgba(var(--an-accent-rgb), 0.5), rgba(var(--an-accent-rgb), 0.14));
+                } @else {
+                    background: linear-gradient(160deg, rgba($color, 0.5), rgba($color, 0.14));
+                }
             }
         }
     }

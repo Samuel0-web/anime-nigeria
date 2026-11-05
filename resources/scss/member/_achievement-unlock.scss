@@ -1,0 +1,124 @@
+.akd-unlock-host {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    z-index: 1100; // raise it if it ever sits under a modal
+}
+
+.akd-unlock {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: min(24rem, calc(100vw - 1.5rem));
+    padding: 0.5rem 0.5rem 0.5rem 0.625rem;
+    border: 1px solid rgba(223, 154, 27, 0.45);
+    border-radius: 1rem;
+    background: #1a1a20;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    color: #f4f1ea;
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none; // lets the swipe-up gesture reach pointer events on touch screens
+    transform: translate3d(-50%, calc(-100% - 1.5rem), 0);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+
+    &.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate3d(-50%, 0, 0);
+    }
+
+    &.is-dragging {
+        transition: none;
+    }
+
+    &__link {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 0.75rem;
+        min-width: 0;
+        border-radius: 0.75rem;
+        color: inherit;
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: 2px solid #df9a1b;
+            outline-offset: 2px;
+        }
+    }
+
+    &__art {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.75rem;
+        background: rgba(223, 154, 27, 0.14);
+        color: #df9a1b;
+        font-size: 1.25rem;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    &__eyebrow {
+        color: #df9a1b;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    &__name {
+        overflow: hidden;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__close {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: rgba(244, 241, 234, 0.7);
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f4f1ea;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #df9a1b;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transform: translate3d(-50%, 0, 0);
+        transition: opacity 0.15s linear;
+    }
+}

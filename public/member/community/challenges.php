@@ -49,7 +49,7 @@ $accentStyle = sprintf(
 <main class="akd-content">
     <div class="akd-challenge-page" data-challenge-app 
         data-challenge-phase="<?= htmlspecialchars($challenge['phase']) ?>"
-        style="<?= htmlspecialchars($accentStyle) ?>"
+        data-style="<?= htmlspecialchars($accentStyle) ?>"
     >
         <?php require $partialsDir . '/hero.php'; ?>
 

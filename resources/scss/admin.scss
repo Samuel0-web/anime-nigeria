@@ -5,7 +5,13 @@
 @use "select-menu";
 @use "modal";
 @use "admin/frame";
+@use "admin/notifications";
 @use "admin/profile";
+@use "member/settings" as member-settings;
+@use "admin/settings" as admin-settings;
 @use "admin/announcements";
 @use "admin/blog";
 @use "admin/blog-editor";
+@use "admin/bug-reports";
+@use "admin/step-up";
+@use "admin/audit";

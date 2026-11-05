@@ -70,7 +70,18 @@ $canonicalUrl = rtrim((string) \App\Core\Config::get('APP_URL'), '/') . $canonic
   <link rel="icon" type="image/png" sizes="32x32" href="/uploads/logos/upscalemedia-transformed (1).png">
   <link rel="apple-touch-icon" sizes="180x180" href="/uploads/logos/upscalemedia-transformed (1).png">
 
-  <?php vite('public'); ?>
+  <script<?= \App\Security\Nonce::attr() ?>>
+    (function () {
+        try {
+            var accent = localStorage.getItem('anime-nigeria:accent');
+            if (accent === 'emerald') accent = 'lime';
+            if (accent === 'rose') accent = 'orange';
+            if (typeof accent === 'string') document.documentElement.setAttribute('data-an-accent', accent);
+        } catch (e) {}
+    })();
+</script>
+
+    <?php vite('public'); ?>
 </head>
 <body>
 

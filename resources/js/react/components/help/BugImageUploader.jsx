@@ -8,27 +8,35 @@ export default function BugImageUploader({ images, onChange, onError }) {
     const inputRef = useRef(null);
 
     const handleFiles = (fileList) => {
-        onError("");
-
+        const messages = [];
+        const incoming = Array.from(fileList);
         const remainingSlots = MAX_IMAGES - images.length;
-        const files = Array.from(fileList).slice(0, remainingSlots);
         const accepted = [];
 
-        files.forEach((file) => {
+        if (incoming.length > remainingSlots) {
+            messages.push(`You can attach up to ${MAX_IMAGES} images.`);
+        }
+
+        incoming.slice(0, remainingSlots).forEach((file) => {
+            const id = `${file.name}-${file.lastModified}-${file.size}`;
+
             if (!ACCEPTED_TYPES.includes(file.type)) {
-                onError(`${file.name} isn't a supported image type (PNG, JPG or WEBP).`);
+                messages.push(`${file.name} isn't a supported image type (PNG, JPG or WEBP).`);
                 return;
             }
             if (file.size > MAX_SIZE_BYTES) {
-                onError(`${file.name} is larger than 2 MB.`);
+                messages.push(`${file.name} is larger than 2 MB.`);
                 return;
             }
-            accepted.push({
-                id: `${file.name}-${file.lastModified}-${file.size}`,
-                file,
-                previewUrl: URL.createObjectURL(file),
-            });
+            if (images.some((image) => image.id === id) || accepted.some((image) => image.id === id)) {
+                messages.push(`${file.name} is already attached.`);
+                return;
+            }
+
+            accepted.push({ id, file, previewUrl: URL.createObjectURL(file) });
         });
+
+        onError(messages.join(" "));
 
         if (accepted.length > 0) {
             onChange([...images, ...accepted]);
@@ -44,6 +52,7 @@ export default function BugImageUploader({ images, onChange, onError }) {
         const target = images.find((image) => image.id === id);
         if (target) URL.revokeObjectURL(target.previewUrl);
         onChange(images.filter((image) => image.id !== id));
+        onError("");
     };
 
     return (
@@ -56,9 +65,8 @@ export default function BugImageUploader({ images, onChange, onError }) {
                 {images.map((image) => (
                     <div className="akd-bug-images__preview" key={image.id}>
                         <img src={image.previewUrl} alt="" />
-                        <button
-                            type="button"
-                            className="akd-bug-images__remove"
+                        
+                        <button type="button" className="akd-bug-images__remove"
                             onClick={() => removeImage(image.id)}
                             aria-label={`Remove ${image.file.name}`}
                         >
@@ -68,9 +76,7 @@ export default function BugImageUploader({ images, onChange, onError }) {
                 ))}
 
                 {images.length < MAX_IMAGES && (
-                    <button
-                        type="button"
-                        className="akd-bug-images__add"
+                    <button type="button" className="akd-bug-images__add"
                         onClick={() => inputRef.current?.click()}
                     >
                         <i className="fa-solid fa-plus" aria-hidden="true" />
@@ -79,13 +85,8 @@ export default function BugImageUploader({ images, onChange, onError }) {
                 )}
             </div>
 
-            <input
-                ref={inputRef}
-                type="file"
-                accept={ACCEPTED_TYPES.join(",")}
-                multiple
-                hidden
-                onChange={handleInputChange}
+            <input ref={inputRef} type="file" accept={ACCEPTED_TYPES.join(",")} multiple
+                hidden onChange={handleInputChange}
             />
         </div>
     );

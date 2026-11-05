@@ -13,7 +13,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-trivia-winners-hero__glow" aria-hidden="true"></div>
 
         <div class="an-container an-trivia-winners-hero__inner">
-            <div class="an-trivia-winners-hero__content an-reveal" style="--i:0">
+            <div class="an-trivia-winners-hero__content an-reveal" data-i="0">
                 <span class="an-eyebrow an-trivia-winners-hero__eyebrow">Anime Trivia</span>
 
                 <h1 class="an-trivia-winners-hero__heading" id="an-trivia-winners-hero-heading">How Trivia Winners Are Chosen</h1>
@@ -54,7 +54,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 <div class="an-trivia-winners-steps__track" aria-hidden="true"></div>
 
                 <ol class="an-trivia-winners-steps__list">
-                    <li class="an-trivia-winners-steps__step an-reveal" style="--i:0">
+                    <li class="an-trivia-winners-steps__step an-reveal" data-i="0">
                         <span class="an-trivia-winners-steps__icon">
                             <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
                             <span class="an-trivia-winners-steps__number" aria-hidden="true">01</span>
@@ -63,7 +63,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-trivia-winners-steps__text">Participate in available Anime Trivia quizzes and answer every question before time expires.</p>
                     </li>
 
-                    <li class="an-trivia-winners-steps__step an-reveal" style="--i:1">
+                    <li class="an-trivia-winners-steps__step an-reveal" data-i="1">
                         <span class="an-trivia-winners-steps__icon">
                             <i class="fa-solid fa-bolt" aria-hidden="true"></i>
                             <span class="an-trivia-winners-steps__number" aria-hidden="true">02</span>
@@ -72,7 +72,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-trivia-winners-steps__text">Correct answers and faster response times contribute to stronger overall performances.</p>
                     </li>
 
-                    <li class="an-trivia-winners-steps__step an-reveal" style="--i:2">
+                    <li class="an-trivia-winners-steps__step an-reveal" data-i="2">
                         <span class="an-trivia-winners-steps__icon">
                             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                             <span class="an-trivia-winners-steps__number" aria-hidden="true">03</span>
@@ -81,7 +81,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-trivia-winners-steps__text">Completed quiz results are reviewed to help ensure fair competition and accurate rankings.</p>
                     </li>
 
-                    <li class="an-trivia-winners-steps__step an-reveal" style="--i:3">
+                    <li class="an-trivia-winners-steps__step an-reveal" data-i="3">
                         <span class="an-trivia-winners-steps__icon">
                             <i class="fa-solid fa-trophy" aria-hidden="true"></i>
                             <span class="an-trivia-winners-steps__number" aria-hidden="true">04</span>
@@ -112,37 +112,37 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-trivia-winners-recognition__grid">
-                <article class="an-trivia-winners-recognition__card an-reveal" style="--i:0">
+                <article class="an-trivia-winners-recognition__card an-reveal" data-i="0">
                     <span class="an-trivia-winners-recognition__icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-winners-recognition__card-title">Weekly Recognition</h3>
                     <p class="an-trivia-winners-recognition__card-text">Outstanding performers may be recognised among the week's top Anime Trivia competitors.</p>
                 </article>
 
-                <article class="an-trivia-winners-recognition__card an-reveal" style="--i:1">
+                <article class="an-trivia-winners-recognition__card an-reveal" data-i="1">
                     <span class="an-trivia-winners-recognition__icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-winners-recognition__card-title">Monthly Champions</h3>
                     <p class="an-trivia-winners-recognition__card-text">Consistent high performers can earn recognition as monthly Anime Trivia champions.</p>
                 </article>
 
-                <article class="an-trivia-winners-recognition__card an-reveal" style="--i:2">
+                <article class="an-trivia-winners-recognition__card an-reveal" data-i="2">
                     <span class="an-trivia-winners-recognition__icon"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-winners-recognition__card-title">Leaderboard Achievement</h3>
                     <p class="an-trivia-winners-recognition__card-text">Strong performances help members climb the leaderboard and build a lasting competitive record.</p>
                 </article>
 
-                <article class="an-trivia-winners-recognition__card an-reveal" style="--i:3">
+                <article class="an-trivia-winners-recognition__card an-reveal" data-i="3">
                     <span class="an-trivia-winners-recognition__icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-winners-recognition__card-title">Consistency Matters</h3>
                     <p class="an-trivia-winners-recognition__card-text">Success comes from performing well across multiple quizzes, not just a single challenge.</p>
                 </article>
 
-                <article class="an-trivia-winners-recognition__card an-reveal" style="--i:4">
+                <article class="an-trivia-winners-recognition__card an-reveal" data-i="4">
                     <span class="an-trivia-winners-recognition__icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-winners-recognition__card-title">Fair Competition</h3>
                     <p class="an-trivia-winners-recognition__card-text">Every recognised achievement is based on verified scores earned through honest participation.</p>
                 </article>
 
-                <article class="an-trivia-winners-recognition__card an-reveal" style="--i:5">
+                <article class="an-trivia-winners-recognition__card an-reveal" data-i="5">
                     <span class="an-trivia-winners-recognition__icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span>
                     <h3 class="an-trivia-winners-recognition__card-title">Community Recognition</h3>
                     <p class="an-trivia-winners-recognition__card-text">Top performers become part of Anime Nigeria's growing Trivia community and are celebrated for their achievements.</p>

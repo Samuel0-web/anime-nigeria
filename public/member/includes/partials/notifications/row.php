@@ -1,11 +1,18 @@
 <?php
 /**
- * @var array{id:string,category:string,accent:string,icon:string,title:string,description:string,time:string,unread:bool,cta?:array} $item
- * @var string $slug
+ * @var array{id:string,type:string,category:string,accent:string,icon:string,title:string,description:string,time:string,ts:int,unread:bool,cta?:array} $item
+ *
+ * Shared by the full page and the list API. cta.url is validated when the
+ * notification is created (relative path or http/https only) and escaped here.
  */
-$hasCta = !empty($item['cta']['label']) && !empty($item['cta']['url']);
+$hasCta   = !empty($item['cta']['label']) && !empty($item['cta']['url']);
+$isUnread = !empty($item['unread']);
 ?>
-<li class="akd-notify-row" role="listitem" data-notify-row="<?= htmlspecialchars($slug) ?>" data-notify-id="<?= htmlspecialchars($item['id']) ?>">
+<li class="akd-notify-row<?= $isUnread ? ' akd-notify-row--unread' : '' ?>" role="listitem"
+    data-notify-row="<?= htmlspecialchars($item['type']) ?>"
+    data-notify-id="<?= htmlspecialchars($item['id']) ?>"
+    data-notify-unread="<?= $isUnread ? '1' : '0' ?>"
+>
     <button type="button" class="akd-notify-row__select" data-notify-select aria-pressed="false"
         aria-label="Select <?= htmlspecialchars($item['title']) ?>"
     >
@@ -19,7 +26,8 @@ $hasCta = !empty($item['cta']['label']) && !empty($item['cta']['url']);
     <div class="akd-notify-row__body">
         <div class="akd-notify-row__top">
             <span class="akd-notify-row__category"><?= htmlspecialchars($item['category']) ?></span>
-            <span class="akd-notify-row__time"><?= htmlspecialchars($item['time']) ?></span>
+            <?php if ($isUnread): ?><span class="akd-visually-hidden">New</span><?php endif; ?>
+            <span class="akd-notify-row__time" data-ts="<?= (int) ($item['ts'] ?? 0) ?>"><?= htmlspecialchars($item['time']) ?></span>
         </div>
 
         <h3 class="akd-notify-row__title"><?= htmlspecialchars($item['title']) ?></h3>

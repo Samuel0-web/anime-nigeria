@@ -1,9 +1,12 @@
 import '../scss/public.scss';
+import { initAccentColor } from './modules/accent-color.js';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import "@fontsource/atkinson-hyperlegible/400.css";
 import "@fontsource/atkinson-hyperlegible/700.css";
 import "@fontsource/jetbrains-mono/500.css";
 import { initStickyHeader } from './modules/sticky-header.js';
+
+initAccentColor();
 import { initDropdowns } from './modules/dropdowns.js';
 import { initMobileNav } from './modules/mobile-nav.js';
 import { initScrollReveal } from './modules/scroll-reveal.js';

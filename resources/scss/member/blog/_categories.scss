@@ -55,9 +55,9 @@
     }
 
     &.is-active {
-        background: $sakura-dim;
-        border-color: rgba($sakura, 0.3);
-        color: $sakura;
+        background: var(--an-accent-dim);
+        border-color: rgba(var(--an-accent-rgb), 0.3);
+        color: var(--an-accent);
     }
 }
 

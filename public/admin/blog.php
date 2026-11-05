@@ -3,7 +3,6 @@ use App\Core\Logger;
 use App\Security\Nonce;
 use App\Services\BlogAdminService;
 use App\Services\BlogBannedWordService;
-
 $page_title       = 'Blog';
 $page_description = 'Write, schedule and publish articles, and manage categories and comment moderation.';
 
@@ -11,6 +10,8 @@ $breadcrumbs = [
     ['label' => 'Dashboard', 'url' => '/home'],
     ['label' => 'Blog', 'url' => null],
 ];
+
+$page_key = 'blog';
 
 require_once __DIR__ . '/partials/header.php';
 

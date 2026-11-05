@@ -19,10 +19,10 @@ $remaining  = array_slice($categories, 1, null, true); // preserve original keys
 $pad        = static fn(int $n): string => str_pad((string) $n, 2, '0', STR_PAD_LEFT);
 ?>
 <section class="akd-anca-section" aria-labelledby="anca-winners-wall-heading">
-    <header class="akd-anca-section__header" style="max-width: none; text-align: center; margin-inline: auto;">
-        <p class="akd-anca-section__eyebrow" style="justify-content: center;">Meet the Winners</p>
+    <header class="akd-anca-section__header akd-anca-section__header--center">
+        <p class="akd-anca-section__eyebrow akd-anca-section__eyebrow--center">Meet the Winners</p>
         <h2 class="akd-anca-section__title" id="anca-winners-wall-heading">The members recognised this year</h2>
-        <p class="akd-anca-section__desc" style="margin-inline: auto;">The members recognised across this year's community categories.</p>
+        <p class="akd-anca-section__desc akd-anca-section__desc--center">The members recognised across this year's community categories.</p>
     </header>
 
     <div class="akd-anca-winner-wall">
@@ -38,7 +38,7 @@ $pad        = static fn(int $n): string => str_pad((string) $n, 2, '0', STR_PAD_
             $alt      = $loopIndex % 2 === 1;
             $loopIndex++;
             ?>
-            <article class="akd-anca-winner-row<?= $alt ? ' akd-anca-winner-row--alt' : '' ?>" style="--anca-row-delay: <?= $loopIndex * 60 ?>ms;">
+            <article class="akd-anca-winner-row<?= $alt ? ' akd-anca-winner-row--alt' : '' ?>" data-i="<?= $loopIndex - 1 ?>">
                 <p class="akd-anca-winner-row__index" aria-hidden="true"><?= htmlspecialchars($pad($position)) ?> / <?= htmlspecialchars($pad($total)) ?></p>
 
                 <div class="akd-anca-winner-row__content">

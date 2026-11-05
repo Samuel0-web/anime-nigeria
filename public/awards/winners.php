@@ -13,7 +13,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-winners-hero__glow" aria-hidden="true"></div>
 
         <div class="an-container an-winners-hero__inner">
-            <div class="an-winners-hero__content an-reveal" style="--i:0">
+            <div class="an-winners-hero__content an-reveal" data-i="0">
                 <span class="an-eyebrow an-winners-hero__eyebrow">Anime Nigeria Awards</span>
                 <h1 class="an-winners-hero__heading" id="an-winners-hero-heading">How Winners Are Chosen</h1>
 
@@ -55,7 +55,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 <div class="an-winners-steps__track" aria-hidden="true"></div>
 
                 <ol class="an-winners-steps__list">
-                    <li class="an-winners-steps__step an-reveal" style="--i:0">
+                    <li class="an-winners-steps__step an-reveal" data-i="0">
                         <span class="an-winners-steps__icon">
                             <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>
                             <span class="an-winners-steps__number" aria-hidden="true">01</span>
@@ -65,7 +65,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-winners-steps__text">Once the official voting period ends, no additional votes are accepted.</p>
                     </li>
 
-                    <li class="an-winners-steps__step an-reveal" style="--i:1">
+                    <li class="an-winners-steps__step an-reveal" data-i="1">
                         <span class="an-winners-steps__icon">
                             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                             <span class="an-winners-steps__number" aria-hidden="true">02</span>
@@ -75,7 +75,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-winners-steps__text">Submitted votes are reviewed to help ensure fairness and remove invalid activity where necessary.</p>
                     </li>
 
-                    <li class="an-winners-steps__step an-reveal" style="--i:2">
+                    <li class="an-winners-steps__step an-reveal" data-i="2">
                         <span class="an-winners-steps__icon">
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                             <span class="an-winners-steps__number" aria-hidden="true">03</span>
@@ -85,7 +85,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-winners-steps__text">Verified results are carefully prepared before the official announcement.</p>
                     </li>
 
-                    <li class="an-winners-steps__step an-reveal" style="--i:3">
+                    <li class="an-winners-steps__step an-reveal" data-i="3">
                         <span class="an-winners-steps__icon">
                             <i class="fa-solid fa-trophy" aria-hidden="true"></i>
                             <span class="an-winners-steps__number" aria-hidden="true">04</span>
@@ -120,25 +120,25 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-winners-recognition__grid">
-                <article class="an-winners-recognition__card an-reveal" style="--i:0">
+                <article class="an-winners-recognition__card an-reveal" data-i="0">
                     <span class="an-winners-recognition__icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
                     <h3 class="an-winners-recognition__card-title">Community Recognition</h3>
                     <p class="an-winners-recognition__card-text">Winning reflects the collective support and appreciation of the Anime Nigeria community.</p>
                 </article>
 
-                <article class="an-winners-recognition__card an-reveal" style="--i:1">
+                <article class="an-winners-recognition__card an-reveal" data-i="1">
                     <span class="an-winners-recognition__icon"><i class="fa-solid fa-scroll" aria-hidden="true"></i></span>
                     <h3 class="an-winners-recognition__card-title">Hall of Honour</h3>
                     <p class="an-winners-recognition__card-text">Every official winner becomes part of the Anime Nigeria Awards history and Hall of Honour.</p>
                 </article>
 
-                <article class="an-winners-recognition__card an-reveal" style="--i:2">
+                <article class="an-winners-recognition__card an-reveal" data-i="2">
                     <span class="an-winners-recognition__icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
                     <h3 class="an-winners-recognition__card-title">Lasting Legacy</h3>
                     <p class="an-winners-recognition__card-text">Each award celebrates achievements that continue to inspire anime fans long after the voting period ends.</p>
                 </article>
 
-                <article class="an-winners-recognition__card an-reveal" style="--i:3">
+                <article class="an-winners-recognition__card an-reveal" data-i="3">
                     <span class="an-winners-recognition__icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
                     <h3 class="an-winners-recognition__card-title">Official Announcement</h3>
                     <p class="an-winners-recognition__card-text">Winners are revealed through Anime Nigeria's official announcement channels following vote verification.</p>
@@ -235,7 +235,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-winners-access__glow" aria-hidden="true"></div>
 
         <div class="an-container an-winners-access__inner">
-            <div class="an-winners-access__card an-reveal" style="--i:0">
+            <div class="an-winners-access__card an-reveal" data-i="0">
                 <span class="an-winners-access__label">Members Only</span>
                 <h2 class="an-winners-access__heading" id="an-winners-access-heading">Be Ready When the Winners Are Announced</h2>
 

@@ -680,7 +680,7 @@
         position: absolute;
         inset: 0;
         background:
-            radial-gradient(55% 65% at 8% 100%, rgba($sakura, 0.24), transparent 60%),
+            radial-gradient(55% 65% at 8% 100%, rgba(var(--an-accent-rgb), 0.24), transparent 60%),
             radial-gradient(60% 65% at 100% 0%, rgba($gold, 0.3), transparent 55%),
             radial-gradient(60% 70% at 85% 90%, rgba($accent-ember, 0.18), transparent 60%),
             radial-gradient(70% 80% at 55% 100%, rgba($accent-violet, 0.18), transparent 65%),
@@ -707,7 +707,7 @@
         left: -90px;
         width: 400px;
         height: 400px;
-        background: radial-gradient(circle, rgba($sakura, 0.16), transparent 70%);
+        background: radial-gradient(circle, rgba(var(--an-accent-rgb), 0.16), transparent 70%);
     }
 
     // Soft backlight sitting behind the branding column so the gold

@@ -83,7 +83,7 @@ $announce-loading-max: 4s;
     }
 
     .akd-announce-row__cta {
-        color: $sakura;
+        color: var(--an-accent);
 
         i { transform: translateX(2px); }
     }
@@ -175,13 +175,13 @@ $announce-loading-max: 4s;
     }
 
     &:focus-visible {
-        outline: 2px solid rgba($sakura, 0.6);
+        outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
         outline-offset: 2px;
     }
 
     &[aria-pressed="true"] {
-        background: $sakura-dim;
-        border-color: rgba($sakura, 0.4);
+        background: var(--an-accent-dim);
+        border-color: rgba(var(--an-accent-rgb), 0.4);
         color: $white;
     }
 
@@ -219,7 +219,7 @@ $announce-loading-max: 4s;
     }
 
     &:focus-visible {
-        outline: 2px solid rgba($sakura, 0.6);
+        outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
         outline-offset: 2px;
     }
 
@@ -307,7 +307,7 @@ $announce-loading-max: 4s;
 
     // Keyboard focus gets the same raised state as hover, plus a ring.
     &:focus-visible {
-        outline: 2px solid rgba($sakura, 0.6);
+        outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
         outline-offset: 2px;
 
         @include akd-announce-card-raised;
@@ -384,7 +384,7 @@ $announce-loading-max: 4s;
 
     i {
         font-size: 10px;
-        color: $sakura;
+        color: var(--an-accent);
     }
 }
 
@@ -451,7 +451,7 @@ $announce-loading-max: 4s;
     &--violet  { color: $accent-violet; }
     &--ember   { color: $accent-ember; }
     &--crimson { color: $accent-crimson; }
-    &--sakura  { color: $sakura; }
+    &--sakura  { color: var(--an-accent); }
     &--sky     { color: #6AA9E0; }
     &--lime    { color: #9AC96B; }
     &--indigo  { color: #7D86E8; }
@@ -640,7 +640,7 @@ $announce-loading-max: 4s;
         }
 
         &:focus-visible {
-            outline: 2px solid rgba($sakura, 0.6);
+            outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
             outline-offset: 2px;
         }
 

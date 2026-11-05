@@ -2,12 +2,13 @@
 require_once __DIR__ . '/../../../bootstrap.php';
 
 use App\Auth\GoogleAuth;
-use App\Auth\GoogleClient;
 use App\Core\Logger;
 header('Content-Type: application/json');
 
 try {
-    $google = new GoogleAuth($db, new GoogleClient(), $auth);
+    // Finishing sign-up only reads the verified details already held in the session. It makes no
+    // call to Google, so it must not depend on the Google credentials being configured.
+    $google = new GoogleAuth($db, null, $auth);
 
     $result = $google->completeRegistration([
         'terms' => $_POST['terms'] ?? '',
@@ -27,7 +28,7 @@ try {
     }
 
     http_response_code(201);
-    
+
     echo json_encode([
         'success' => true,
         'redirect' => $result['redirect'],

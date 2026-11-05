@@ -61,8 +61,8 @@ function createProfileTemplate({ isGoogle, userInitials, avatarColor, avatarUrl,
             <div class="akd-modal__avatar-field">
                 <div class="akd-modal__avatar-wrap" data-user-initials="${userInitials}" data-avatar-color="${avatarColor}">
                     <div class="akd-modal__avatar-preview">
-                        <img src="${avatarUrl}" alt="" class="akd-modal__avatar-img" data-avatar-img${avatarUrl ? '' : ' style="display:none;"'}>
-                        <div class="akd-modal__avatar-img akd-modal__avatar-img--initials" data-avatar-initials style="background-color: ${avatarColor};${avatarUrl ? ' display:none;' : ''}">${userInitials}</div>
+                        <img src="${avatarUrl}" alt="" class="akd-modal__avatar-img" data-avatar-img>
+                        <div class="akd-modal__avatar-img akd-modal__avatar-img--initials" data-avatar-initials>${userInitials}</div>
                     </div>
                     <label class="akd-modal__avatar-upload" for="avatarUploadInput" aria-label="Upload new photo">
                         <i class="fa-solid fa-pen"></i>
@@ -72,7 +72,7 @@ function createProfileTemplate({ isGoogle, userInitials, avatarColor, avatarUrl,
                 <input type="file" name="avatar" id="avatarUploadInput" accept="image/png,image/jpeg" class="akd-modal__avatar-input" data-avatar-input>
                 <span class="akd-modal__avatar-hint" data-avatar-hint>PNG or JPG, up to 2MB</span>
                 <span class="akd-modal__avatar-error" data-avatar-error></span>
-                <button type="button" class="akd-modal__avatar-remove" data-avatar-remove${avatarUrl ? '' : ' style="display:none;"'}>
+                <button type="button" class="akd-modal__avatar-remove" data-avatar-remove>
                     <i class="fa-solid fa-trash-can"></i>
                     Remove
                 </button>
@@ -173,8 +173,9 @@ export function initProfileModal({ triggerSelector = '[data-modal-open="edit-pro
     const avatarInput = form.querySelector('[data-avatar-input]');
     const avatarError = form.querySelector('[data-avatar-error]');
     const avatarRemoveBtn = form.querySelector('[data-avatar-remove]');
+    avatarInitialsEl.style.backgroundColor = avatarWrap.dataset.avatarColor || '';
     let userInitials = avatarWrap.dataset.userInitials || '';
-    let hadOriginalAvatar = avatarImg.style.display !== 'none' && !!avatarImg.getAttribute('src');
+    let hadOriginalAvatar = !!avatarImg.getAttribute('src');
     let originalAvatarSrc = avatarImg.getAttribute('src') || null;
     let avatarState = 'original'; // 'original' | 'newFile' | 'removed'
 
@@ -573,16 +574,21 @@ export function initProfileModal({ triggerSelector = '[data-modal-open="edit-pro
             return;
         }
 
+        // Read the form BEFORE disabling it: disabled controls are left out of FormData.
+        const formData = new FormData(form);
+        formData.set('fullname', fullNameInput.value);
+        formData.set('username', usernameInput.value.trim());
+        formData.set('removeAvatar', avatarState === 'removed' ? '1' : '0');
+
+        if (avatarState === 'newFile' && avatarInput.files?.[0]) {
+            formData.set('avatar', avatarInput.files[0]);
+        }
+
         state = 'loading';
         setControlsDisabled(form, true);
         saveBtn.disabled = true;
         saveBtn.innerHTML = '<span class="akd-spinner"></span> Saving...';
         setBanner(null);
-
-        const formData = new FormData(form);
-        formData.set('fullname', fullNameInput.value);
-        formData.set('username', usernameInput.value.trim());
-        formData.set('removeAvatar', avatarState === 'removed' ? '1' : '0');
 
         try {
             const result = await api('/member/api/update-profile', {

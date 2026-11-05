@@ -24,7 +24,7 @@
 
     <form class="akd-comment-composer" data-comment-form novalidate>
         <div class="akd-comment-composer__row">
-            <span class="akd-comment-avatar" style="background-color: <?= htmlspecialchars($avatarColor) ?>;" aria-hidden="true">
+            <span class="akd-comment-avatar" data-style="background-color: <?= htmlspecialchars($avatarColor) ?>;" aria-hidden="true">
                 <?= htmlspecialchars($userInitials) ?>
             </span>
             <div class="akd-comment-composer__field">

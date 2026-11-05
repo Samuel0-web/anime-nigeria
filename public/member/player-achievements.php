@@ -48,6 +48,20 @@ $breadcrumbs = [
 ];
 
 require_once __DIR__ . '/includes/header.php';
+
+$achievementCards    = [];
+$achievementsFailed  = false;
+$achievementMemberId = akdResolveAchievementMemberId($player);
+$achievementsOwner   = $achievementMemberId !== null && $achievementMemberId === (int) $user['id'];
+
+if ($achievementMemberId !== null) {
+    try {
+        $achievementCards = \App\Services\AchievementService::make()->cards($achievementMemberId, (int) $user['id']);
+    } catch (\Throwable $e) {
+        \App\Core\Logger::error($e);
+        $achievementsFailed = true;
+    }
+}
 ?>
 
 <main class="akd-content">
@@ -61,11 +75,15 @@ require_once __DIR__ . '/includes/header.php';
                 <a href="<?= htmlspecialchars($playerUrl) ?>" class="akd-section-heading__action"><i class="fa-solid fa-arrow-left"></i> Back to profile</a>
             </div>
 
-            <div class="akd-achievements-grid">
-                <?php foreach ($profile['badges'] as $achievement): ?>
-                    <?php require __DIR__ . '/includes/partials/achievement-card.php'; ?>
-                <?php endforeach; ?>
-            </div>
+            <?php if ($achievementCards === []): ?>
+                <?php require __DIR__ . '/includes/partials/achievement-empty.php'; ?>
+            <?php else: ?>
+                <div class="akd-achievements-grid">
+                    <?php foreach ($achievementCards as $card): ?>
+                        <?php require __DIR__ . '/includes/partials/achievement-card.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </section>
     </div>
 </main>

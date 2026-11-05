@@ -14,7 +14,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-nomination-hero__glow" aria-hidden="true"></div>
 
         <div class="an-container an-nomination-hero__panel">
-            <div class="an-nomination-hero__content an-reveal" style="--i:0">
+            <div class="an-nomination-hero__content an-reveal" data-i="0">
                 <span class="an-eyebrow an-nomination-hero__eyebrow">Anime Nigeria Anime Awards (ANAA)</span>
                 <h1 class="an-nomination-hero__heading" id="an-awards-hero-heading">Nominate Your Favourite Anime Moments</h1>
 
@@ -52,7 +52,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 </ul>
             </div>
 
-            <div class="an-nomination-hero__visual an-reveal" style="--i:1">
+            <div class="an-nomination-hero__visual an-reveal" data-i="1">
                 <div class="an-nomination-hero__image-wrapper">
                     <img src="/uploads/upscalemedia-transformed (2).png"
                         alt="Abstract crystal award sculpture surrounded by premium glass panels."
@@ -86,7 +86,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 <div class="an-awards-steps__track" aria-hidden="true"></div>
 
                 <ol class="an-awards-steps__list">
-                    <li class="an-awards-steps__step an-reveal" style="--i:0">
+                    <li class="an-awards-steps__step an-reveal" data-i="0">
                         <span class="an-awards-steps__icon">
                             <i class="fa-solid fa-list-check" aria-hidden="true"></i>
                             <span class="an-awards-steps__number" aria-hidden="true">01</span>
@@ -96,7 +96,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-awards-steps__text">Browse the available award categories and select the one you'd like to nominate for.</p>
                     </li>
 
-                    <li class="an-awards-steps__step an-reveal" style="--i:1">
+                    <li class="an-awards-steps__step an-reveal" data-i="1">
                         <span class="an-awards-steps__icon">
                             <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
                             <span class="an-awards-steps__number" aria-hidden="true">02</span>
@@ -106,7 +106,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-awards-steps__text">Enter your chosen nominee together with a short reason for your nomination.</p>
                     </li>
 
-                    <li class="an-awards-steps__step an-reveal" style="--i:2">
+                    <li class="an-awards-steps__step an-reveal" data-i="2">
                         <span class="an-awards-steps__icon">
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                             <span class="an-awards-steps__number" aria-hidden="true">03</span>
@@ -116,7 +116,7 @@ require_once __DIR__ . '/../../includes/header.php';
                         <p class="an-awards-steps__text">Eligible nominations are reviewed and duplicate entries are consolidated where necessary.</p>
                     </li>
 
-                    <li class="an-awards-steps__step an-reveal" style="--i:3">
+                    <li class="an-awards-steps__step an-reveal" data-i="3">
                         <span class="an-awards-steps__icon">
                             <i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i>
                             <span class="an-awards-steps__number" aria-hidden="true">04</span>
@@ -150,145 +150,145 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-awards-categories__grid" role="radiogroup" aria-label="Award categories">
-                <label class="an-awards-categories__tile an-reveal" style="--i:0">
+                <label class="an-awards-categories__tile an-reveal" data-i="0">
                     <input type="radio" name="category-preview" value="anime-of-the-year" class="an-awards-categories__tile-input" checked>
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Anime of the Year</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:1">
+                <label class="an-awards-categories__tile an-reveal" data-i="1">
                     <input type="radio" name="category-preview" value="best-action-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Action Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:2">
+                <label class="an-awards-categories__tile an-reveal" data-i="2">
                     <input type="radio" name="category-preview" value="best-adventure-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-mountain" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Adventure Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:3">
+                <label class="an-awards-categories__tile an-reveal" data-i="3">
                     <input type="radio" name="category-preview" value="best-comedy-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-face-laugh-beam" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Comedy Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:4">
+                <label class="an-awards-categories__tile an-reveal" data-i="4">
                     <input type="radio" name="category-preview" value="best-drama-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Drama Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:5">
+                <label class="an-awards-categories__tile an-reveal" data-i="5">
                     <input type="radio" name="category-preview" value="best-fantasy-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Fantasy Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:6">
+                <label class="an-awards-categories__tile an-reveal" data-i="6">
                     <input type="radio" name="category-preview" value="best-romance-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Romance Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:7">
+                <label class="an-awards-categories__tile an-reveal" data-i="7">
                     <input type="radio" name="category-preview" value="best-slice-of-life-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Slice of Life Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:8">
+                <label class="an-awards-categories__tile an-reveal" data-i="8">
                     <input type="radio" name="category-preview" value="best-mystery-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Mystery Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:9">
+                <label class="an-awards-categories__tile an-reveal" data-i="9">
                     <input type="radio" name="category-preview" value="best-sci-fi-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-satellite" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Sci-Fi Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:10">
+                <label class="an-awards-categories__tile an-reveal" data-i="10">
                     <input type="radio" name="category-preview" value="best-opening" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-music" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Opening</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:11">
+                <label class="an-awards-categories__tile an-reveal" data-i="11">
                     <input type="radio" name="category-preview" value="best-ending" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Ending</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:12">
+                <label class="an-awards-categories__tile an-reveal" data-i="12">
                     <input type="radio" name="category-preview" value="best-soundtrack" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-headphones" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Soundtrack</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:13">
+                <label class="an-awards-categories__tile an-reveal" data-i="13">
                     <input type="radio" name="category-preview" value="best-animation" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Animation</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:14">
+                <label class="an-awards-categories__tile an-reveal" data-i="14">
                     <input type="radio" name="category-preview" value="best-studio" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Studio</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:15">
+                <label class="an-awards-categories__tile an-reveal" data-i="15">
                     <input type="radio" name="category-preview" value="best-character" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Character</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:16">
+                <label class="an-awards-categories__tile an-reveal" data-i="16">
                     <input type="radio" name="category-preview" value="best-protagonist" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Protagonist</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:17">
+                <label class="an-awards-categories__tile an-reveal" data-i="17">
                     <input type="radio" name="category-preview" value="best-antagonist" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-user-ninja" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Antagonist</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:18">
+                <label class="an-awards-categories__tile an-reveal" data-i="18">
                     <input type="radio" name="category-preview" value="best-supporting-character" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Supporting Character</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:19">
+                <label class="an-awards-categories__tile an-reveal" data-i="19">
                     <input type="radio" name="category-preview" value="best-voice-performance" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-microphone" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Voice Performance</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:20">
+                <label class="an-awards-categories__tile an-reveal" data-i="20">
                     <input type="radio" name="category-preview" value="best-movie" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Movie</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:21">
+                <label class="an-awards-categories__tile an-reveal" data-i="21">
                     <input type="radio" name="category-preview" value="best-new-anime" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-sparkles" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best New Anime</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:22">
+                <label class="an-awards-categories__tile an-reveal" data-i="22">
                     <input type="radio" name="category-preview" value="best-continuing-series" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Best Continuing Series</span>
                 </label>
 
-                <label class="an-awards-categories__tile an-reveal" style="--i:23">
+                <label class="an-awards-categories__tile an-reveal" data-i="23">
                     <input type="radio" name="category-preview" value="community-choice-award" class="an-awards-categories__tile-input">
                     <span class="an-awards-categories__tile-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span>
                     <span class="an-awards-categories__tile-name">Community Choice Award</span>
@@ -316,7 +316,7 @@ require_once __DIR__ . '/../../includes/header.php';
                 <div class="an-awards-form__rule" aria-hidden="true"></div>
             </div>
 
-            <div class="an-awards-form__stage an-reveal" style="--i:0">
+            <div class="an-awards-form__stage an-reveal" data-i="0">
                 <form class="an-awards-form__card an-awards-form__card--locked" novalidate inert aria-hidden="true">
                     <div class="an-awards-form__field">
                         <span class="an-awards-form__label" id="nom-category-label">Award Category</span>
@@ -540,37 +540,37 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
 
             <div class="an-awards-guidelines__grid">
-                <article class="an-awards-guidelines__card an-reveal" style="--i:0">
+                <article class="an-awards-guidelines__card an-reveal" data-i="0">
                     <span class="an-awards-guidelines__icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
                     <h3 class="an-awards-guidelines__card-title">One Nomination Per Submission</h3>
                     <p class="an-awards-guidelines__card-text">Each submission should contain only one nominee for one award category.</p>
                 </article>
 
-                <article class="an-awards-guidelines__card an-reveal" style="--i:1">
+                <article class="an-awards-guidelines__card an-reveal" data-i="1">
                     <span class="an-awards-guidelines__icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
                     <h3 class="an-awards-guidelines__card-title">Choose the Correct Category</h3>
                     <p class="an-awards-guidelines__card-text">Submit your nominee under the award category that best represents their achievement.</p>
                 </article>
 
-                <article class="an-awards-guidelines__card an-reveal" style="--i:2">
+                <article class="an-awards-guidelines__card an-reveal" data-i="2">
                     <span class="an-awards-guidelines__icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
                     <h3 class="an-awards-guidelines__card-title">Be Honest &amp; Respectful</h3>
                     <p class="an-awards-guidelines__card-text">Nominate in good faith and avoid spam, jokes or offensive submissions.</p>
                 </article>
 
-                <article class="an-awards-guidelines__card an-reveal" style="--i:3">
+                <article class="an-awards-guidelines__card an-reveal" data-i="3">
                     <span class="an-awards-guidelines__icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
                     <h3 class="an-awards-guidelines__card-title">Eligible Entries Only</h3>
                     <p class="an-awards-guidelines__card-text">Only nominees that meet this year's eligibility criteria may be considered.</p>
                 </article>
 
-                <article class="an-awards-guidelines__card an-reveal" style="--i:4">
+                <article class="an-awards-guidelines__card an-reveal" data-i="4">
                     <span class="an-awards-guidelines__icon"><i class="fa-solid fa-clone" aria-hidden="true"></i></span>
                     <h3 class="an-awards-guidelines__card-title">Duplicate Entries</h3>
                     <p class="an-awards-guidelines__card-text">Multiple nominations for the same nominee may be combined during the review process.</p>
                 </article>
 
-                <article class="an-awards-guidelines__card an-reveal" style="--i:5">
+                <article class="an-awards-guidelines__card an-reveal" data-i="5">
                     <span class="an-awards-guidelines__icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
                     <h3 class="an-awards-guidelines__card-title">Final Review</h3>
                     <p class="an-awards-guidelines__card-text">Anime Nigeria reserves the right to remove invalid or ineligible nominations before voting begins.</p>

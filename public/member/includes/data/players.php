@@ -51,6 +51,21 @@ function akdFindPlayerByUsername(string $username): ?array {
     return null;
 }
 
+/**
+ * The real users.id whose achievements a roster entry should show, or null.
+ *
+ * The whole roster is mock data. Its ids, usernames and stats do not belong to real accounts, so an
+ * entry is never matched to a user by username and its numeric id is never a user id. Until the roster is
+ * backed by real accounts this returns null and the player pages show the empty state.
+ *
+ * When real accounts back the roster, resolve here and only here, return only the numeric id (never the
+ * user row), and return null for a deleted or banned account, mirroring AchievementService::award() and
+ * notifyAwarded(), which reject deleted_at and banned_at.
+ */
+function akdResolveAchievementMemberId(array $player): ?int {
+    return null;
+}
+
 /** Deterministic pseudo-random int in [0, $mod) from a string seed. */
 function akdSeedNumber(string $seed, int $mod): int {
     return $mod > 0 ? (crc32($seed) % $mod) : 0;
@@ -77,19 +92,6 @@ function akdBuildPlayerProfile(array $player): array {
     $triviaCompleted = 10 + $level + akdSeedNumber($username . 'trivia', 10);
     $winRatePercent  = 30 + akdSeedNumber($username . 'winrate', 45);
     $triviaWins      = (int) round($triviaCompleted * ($winRatePercent / 100));
-
-    // ---- Achievement badges — deterministic subset of the shared pool ----
-    $achievementPool = require __DIR__ . '/achievements.php';
-    $badgeCount = 3 + akdSeedNumber($username . 'badgecount', 7); // 3–9
-    $badges = $achievementPool;
-
-    // Deterministically shuffle based on username
-    usort($badges, function ($a, $b) use ($username) {
-        return akdSeedNumber($username . 'badge' . $a['id'], 1000)
-            <=> akdSeedNumber($username . 'badge' . $b['id'], 1000);
-    });
-
-    $badges = array_slice($badges, 0, $badgeCount);
 
     // ---- Awards earned — deterministic subset of a small award pool ----
     $awardPool = [
@@ -129,7 +131,6 @@ function akdBuildPlayerProfile(array $player): array {
         'triviaCompleted' => $triviaCompleted,
         'triviaWins'      => $triviaWins,
         'winRatePercent'  => $winRatePercent,
-        'badges'          => $badges,
         'awards'          => $awards,
         'joinedDate'      => $joinedDate,
         'highestRank'     => $highestRank,

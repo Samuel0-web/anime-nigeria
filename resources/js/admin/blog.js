@@ -23,10 +23,8 @@ const HASHES = { blog: '', categories: '#categories', words: '#banned-words', ar
 const STATUS_LABELS = { draft: 'Draft', scheduled: 'Scheduled', published: 'Published', archived: 'Archived' };
 const LABEL_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N} &'\u2019().,\/-]*$/u;
 const SEARCH_DEBOUNCE_MS = 300;
-
 const dateFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
 const dateTimeFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 
 function parseIso(value) {
@@ -41,7 +39,6 @@ export function initAdminBlog() {
     const root = document.getElementById('akdBlog');
     const dataEl = document.getElementById('akdBlogData');
     if (!root || !dataEl) return;
-
     const boot = JSON.parse(dataEl.textContent || '{}');
     const modal = useModal();
     const confirmDialog = useConfirmDialog();

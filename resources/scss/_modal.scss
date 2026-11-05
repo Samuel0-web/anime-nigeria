@@ -4,7 +4,7 @@
 .akd-modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: $z-modal; // was hardcoded 1000
+    z-index: $z-modal;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -39,35 +39,20 @@
     opacity: 0;
     transform: translateY(12px);
     transition: transform $transition-base, opacity $transition-base;
+    touch-action: pan-y;
 
-    &:focus {
-        outline: none;
-    }
-
-    &[data-size="sm"] {
-        max-width: 420px;
-    }
-
-    &[data-size="lg"] {
-        width: min(100%, 760px);
-    }
-
-    &[data-size="xl"] {
-        width: min(100%, 960px);
-    }
+    &:focus { outline: none; }
+    &[data-size="sm"] { max-width: 420px; }
+    &[data-size="lg"] { width: min(100%, 760px); }
+    &[data-size="xl"] { width: min(100%, 960px); }
 
     &[data-size="full"] {
         width: min(100%, 1200px);
         height: min(900px, calc(100vh - 32px));
     }
     
-    &__top {
-        flex-shrink: 0;
-    }
-    
-    &__drag-handle {
-        display: none;
-    }
+    &__top { flex-shrink: 0; }
+    &__drag-handle { display: none; }
     
     &__header {
         display: flex;
@@ -77,9 +62,7 @@
         padding: $space-lg;
     }
     
-    &__header-text {
-        min-width: 0;
-    }
+    &__header-text { min-width: 0; }
     
     &__title {
         margin: 0;
@@ -117,7 +100,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid rgba($sakura, 0.6);
+            outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
             outline-offset: 2px;
         }
     }
@@ -147,9 +130,7 @@
         padding: $space-md $space-lg;
         border-top: 1px solid $black-line;
 
-        &[hidden] {
-            display: none;
-        }
+        &[hidden] { display: none; }
         
         .akd-btn {
             flex: 0 0 auto;
@@ -158,6 +139,19 @@
             min-width: 108px;
         }
     }
+}
+
+.akd-modal.is-dragging,
+.akd-modal-overlay.is-dragging {
+    transition: none !important;
+}
+
+.akd-modal__drag-handle,
+.akd-modal__top,
+.akd-modal__header {
+    touch-action: none; 
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -193,16 +187,10 @@
             background: $black-line;
         }
         
-        &__header {
-            padding-top: $space-sm;
-        }
+        &__header { padding-top: $space-sm; }
         
-        &__body {
-            padding-bottom: $space-lg;
-        }
+        &__body { padding-bottom: $space-lg; }
         
-        &__footer {
-            padding-bottom: calc(#{$space-md} + env(safe-area-inset-bottom));
-        }
+        &__footer { padding-bottom: calc(#{$space-md} + env(safe-area-inset-bottom)); }
     }
 }

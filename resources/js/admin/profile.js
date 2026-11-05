@@ -13,6 +13,7 @@ import { success, error as notifyError } from '../modules/toast';
 import { setLoading, clearLoading } from '../modules/loading-state';
 import { useConfirmDialog } from '../modules/confirm-dialog';
 import { initLightbox } from '../modules/lightbox';
+import { getUserTimezone } from '../modules/user-time';
 
 const ENDPOINT = '/admin/api/update-profile';
 const USERNAME_PATTERN = /^[A-Za-z0-9_]+$/;
@@ -49,6 +50,7 @@ function formatLocalTimes(scope) {
     const formatter = new Intl.DateTimeFormat(undefined, {
         dateStyle: 'medium',
         timeStyle: 'short',
+        timeZone: getUserTimezone(),
     });
 
     scope.querySelectorAll('time[data-local-time]').forEach((el) => {

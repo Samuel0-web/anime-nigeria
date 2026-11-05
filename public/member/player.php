@@ -51,8 +51,24 @@ $initial1       = substr($nameParts[0] ?? 'U', 0, 1);
 $initial2       = isset($nameParts[1]) ? substr($nameParts[1], 0, 1) : '';
 $playerInitials = strtoupper($initial1 . $initial2);
 $avatarColor    = akdPlayerAvatarColor($profile['username']);
-$achievementPreview  = array_slice($profile['badges'], 0, 6);
-$hasMoreAchievements = count($profile['badges']) > 6;
+// Achievements come only from AchievementService. The viewer is the signed-in member, so hidden
+// achievements are removed before grouping, counts, dates and ordering.
+$achievementCards    = [];
+$achievementsFailed  = false;
+$achievementMemberId = akdResolveAchievementMemberId($player);
+$achievementsOwner   = $achievementMemberId !== null && $achievementMemberId === (int) $user['id'];
+
+if ($achievementMemberId !== null) {
+    try {
+        $achievementCards = \App\Services\AchievementService::make()->cards($achievementMemberId, (int) $user['id']);
+    } catch (\Throwable $e) {
+        \App\Core\Logger::error($e);
+        $achievementsFailed = true;
+    }
+}
+
+$achievementPreview  = array_slice($achievementCards, 0, 6);
+$hasMoreAchievements = count($achievementCards) > 6;
 $playerUrl = '/member/player/' . rawurlencode($profile['username']);
 ?>
 
@@ -63,7 +79,7 @@ $playerUrl = '/member/player/' . rawurlencode($profile['username']);
                 <?php if ($profile['avatar']): ?>
                     <img src="<?= htmlspecialchars($profile['avatar']) ?>" alt="<?= htmlspecialchars($profile['fullname']) ?>" class="akd-avatar-ring__image">
                 <?php else: ?>
-                    <div class="akd-avatar-ring__image akd-avatar-ring__image--initials" style="background-color: <?= htmlspecialchars($avatarColor) ?>"><?= htmlspecialchars($playerInitials) ?></div>
+                    <div class="akd-avatar-ring__image akd-avatar-ring__image--initials" data-style="background-color: <?= htmlspecialchars($avatarColor) ?>"><?= htmlspecialchars($playerInitials) ?></div>
                 <?php endif; ?>
             </div>
 
@@ -124,11 +140,15 @@ $playerUrl = '/member/player/' . rawurlencode($profile['username']);
                 <?php endif; ?>
             </div>
 
-            <div class="akd-achievements-grid">
-                <?php foreach ($achievementPreview as $achievement): ?>
-                    <?php require __DIR__ . '/includes/partials/achievement-card.php'; ?>
-                <?php endforeach; ?>
-            </div>
+            <?php if ($achievementPreview === []): ?>
+                <?php require __DIR__ . '/includes/partials/achievement-empty.php'; ?>
+            <?php else: ?>
+                <div class="akd-achievements-grid">
+                    <?php foreach ($achievementPreview as $card): ?>
+                        <?php require __DIR__ . '/includes/partials/achievement-card.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </section>
 
         <!-- Awards Earned -->

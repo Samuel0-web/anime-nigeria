@@ -7,6 +7,8 @@ $breadcrumbs = [
     ['label' => 'Announcements', 'url' => null],
 ];
 
+$page_key = 'announcements';
+
 require_once __DIR__ . '/partials/header.php';
 
 // Only admins can delete. The API enforces this too; the UI just hides the controls.

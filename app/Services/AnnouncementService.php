@@ -42,7 +42,7 @@ final class AnnouncementService {
 
     /** @return array<string, array{label: string, hex: string}> */
     public static function accents(): array {
-        return self::$accents ??= require __DIR__ . '/../../config/announcement_accents.php';
+        return self::$accents ??= require ROOT_PATH . '/config/announcement_accents.php';
     }
 
     // =========================================================================
@@ -504,10 +504,6 @@ final class AnnouncementService {
             return null;
         }
 
-        if (preg_match('#^https?://#i', $image)) {
-            return filter_var($image, FILTER_VALIDATE_URL) ? $image : null;
-        }
-
         if (!str_starts_with($image, '/') || str_starts_with($image, '//')
             || str_contains($image, '..') || str_contains($image, '\\')
             || str_contains($image, "\0")
@@ -516,8 +512,7 @@ final class AnnouncementService {
         }
 
         $file = str_starts_with($image, '/storage/')
-            ? STORAGE_PATH . substr($image, strlen('/storage'))
-            : PUBLIC_PATH . $image;
+            ? STORAGE_PATH . substr($image, strlen('/storage')) : PUBLIC_PATH . $image;
 
         return is_file($file) ? $image : null;
     }

@@ -8,7 +8,7 @@
 $anca-accents: (
     'gold':    $gold,
     'teal':    $accent-teal,
-    'sakura':  $sakura,
+    'sakura':  var(--an-accent),
     'violet':  $accent-violet,
     'ember':   $accent-ember,
     'crimson': $accent-crimson,

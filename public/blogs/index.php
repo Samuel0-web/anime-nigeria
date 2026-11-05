@@ -13,7 +13,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <div class="an-blog-hero__glow" aria-hidden="true"></div>
 
         <div class="an-container an-blog-hero__inner">
-            <div class="an-blog-hero__content an-reveal" style="--i:0">
+            <div class="an-blog-hero__content an-reveal" data-i="0">
                 <span class="an-eyebrow an-blog-hero__eyebrow">Anime Nigeria Blog</span>
                 <h1 class="an-blog-hero__heading" id="an-blog-hero-heading">Stories for Every Anime Fan</h1>
 

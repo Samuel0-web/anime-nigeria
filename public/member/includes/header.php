@@ -11,12 +11,6 @@ use App\Support\Avatar;
 
 $user = $auth->user();
 
-require_once __DIR__ . '/data/notifications-data.php';
-require_once __DIR__ . '/data/notifications-support.php';
-
-$notifUnreadCount = akd_notify_unread_count($notifications);
-$notifPreview     = akd_notify_preview($notifications, 4);
-
 if ($user === null) {
     $auth->logout();
     header('Location: /login');
@@ -26,6 +20,36 @@ if ($user === null) {
 if (in_array($user['role'] ?? null, ['admin', 'moderator'], true) && empty($allowAdminBlogArticleView)) {
     header('Location: /home');
     exit;
+}
+
+// ---- Notifications: page open + unread state (member specific) --------------
+// The full Notifications page sets $openNotificationsPage = true before including
+// this header. The boundary capture, first-batch read and mark-read all happen
+// here, BEFORE the badge count is read, so the page that clears the badge never
+// renders a stale one. The page reads the result from $notifOpened.
+$notifUnreadCount = 0;
+$notifPreview = [];
+$notifOpened = null;
+$notifUnreadAt = 0;
+
+try {
+    $notifService = \App\Services\NotificationService::make();
+
+    if (!empty($openNotificationsPage)) {
+        $notifOpened = $notifService->openPage((int) $user['id']);
+    }
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
+}
+
+try {
+    $notifService ??= \App\Services\NotificationService::make();
+    $notifUnreadCount = $notifService->unreadCount((int) $user['id']);
+    $notifPreview = $notifService->recent((int) $user['id'], 4);
+    // Stamped AFTER the count: the live stream ignores events computed earlier.
+    $notifUnreadAt = (int) round(microtime(true) * 1000);
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
 }
 
 // ---- Announcements: unread state (member specific, never cached) ------------
@@ -121,7 +145,7 @@ $navGroups = [
             ],
         ],
         ['label' => 'Gallery', 'icon' => 'fa-solid fa-images', 'url' => '/member/gallery'],
-        ['label' => 'Blogs', 'icon' => 'fa-solid fa-pen-fancy', 'url' => '/member/blog'],
+        ['label' => 'Blog', 'icon' => 'fa-solid fa-blog', 'url' => '/member/blog'],
     ],
     'System' => [
         ['label' => 'Settings', 'icon' => 'fa-solid fa-cog', 'url' => '/member/settings'],
@@ -268,7 +292,21 @@ if (!function_exists('akd_render_nav_items')) {
 }
 
 $avatarColor = Avatar::color($user['username'] !== '' ? $user['username'] : $user['fullname']);
-$hour = (int) date('G');
+$userTimezone = \App\Services\PreferencesService::DEFAULT_TIMEZONE;
+$userAccent = \App\Services\PreferencesService::DEFAULT_ACCENT;
+$userAccentSaved = 'unknown'; // stays unknown if the read fails, so nothing gets imported or cleaned up
+
+try {
+    $userPrefs = \App\Services\PreferencesService::make()->forUser((int) $user['id']);
+    $userTimezone = $userPrefs['timezone'];
+    $userAccent = $userPrefs['accent'];
+    $userAccentSaved = $userPrefs['accent_saved'] ? '1' : '0';
+} catch (\Throwable $e) {
+    \App\Core\Logger::error($e);
+}
+
+$localNow = new DateTimeImmutable('now', new DateTimeZone($userTimezone));
+$hour = (int) $localNow->format('G');
 
 if ($hour < 12) {
     $greeting = 'Good Morning';
@@ -284,11 +322,11 @@ if ($hour < 12) {
     $greetingClass = 'akd-header__greeting-icon--evening';
 }
 
-$todayDate = date('l, F jS');
+$todayDate = $localNow->format('l, F jS');
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-an-accent="<?= htmlspecialchars($userAccent) ?>" data-an-accent-saved="<?= $userAccentSaved ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -297,6 +335,7 @@ $todayDate = date('l, F jS');
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
     <meta name="theme-color" content="#000000">
     <meta name="csrf-token" content="<?= htmlspecialchars(Csrf::token()) ?>">
+    <meta name="user-timezone" content="<?= htmlspecialchars($userTimezone) ?>">
     <meta name="robots" content="noindex, nofollow">
 
     <link rel="icon" type="image/png" sizes="192x192" href="/uploads/logos/upscalemedia-transformed (1).png">
@@ -433,7 +472,9 @@ $todayDate = date('l, F jS');
         </div>
 
         <div class="akd-header__actions">
-            <div class="akd-notif" data-notif-root>
+            <div class="akd-notif" data-notif-root data-unread-at="<?= (int) $notifUnreadAt ?>" 
+                data-unread-count="<?= (int) $notifUnreadCount ?>"
+            >
                 <button type="button" class="akd-header__notification"
                     data-notif-trigger aria-haspopup="true" aria-expanded="false"
                     aria-controls="notifDropdown"
@@ -458,36 +499,7 @@ $todayDate = date('l, F jS');
                     <?php else: ?>
                         <ul class="akd-notif-dropdown__list">
                             <?php foreach ($notifPreview as $notif): ?>
-                                <?php $hasCta = !empty($notif['cta']['url']); ?>
-                                <li class="akd-notif-dropdown__item<?= !empty($notif['unread']) ? ' akd-notif-dropdown__item--unread' : '' ?>"
-                                    data-notif-id="<?= htmlspecialchars($notif['id']) ?>"
-                                >
-                                    <?php if ($hasCta): ?>
-                                        <a href="<?= htmlspecialchars($notif['cta']['url']) ?>" class="akd-notif-dropdown__item-inner akd-notif-dropdown__item-inner--link">
-                                    <?php else: ?>
-                                        <div class="akd-notif-dropdown__item-inner">
-                                    <?php endif; ?>
-                                        <span class="akd-notif-dropdown__icon akd-notif-dropdown__icon--<?= htmlspecialchars($notif['accent']) ?>">
-                                            <i class="fa-solid <?= htmlspecialchars($notif['icon']) ?>" aria-hidden="true"></i>
-                                        </span>
-                                        <span class="akd-notif-dropdown__body">
-                                            <span class="akd-notif-dropdown__item-title">
-                                                <?= htmlspecialchars($notif['title']) ?>
-                                                <?php if (!empty($notif['unread'])): ?>
-                                                    <span class="akd-visually-hidden">, new</span>
-                                                <?php endif; ?>
-                                            </span>
-                                            <?php if (!empty($notif['description'])): ?>
-                                                <span class="akd-notif-dropdown__item-text"><?= htmlspecialchars($notif['description']) ?></span>
-                                            <?php endif; ?>
-                                        </span>
-                                        <span class="akd-notif-dropdown__time"><?= htmlspecialchars($notif['time']) ?></span>
-                                    <?php if ($hasCta): ?>
-                                        </a>
-                                    <?php else: ?>
-                                        </div>
-                                    <?php endif; ?>
-                                </li>
+                                <?php require __DIR__ . '/partials/notifications/dropdown-item.php'; ?>
                             <?php endforeach; ?>
                         </ul>
                     <?php endif; ?>
@@ -533,11 +545,11 @@ $todayDate = date('l, F jS');
                     <div class="akd-sidebar__avatar-wrap" data-user-avatar-container>
                         <img data-user-avatar src="<?= htmlspecialchars($user['avatar'] ?? '') ?>"
                             alt="<?= htmlspecialchars($user['fullname']) ?>" class="akd-sidebar__avatar"
-                            <?= !empty($user['avatar']) ? '' : 'style="display:none"' ?>
+                            <?= !empty($user['avatar']) ? '' : 'data-style="display:none"' ?>
                         >
 
                         <div data-user-avatar-initials class="akd-sidebar__avatar akd-sidebar__avatar--initials"
-                            style="<?= !empty($user['avatar']) ? 'display:none;' : 'display:flex;' ?>; background-color: <?= htmlspecialchars($avatarColor) ?>;"
+                            data-style="<?= !empty($user['avatar']) ? 'display:none;' : 'display:flex;' ?>; background-color: <?= htmlspecialchars($avatarColor) ?>;"
                         >
                             <?= htmlspecialchars($userInitials) ?>
                         </div>

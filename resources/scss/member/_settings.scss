@@ -83,7 +83,9 @@
         color: $accent-violet;
         font-size: $fs-base;
 
-        &--security { background: $sakura-dim; color: $sakura; }
+        &--security { background: var(--an-accent-dim); color: var(--an-accent); }
+
+        &--accent   { background: var(--an-accent-dim); color: var(--an-accent); }
 
         &--danger   { background: $accent-crimson-dim; color: $accent-crimson; }
     }
@@ -197,7 +199,7 @@
     }
 
     &[aria-checked="true"] {
-        .akd-switch__track { background: $sakura; border-color: transparent; }
+        .akd-switch__track { background: var(--an-accent); border-color: transparent; }
 
         .akd-switch__thumb { transform: translateX(20px); background: $black-soft; }
     }
@@ -206,7 +208,7 @@
         outline: none;
 
         .akd-switch__track {
-            box-shadow: 0 0 0 2px $black-soft, 0 0 0 4px rgba($sakura, 0.6);
+            box-shadow: 0 0 0 2px $black-soft, 0 0 0 4px rgba(var(--an-accent-rgb), 0.6);
         }
     }
 }
@@ -251,7 +253,7 @@
     &__progress-bar {
         display: block;
         height: 100%;
-        background: $sakura;
+        background: var(--an-accent);
         border-radius: inherit;
         transition: width $transition-base;
     }
@@ -264,8 +266,8 @@
         justify-content: center;
         margin-bottom: $space-sm;
         border-radius: $radius-md;
-        background: $sakura-dim;
-        color: $sakura;
+        background: var(--an-accent-dim);
+        color: var(--an-accent);
         font-size: $fs-lg;
     }
 
@@ -357,7 +359,7 @@
         padding: 0;
         border: 0;
         background: transparent;
-        color: $sakura;
+        color: var(--an-accent);
         font-size: $fs-sm;
         font-weight: $fw-semibold;
         text-align: center;
@@ -369,7 +371,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid rgba($sakura, 0.6);
+            outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
             outline-offset: 2px;
             border-radius: $radius-sm;
         }
@@ -397,7 +399,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid rgba($sakura, 0.6);
+            outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
             outline-offset: 2px;
         }
 
@@ -456,7 +458,7 @@
 
         input[type="checkbox"] {
             margin-top: 2px;
-            accent-color: $sakura;
+            accent-color: var(--an-accent);
             width: 16px;
             height: 16px;
             flex-shrink: 0;
@@ -573,8 +575,8 @@
 
         &:focus {
             outline: none;
-            border-color: $sakura;
-            box-shadow: 0 0 0 3px $sakura-dim;
+            border-color: var(--an-accent);
+            box-shadow: 0 0 0 3px var(--an-accent-dim);
         }
 
         &[aria-invalid="true"] {
@@ -673,24 +675,24 @@
         transition: border-color $transition-fast, background $transition-fast;
 
         &:hover {
-            border-color: rgba($sakura, 0.4);
+            border-color: rgba(var(--an-accent-rgb), 0.4);
         }
 
         &:focus-visible {
-            outline: 2px solid rgba($sakura, 0.6);
+            outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
             outline-offset: 2px;
         }
 
         &[aria-pressed="true"] {
-            border-color: $sakura;
-            background: $sakura-dim;
+            border-color: var(--an-accent);
+            background: var(--an-accent-dim);
 
             .akd-language-list__check { opacity: 1; }
         }
     }
 
     &__check {
-        color: $sakura;
+        color: var(--an-accent);
         opacity: 0;
         transition: opacity $transition-fast;
     }
@@ -730,8 +732,8 @@
 
         &:focus {
             outline: none;
-            border-color: $sakura;
-            box-shadow: 0 0 0 3px $sakura-dim;
+            border-color: var(--an-accent);
+            box-shadow: 0 0 0 3px var(--an-accent-dim);
         }
     }
 
@@ -788,14 +790,14 @@
         }
 
         &:focus-visible {
-            outline: 2px solid rgba($sakura, 0.6);
+            outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
             outline-offset: -2px;
         }
 
         &[hidden] { display: none; }
 
         &[aria-selected="true"] {
-            background: $sakura-dim;
+            background: var(--an-accent-dim);
             color: $white;
 
             .akd-timezone-picker__option-check { opacity: 1; }
@@ -820,7 +822,7 @@
     &__option-check {
         flex: 0 0 auto;
         width: 14px;
-        color: $sakura;
+        color: var(--an-accent);
         opacity: 0;
     }
 
@@ -853,8 +855,8 @@
 
         &:focus {
             outline: none;
-            border-color: $sakura;
-            box-shadow: 0 0 0 3px $sakura-dim;
+            border-color: var(--an-accent);
+            box-shadow: 0 0 0 3px var(--an-accent-dim);
         }
 
         &[aria-invalid="true"] {
@@ -885,7 +887,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid rgba($sakura, 0.6);
+            outline: 2px solid rgba(var(--an-accent-rgb), 0.6);
             outline-offset: 2px;
         }
     }
@@ -1059,4 +1061,118 @@
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+// ============================================================
+// Accent preference
+// ============================================================
+.akd-accent-preference {
+    padding: 0;
+}
+
+.akd-accent-preference__intro {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-sm;
+    margin-bottom: $space-md;
+}
+
+.akd-accent-preference__icon {
+    flex: 0 0 auto;
+    background: var(--an-accent-dim);
+    color: var(--an-accent);
+}
+
+.akd-accent-preference__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-xs;
+}
+
+.akd-accent-option {
+    min-width: 0;
+    min-height: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    position: relative;
+    padding: $space-xs;
+    border: 1px solid $black-line;
+    border-radius: $radius-md;
+    background: rgba($white, 0.025);
+    color: $white-muted;
+    text-align: center;
+    transition: border-color $transition-fast, background $transition-fast, color $transition-fast, transform $transition-fast;
+
+    &:hover {
+        border-color: var(--an-accent-border);
+        background: var(--an-accent-dim);
+        color: $white;
+    }
+
+    &:active { transform: scale(0.97); }
+
+    &:focus-visible {
+        outline: 2px solid var(--an-accent);
+        outline-offset: 2px;
+    }
+
+    &[data-selected='true'] {
+        border-color: var(--an-accent);
+        background: var(--an-accent-dim);
+        color: $white;
+        box-shadow: 0 0 0 1px var(--an-accent-border) inset;
+    }
+}
+
+.akd-accent-option__swatch {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: $radius-full;
+    background: var(--akd-option-accent);
+    box-shadow: 0 0 0 1px rgba($black, 0.2) inset;
+}
+
+.akd-accent-option__label {
+    overflow: hidden;
+    max-width: 100%;
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    text-overflow: ellipsis;
+}
+
+.akd-accent-option__check {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+    border-radius: $radius-full;
+    background: var(--an-accent);
+    color: var(--an-accent-foreground);
+    font-size: 0.6rem;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity $transition-fast, transform $transition-fast;
+}
+
+.akd-accent-option[data-selected='true'] .akd-accent-option__check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@each $name, $value in $accent-palette {
+    .akd-accent-option[data-accent-option='#{$name}'] {
+        --akd-option-accent: #{$value};
+    }
+}
+
+@media (max-width: $bp-sm) {
+    .akd-accent-option { min-height: 82px; }
 }

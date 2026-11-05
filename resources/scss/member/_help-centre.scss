@@ -29,11 +29,11 @@
     }
 
     &--primary {
-        background: $sakura;
+        background: var(--an-accent);
         color: $black;
 
         &:hover:not(:disabled) {
-            background: color.adjust($sakura, $lightness: 6%);
+            background: var(--an-accent-hover);
         }
     }
 
@@ -129,7 +129,7 @@
 
     &:focus-visible {
         outline: none;
-        border-color: $sakura;
+        border-color: var(--an-accent);
         background: rgba(255, 255, 255, 0.06);
     }
 }
@@ -156,7 +156,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 
@@ -297,7 +297,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 }
@@ -309,8 +309,8 @@
     width: 40px;
     height: 40px;
     border-radius: $radius-md;
-    background: $sakura-dim;
-    color: $sakura;
+    background: var(--an-accent-dim);
+    color: var(--an-accent);
     font-size: $fs-md;
     margin-bottom: $space-xxs;
 }
@@ -527,7 +527,7 @@ body.akd-help-panel-open {
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 }
@@ -579,7 +579,7 @@ body.akd-help-panel-open {
     font-size: $fs-xs;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: $sakura;
+    color: var(--an-accent);
     font-weight: $fw-semibold;
 }
 
@@ -644,7 +644,7 @@ body.akd-help-panel-open {
     display: inline-flex;
     align-items: center;
     gap: $space-xxs;
-    color: $sakura;
+    color: var(--an-accent);
     font-weight: $fw-semibold;
     width: fit-content;
 
@@ -692,13 +692,13 @@ body.akd-help-panel-open {
     }
 
     &.is-selected {
-        border-color: $sakura;
-        color: $sakura;
-        background: $sakura-dim;
+        border-color: var(--an-accent);
+        color: var(--an-accent);
+        background: var(--an-accent-dim);
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 }
@@ -735,7 +735,7 @@ body.akd-help-panel-open {
 
         &:focus-visible {
             outline: none;
-            border-color: $sakura;
+            border-color: var(--an-accent);
         }
     }
 
@@ -788,7 +788,7 @@ body.akd-help-panel-open {
 
         &:focus-visible {
             outline: none;
-            border-color: $sakura;
+            border-color: var(--an-accent);
         }
     }
 }
@@ -900,7 +900,7 @@ body.akd-help-panel-open {
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 }
@@ -925,13 +925,81 @@ body.akd-help-panel-open {
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 
     i {
         font-size: $fs-md;
     }
+}
+
+// ---------------------------------------------------------------------------
+// Loading / error / empty states, and server-rendered article HTML
+// ---------------------------------------------------------------------------
+
+.akd-help-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-xs;
+    padding: $space-xl $space-sm;
+    text-align: center;
+    color: $white-muted;
+
+    > i { font-size: $fs-xl; color: $white-faint; }
+    > p { color: $white; font-weight: $fw-semibold; }
+    > span { font-size: $fs-sm; color: $white-faint; }
+}
+
+.akd-article__html {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+    margin-top: $space-md;
+    color: $white;
+    line-height: $lh-relaxed;
+
+    a {
+        color: var(--an-accent);
+        font-weight: $fw-semibold;
+
+        &:hover,
+        &:focus-visible { text-decoration: underline; }
+    }
+
+    strong { color: $white; }
+
+    // Callout (<aside data-callout="note">): paragraphs stack inside the existing note box.
+    .akd-article__note {
+        flex-direction: column;
+        gap: $space-xxs;
+        border-left: 3px solid $gold;
+
+        .akd-article__paragraph { margin: 0; color: $white; }
+    }
+}
+
+.akd-article__quote {
+    margin: 0;
+    padding: $space-xs $space-sm;
+    border-left: 3px solid var(--an-accent);
+    border-radius: 0 $radius-md $radius-md 0;
+    background: rgba(255, 255, 255, 0.02);
+    color: $white-muted;
+    font-style: italic;
+}
+
+.akd-article__rule {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid $black-line;
+}
+
+.akd-help-feedback__error {
+    margin-top: $space-xs;
+    font-size: $fs-sm;
+    color: $accent-crimson;
 }
 
 // ---------------------------------------------------------------------------

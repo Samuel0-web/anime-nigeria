@@ -410,6 +410,17 @@ class Auth {
             return false;
         }
 
+        if (!$this->usernameIsAvailable($username)) {
+            $this->rateLimiter->hit('username');
+            return false;
+        }
+
+        $this->rateLimiter->clear('username');
+        return true;
+    }
+
+    /** Pure validation: fills $this->errors and returns false at the first problem. Never touches the rate limiter. */
+    private function usernameIsAvailable(string $username): bool {
         $username = trim($username);
 
         if ($username === '') {
@@ -439,12 +450,6 @@ class Auth {
             return false;
         }
 
-        if ($this->hasErrors()) {
-            $this->rateLimiter->hit('username');
-            return false;
-        }
-
-        $this->rateLimiter->clear('username');
         return true;
     }
 

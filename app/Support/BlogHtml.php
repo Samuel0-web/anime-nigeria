@@ -28,13 +28,17 @@ final class BlogHtml {
     /** @var array<string,true> */
     private array $usedIds = [];
 
-    private function __construct(private \Closure $resolveImage) {}
+    private bool $inCallout = false;
+
+    private function __construct(private \Closure $resolveImage, private bool $allowCallouts) {}
 
     /**
      * @param callable(string): ?string $resolveImage maps a raw src to a usable URL, or null to drop the image
+     * @param bool $allowCallouts Help Centre only: keeps <aside data-callout="note"> (exactly that value, one level,
+     *                            every other attribute rebuilt away). Off by default, so Blog output is unchanged.
      * @return array{html:string, text:string, words:int, headings:list<array{id:string,text:string,level:int}>}
      */
-    public static function process(string $dirty, callable $resolveImage): array {
+    public static function process(string $dirty, callable $resolveImage, bool $allowCallouts = false): array {
         $dirty = trim(mb_scrub($dirty));
         $empty = ['html' => '', 'text' => '', 'words' => 0, 'headings' => []];
 
@@ -47,16 +51,16 @@ final class BlogHtml {
         $doc->loadHTML('<?xml encoding="UTF-8"><body>' . $dirty . '</body>',
             LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET
         );
+
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
-
         $body = $doc->getElementsByTagName('body')->item(0);
 
         if ($body === null) {
             return $empty;
         }
 
-        $self = new self(\Closure::fromCallable($resolveImage));
+        $self = new self(\Closure::fromCallable($resolveImage), $allowCallouts);
         $html = $self->blocks($body, 0);
 
         return [
@@ -239,6 +243,17 @@ final class BlogHtml {
 
             case 'figcaption':
                 return ['', true];
+
+            case 'aside':
+                // Anything but a top-level, exactly-"note" callout is unwrapped, as every aside was before.
+                if (!$this->allowCallouts || $this->inCallout || $n->getAttribute('data-callout') !== 'note') {
+                    return [$this->blocks($n, $depth), true];
+                }
+
+                $this->inCallout = true;
+                $inner = $this->blocks($n, $depth);
+                $this->inCallout = false;
+                return [$inner === '' ? '' : '<aside data-callout="note">' . $inner . '</aside>', true];
 
             default:
                 if (in_array($tag, self::INLINE_UNWRAP, true)) {

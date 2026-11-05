@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import BugImageUploader from "./BugImageUploader";
 import { getAutoBugContext } from "../../utils/help/bugContext";
 import { submitBugReport } from "../../utils/help/submitBugReport";
@@ -13,16 +13,19 @@ export default function BugReportForm({ onDone, initialPage = "" }) {
     const [description, setDescription] = useState("");
     const [images, setImages] = useState([]);
     const [imageError, setImageError] = useState("");
+    const [fieldErrors, setFieldErrors] = useState({});
     const [status, setStatus] = useState("idle"); // idle | submitting | success | error
     const [errorMessage, setErrorMessage] = useState("");
 
-    // Release object URLs created for previews if the form unmounts
-    // (e.g. the panel is closed) before they're explicitly removed.
+    // Release preview object URLs when the form unmounts. The ref matters: an effect with [] deps
+    // would only ever see the initial (empty) images array.
+    const imagesRef = useRef(images);
+    imagesRef.current = images;
+
     useEffect(() => {
         return () => {
-            images.forEach((image) => URL.revokeObjectURL(image.previewUrl));
+            imagesRef.current.forEach((image) => URL.revokeObjectURL(image.previewUrl));
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const remaining = MAX_DESCRIPTION - description.length;
@@ -31,31 +34,39 @@ export default function BugReportForm({ onDone, initialPage = "" }) {
 
     const handleDescriptionChange = (event) => {
         setDescription(event.target.value.slice(0, MAX_DESCRIPTION));
+        if (fieldErrors.description) setFieldErrors((errors) => ({ ...errors, description: undefined }));
+    };
+
+    const handlePageChange = (event) => {
+        setPageUrl(event.target.value.slice(0, MAX_PAGE_LENGTH));
+        if (fieldErrors.page) setFieldErrors((errors) => ({ ...errors, page: undefined }));
     };
 
     const handleSubmit = async (event) => {
         event.preventDefault();
         if (!canSubmit) return;
-
         setStatus("submitting");
         setErrorMessage("");
+        setFieldErrors({});
 
-        try {
-            const payload = {
-                page: pageUrl.trim(),
-                description: description.trim(),
-                images: images.map((image) => image.file),
-                context: getAutoBugContext(),
-            };
+        const result = await submitBugReport({
+            page: pageUrl.trim(),
+            description: description.trim(),
+            images: images.map((image) => image.file),
+            context: getAutoBugContext(),
+        });
 
-            const result = await submitBugReport(payload);
-            if (!result.ok) throw new Error("Submission failed");
-
-            setStatus("success");
-        } catch (error) {
+        if (!result.ok) {
+            // Keep everything the member entered so they can fix it and try again.
+            setFieldErrors(result.errors ?? {});
+            setErrorMessage(result.message);
             setStatus("error");
-            setErrorMessage("Something went wrong sending your report. Please try again.");
+            return;
         }
+
+        images.forEach((image) => URL.revokeObjectURL(image.previewUrl));
+        setImages([]);
+        setStatus("success");
     };
 
     if (status === "success") {
@@ -81,36 +92,44 @@ export default function BugReportForm({ onDone, initialPage = "" }) {
             <div className="akd-bug-report__field">
                 <label htmlFor="bug-page">Page where you encountered the issue</label>
                 <input id="bug-page" type="text" inputMode="url" autoComplete="off"
-                    value={pageUrl}
-                    onChange={(event) => setPageUrl(event.target.value.slice(0, MAX_PAGE_LENGTH))}
+                    value={pageUrl} onChange={handlePageChange}
                     placeholder="e.g. /member/profile" maxLength={MAX_PAGE_LENGTH}
                     aria-describedby="bug-page-hint"
                 />
                 <span id="bug-page-hint" className="akd-bug-report__hint">
-                    Optional. The page address or path where it happened.
+                    The page address or path where it happened.
                 </span>
+                {fieldErrors.page && (
+                    <p className="akd-bug-report__error" role="alert">{fieldErrors.page}</p>
+                )}
             </div>
 
             <div className="akd-bug-report__field">
                 <label htmlFor="bug-description">Bug description</label>
+
                 <textarea id="bug-description" value={description}
                     onChange={handleDescriptionChange}
                     placeholder="What happened? What did you expect to happen instead?"
                     rows={6} maxLength={MAX_DESCRIPTION} required
                     aria-describedby="bug-description-counter"
                 />
-                <span
-                    id="bug-description-counter"
+
+                <span id="bug-description-counter"
                     className={`akd-bug-report__counter${isNearLimit ? " is-near-limit" : ""}`}
                 >
                     {description.length.toLocaleString()} / {MAX_DESCRIPTION.toLocaleString()}
                 </span>
+
+                {fieldErrors.description && (
+                    <p className="akd-bug-report__error" role="alert">{fieldErrors.description}</p>
+                )}
             </div>
 
             <BugImageUploader images={images} onChange={setImages} onError={setImageError} />
-            {imageError && (
+            
+            {(imageError || fieldErrors.images) && (
                 <p className="akd-bug-report__error" role="alert">
-                    {imageError}
+                    {imageError || fieldErrors.images}
                 </p>
             )}
 
@@ -120,9 +139,7 @@ export default function BugReportForm({ onDone, initialPage = "" }) {
                 </p>
             )}
 
-            <button
-                type="submit"
-                className="akd-help-btn akd-help-btn--primary"
+            <button type="submit" className="akd-help-btn akd-help-btn--primary"
                 disabled={!canSubmit}
             >
                 {status === "submitting" ? "Sending..." : "Submit report"}

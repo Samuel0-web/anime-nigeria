@@ -7,6 +7,7 @@ $breadcrumbs = [
     ['label' => 'Profile', 'url' => null],
 ];
 
+$page_key = 'profile';
 require_once __DIR__ . '/partials/header.php';
 
 // Real data from $user, loaded in partials/header.php.
@@ -108,14 +109,14 @@ if (!$isGoogle) {
                 <span class="akd-admin-avatar akd-admin-avatar--xl" data-user-avatar-container>
                     <a class="akd-admin-avatar__link" data-user-avatar-link
                         href="<?= htmlspecialchars($avatarUrl ?? '') ?>" data-fancybox
-                        aria-label="View profile photo"<?= $avatarUrl ? '' : ' style="display:none"' ?>
+                        aria-label="View profile photo"<?= $avatarUrl ? '' : ' data-style="display:none"' ?>
                     >
                         <img data-user-avatar class="akd-admin-avatar__img" alt=""
-                            <?= $avatarUrl ? 'src="' . htmlspecialchars($avatarUrl) . '"' : 'style="display:none"' ?>
+                            <?= $avatarUrl ? 'src="' . htmlspecialchars($avatarUrl) . '"' : 'data-style="display:none"' ?>
                         >
                     </a>
                     <span data-user-avatar-initials class="akd-admin-avatar__initials"
-                        style="<?= $avatarUrl ? 'display:none;' : 'display:flex;' ?> background-color: <?= htmlspecialchars($avatarColor) ?>;"
+                        data-style="<?= $avatarUrl ? 'display:none;' : 'display:flex;' ?> background-color: <?= htmlspecialchars($avatarColor) ?>;"
                     ><?= htmlspecialchars($userInitials) ?></span>
                 </span>
 

@@ -477,7 +477,7 @@
             font-family: inherit;
 
             &:focus-visible {
-                outline: 2px solid $sakura;
+                outline: 2px solid var(--an-accent);
                 outline-offset: 2px;
             }
         }
@@ -631,7 +631,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid $sakura;
+        outline: 2px solid var(--an-accent);
         outline-offset: 2px;
     }
 

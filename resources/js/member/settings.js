@@ -1,27 +1,42 @@
 import { useModal } from '../modules/modal.js';
 import { useConfirmDialog } from '../modules/confirm-dialog.js';
 import { api, handleApiError } from '../modules/api.js';
-import { error as errorToast } from '../modules/toast.js';
+import { success as successToast, error as errorToast } from '../modules/toast.js';
+import { formatDate, setUserTimezone } from '../modules/user-time.js';
+import { optimistic, createSerialQueue } from '../modules/optimistic.js';
 import { startCooldown } from '../modules/cooldown.js';
 import { setLoading, clearLoading } from '../modules/loading-state.js';
+import { initAccentPreference } from '../modules/accent-color.js';
 
-const SETTINGS_ENDPOINT = '/member/api/settings';
-const TWO_FACTOR_ENDPOINT = `${SETTINGS_ENDPOINT}/2fa`;
-const TWO_FACTOR_SETUP_ENDPOINT = `${TWO_FACTOR_ENDPOINT}/setup`;
-const SESSIONS_ENDPOINT = `${SETTINGS_ENDPOINT}/sessions`;
+let SETTINGS_ENDPOINT = '/member/api/settings';
+let TWO_FACTOR_ENDPOINT = `${SETTINGS_ENDPOINT}/2fa`;
+let TWO_FACTOR_SETUP_ENDPOINT = `${TWO_FACTOR_ENDPOINT}/setup`;
+let SESSIONS_ENDPOINT = `${SETTINGS_ENDPOINT}/sessions`;
+let PREFERENCES_ENDPOINT = `${SETTINGS_ENDPOINT}/preferences`;
+let TIMEZONES_ENDPOINT = `${SETTINGS_ENDPOINT}/timezones`;
+
+// The member and admin Settings pages share this module. Each page declares its own API.
+function setEndpoints(base) {
+    SETTINGS_ENDPOINT = base;
+    TWO_FACTOR_ENDPOINT = `${base}/2fa`;
+    TWO_FACTOR_SETUP_ENDPOINT = `${TWO_FACTOR_ENDPOINT}/setup`;
+    SESSIONS_ENDPOINT = `${base}/sessions`;
+    PREFERENCES_ENDPOINT = `${base}/preferences`;
+    TIMEZONES_ENDPOINT = `${base}/timezones`;
+}
 
 export function initSettingsPage() {
-    const root = document.querySelector('.akd-settings');
+    const root = document.querySelector('.akd-settings, [data-settings-root]');
     if (!root) return;
+    setEndpoints(root.dataset.settingsEndpoint || '/member/api/settings');
     const modal = useModal();
     const confirmDialog = useConfirmDialog();
+    initAccentPreference(root, modal);
     initToggleSwitches(root);
     init2fa(root, modal, confirmDialog);
     initSessions(root, modal, confirmDialog);
-    initEmailPreferences(root, modal);
-    initLanguage(root, modal);
+    initPreferenceSwitches(root);
     initTimezone(root, modal);
-    initNotificationPreferences(root, modal);
     initDownloadData(root);
     initDeleteAccount(root, modal, confirmDialog);
 }
@@ -550,7 +565,7 @@ function init2fa(root, modal, confirmDialog) {
 
             meta.innerHTML = `
                 <div class="akd-2fa__progress" aria-hidden="true">
-                    <span class="akd-2fa__progress-bar" style="width:${(n / totalSteps) * 100}%"></span>
+                    <span class="akd-2fa__progress-bar" data-style="width:${(n / totalSteps) * 100}%"></span>
                 </div>
             `;
 
@@ -1045,7 +1060,7 @@ function formatRelativeTime(isoString) {
     const diffDays = Math.round(diffHours / 24);
     if (diffDays === 1) return 'Yesterday';
     if (diffDays < 7) return `${diffDays} days ago`;
-    return then.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    return formatDate(then);
 }
 
 // ------------------------------------------------------------
@@ -1380,156 +1395,79 @@ function initSessions(root, modal, confirmDialog) {
     }
 }
 
-// ------------------------------------------------------------
-// Email preferences
-// ------------------------------------------------------------
-function initEmailPreferences(root, modal) {
-    const row = root.querySelector('[data-settings-row="email"]');
-    if (!row) return;
-    const trigger = row.querySelector('[data-email-trigger]');
-    const summary = row.querySelector('[data-email-summary]');
+function initPreferenceSwitches(root) {
+    root.querySelectorAll('[data-pref-switch]').forEach((control) => {
+        const key = control.dataset.prefSwitch;
+        const desc = control.closest('[data-settings-row]')?.querySelector('[data-pref-desc]');
+        const queue = createSerialQueue(); // rapid taps reach the server in order
 
-    const prefs = {
-        achievements: true,
-        quiz: true,
-        challenges: true,
-        communityAwards: true,
-        animeAwards: true,
-    };
+        const render = (enabled) => {
+            control.setAttribute('aria-checked', String(enabled));
+            if (desc) desc.textContent = enabled ? desc.dataset.on : desc.dataset.off;
+        };
 
-    const categories = [
-        { key: 'achievements', label: 'Achievement emails', desc: 'When you unlock an achievement or move up the leaderboard.' },
-        { key: 'quiz', label: 'Quiz emails', desc: 'Reminders and results for quizzes you have joined.' },
-        { key: 'challenges', label: 'Community challenge emails', desc: 'Updates on community challenges you can take part in.' },
-        { key: 'communityAwards', label: 'Community award emails', desc: 'Nominations, voting, and results for community awards.' },
-        { key: 'animeAwards', label: 'Anime award emails', desc: 'Nominations, voting, and results for the anime awards.' },
-    ];
+        control.addEventListener('click', () => {
+            const next = control.getAttribute('aria-checked') !== 'true';
 
-    trigger.addEventListener('click', () => {
-        modal.open({
-            title: 'Email preferences',
-            subtitle: "Choose which emails you'd like to receive",
-            content: buildContent(),
-            footer: buildFooter(),
-            className: 'akd-modal--email',
-        });
-    });
-
-    function buildContent() {
-        const wrap = document.createElement('div');
-        wrap.className = 'akd-email-prefs';
-
-        const rows = categories.map(({ key, label, desc }) => `
-            <div class="akd-email-prefs__row">
-                <div>
-                    <span class="akd-email-prefs__label" id="email-${key}-label">${label}</span>
-                    <p class="akd-email-prefs__desc">${desc}</p>
-                </div>
-                <button type="button" class="akd-switch" role="switch" aria-checked="${prefs[key]}"
-                    aria-labelledby="email-${key}-label" data-email-switch="${key}">
-                    <span class="akd-switch__track"><span class="akd-switch__thumb"></span></span>
-                </button>
-            </div>
-        `).join('');
-
-        wrap.innerHTML = `
-            <p class="akd-email-prefs__intro">Account and security emails can't be turned off.</p>
-            ${rows}
-            <div class="akd-email-prefs__row akd-email-prefs__row--locked">
-                <div>
-                    <span class="akd-email-prefs__label">Account and security emails</span>
-                    <p class="akd-email-prefs__desc">Password resets, sign-in alerts, and important account notices.</p>
-                </div>
-                <span class="akd-email-prefs__locked-badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Always on</span>
-            </div>
-        `;
-
-        wrap.querySelectorAll('[data-email-switch]').forEach((el) => {
-            el.addEventListener('click', () => {
-                const key = el.dataset.emailSwitch;
-                prefs[key] = !prefs[key];
-                el.setAttribute('aria-checked', String(prefs[key]));
+            optimistic({
+                apply: () => {
+                    render(next);
+                    return !next; // what rollback restores
+                },
+                request: () => api(PREFERENCES_ENDPOINT, { method: 'PUT', body: { [key]: next } }),
+                commit: (result) => {
+                    // Reconcile only if the server stored something different from what was sent.
+                    const stored = Boolean(result.data.preferences[key]);
+                    if (stored !== next) render(stored);
+                },
+                rollback: render,
+                errorMessage: 'Unable to save your preference.',
+                queue,
             });
         });
-
-        return wrap;
-    }
-
-    function buildFooter() {
-        const done = document.createElement('button');
-        done.type = 'button';
-        done.className = 'akd-btn akd-btn--primary';
-        done.textContent = 'Done';
-        done.addEventListener('click', () => {
-            modal.close();
-            updateSummary();
-        });
-        return done;
-    }
-
-    function updateSummary() {
-        const total = categories.length;
-        const onCount = Object.values(prefs).filter(Boolean).length;
-
-        if (onCount === total) {
-            summary.textContent = 'All optional emails on. Account emails always on.';
-        } else if (onCount === 0) {
-            summary.textContent = 'Optional emails off. Account emails always on.';
-        } else {
-            summary.textContent = `${onCount} of ${total} optional email types on. Account emails always on.`;
-        }
-    }
+    });
 }
 
 // ------------------------------------------------------------
-// Language
+// Time zone. The list comes from PHP's own tz database, and the server
+// validates the choice, so what you can pick is what the server accepts.
 // ------------------------------------------------------------
-function initLanguage(root, modal) {
-    const row = root.querySelector('[data-settings-row="language"]');
+function formatZoneLabel(zone) {
+    return zone.replace(/_/g, ' ');
+}
+
+function initTimezone(root, modal) {
+    const row = root.querySelector('[data-settings-row="timezone"]');
     if (!row) return;
-    const trigger = row.querySelector('[data-language-trigger]');
-    const statusText = row.querySelector('[data-language-status-text]');
+    const trigger = row.querySelector('[data-timezone-trigger]');
+    const statusText = row.querySelector('[data-timezone-status-text]');
 
-    // Only English exists today. Add more entries here once additional
-    // languages are actually supported — no other code needs to change.
-    const LANGUAGES = [
-        { code: 'en', label: 'English' },
-    ];
-
-    let selectedLanguage = LANGUAGES[0].code;
+    let currentTimezone = row.dataset.timezone || '';
+    let currentOffset = row.dataset.timezoneOffset || '';
+    let pendingTimezone = currentTimezone;
+    let zones = null; // [{ id, offset }], fetched once
+    let saving = false;
 
     trigger.addEventListener('click', () => {
+        pendingTimezone = currentTimezone;
+
         modal.open({
-            title: 'Language',
-            subtitle: 'Choose the language used throughout Anime Nigeria.',
-            content: buildContent(),
+            title: 'Time zone',
+            subtitle: 'Used for event times, reminders, and other scheduled activities.',
+            content: buildStatus('Loading time zones…'),
             footer: buildFooter(),
-            className: 'akd-modal--language',
-        });
+            className: 'akd-modal--timezone',
+        }).then(showPicker);
     });
 
-    function buildContent() {
+    function buildStatus(message, isError = false) {
         const wrap = document.createElement('div');
-        wrap.className = 'akd-language-list';
-
-        wrap.innerHTML = LANGUAGES.map((lang) => `
-            <button type="button" class="akd-language-list__option" data-language-option="${lang.code}"
-                role="option" aria-pressed="${lang.code === selectedLanguage}">
-                <span class="akd-language-list__label">${lang.label}</span>
-                <i class="fa-solid fa-check akd-language-list__check" aria-hidden="true"></i>
-            </button>
-        `).join('');
-
-        wrap.querySelectorAll('[data-language-option]').forEach((el) => {
-            el.addEventListener('click', () => {
-                selectedLanguage = el.dataset.languageOption;
-
-                wrap.querySelectorAll('[data-language-option]').forEach((opt) => {
-                    opt.setAttribute('aria-pressed', String(opt.dataset.languageOption === selectedLanguage));
-                });
-            });
-        });
-
+        wrap.className = 'akd-sessions';
+        const text = document.createElement('p');
+        text.className = isError ? 'akd-sessions__error' : 'akd-sessions__loading';
+        text.setAttribute('role', isError ? 'alert' : 'status');
+        text.textContent = message;
+        wrap.appendChild(text);
         return wrap;
     }
 
@@ -1540,119 +1478,61 @@ function initLanguage(root, modal) {
         cancel.className = 'akd-btn akd-btn--secondary';
         cancel.textContent = 'Cancel';
         cancel.addEventListener('click', () => modal.close());
-        const save = document.createElement('button');
-        save.type = 'button';
-        save.className = 'akd-btn akd-btn--primary';
-        save.textContent = 'Save';
-        save.addEventListener('click', () => {
-            modal.close();
-            updateStatus();
-        });
-        fragment.append(cancel, save);
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'akd-btn akd-btn--primary';
+        saveBtn.textContent = 'Save';
+        saveBtn.disabled = true; // enabled once the list has loaded
+        saveBtn.setAttribute('data-timezone-save', '');
+        saveBtn.addEventListener('click', saveTimezone);
+        fragment.append(cancel, saveBtn);
         return fragment;
     }
 
-    function updateStatus() {
-        const current = LANGUAGES.find((l) => l.code === selectedLanguage);
-        statusText.textContent = current ? current.label : selectedLanguage;
-    }
+    async function showPicker() {
+        if (!modal.isOpen()) return;
 
-    updateStatus();
-}
-
-// ------------------------------------------------------------
-// Time zone
-// ------------------------------------------------------------
-const FALLBACK_TIMEZONES = [
-    'Africa/Lagos', 'Africa/Cairo', 'Africa/Johannesburg', 'Africa/Nairobi',
-    'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles',
-    'America/Sao_Paulo', 'America/Mexico_City', 'America/Toronto',
-    'Asia/Dubai', 'Asia/Kolkata', 'Asia/Shanghai', 'Asia/Tokyo', 'Asia/Singapore',
-    'Asia/Seoul', 'Asia/Jakarta',
-    'Australia/Sydney', 'Australia/Perth',
-    'Europe/London', 'Europe/Paris', 'Europe/Berlin', 'Europe/Madrid',
-    'Europe/Moscow', 'Europe/Istanbul',
-    'Pacific/Auckland', 'Pacific/Honolulu',
-    'UTC',
-];
-
-// Real IANA identifiers, live UTC offsets. Falls back to a short curated
-// list on browsers without Intl.supportedValuesOf (e.g. older Safari).
-function getAllTimezones() {
-    if (typeof Intl.supportedValuesOf === 'function') {
         try {
-            return Intl.supportedValuesOf('timeZone').slice().sort();
+            if (zones === null) {
+                const response = await api(TIMEZONES_ENDPOINT, { method: 'GET' });
+                if (response.success === false) throw new Error(response.message || 'Failed');
+                zones = response.data.timezones;
+            }
         } catch {
-            // fall through
+            if (modal.isOpen()) {
+                modal.getBody().replaceChildren(
+                    buildStatus('Unable to load time zones. Close this and try again.', true)
+                );
+            }
+            return;
         }
+
+        if (!modal.isOpen()) return;
+        modal.getBody().replaceChildren(buildPicker());
+        wirePicker();
+        const saveBtn = modal.getFooter()?.querySelector('[data-timezone-save]');
+        if (saveBtn) saveBtn.disabled = false;
     }
 
-    return FALLBACK_TIMEZONES.slice().sort();
-}
-
-function formatZoneLabel(zone) {
-    return zone.replace(/_/g, ' ');
-}
-
-function getTimezoneOffsetLabel(timeZone) {
-    try {
-        const parts = new Intl.DateTimeFormat('en-US', {
-            timeZone,
-            timeZoneName: 'longOffset',
-        }).formatToParts(new Date());
-
-        const raw = parts.find((p) => p.type === 'timeZoneName')?.value ?? '';
-        return raw === 'GMT' ? 'UTC+00:00' : raw.replace('GMT', 'UTC');
-    } catch {
-        return '';
+    function orderedZones() {
+        const selected = zones.find((zone) => zone.id === pendingTimezone);
+        return selected ? [selected, ...zones.filter((zone) => zone.id !== pendingTimezone)] : zones;
     }
-}
 
-function initTimezone(root, modal) {
-    const row = root.querySelector('[data-settings-row="timezone"]');
-    if (!row) return;
-    const trigger = row.querySelector('[data-timezone-trigger]');
-    const statusText = row.querySelector('[data-timezone-status-text]');
-    const ALL_TIMEZONES = getAllTimezones();
-
-    // TODO: once wired to a real settings system, seed this from the
-    // user's stored timezone (or their detected browser timezone) instead.
-    let currentTimezone = 'Africa/Lagos';
-    let pendingTimezone = currentTimezone;
-
-    trigger.addEventListener('click', () => {
-        pendingTimezone = currentTimezone;
-
-        modal.open({
-            title: 'Time zone',
-            subtitle: 'Used for event times, reminders, and other scheduled activities.',
-            content: buildContent(),
-            footer: buildFooter(),
-            className: 'akd-modal--timezone',
-        }).then(wireEvents);
-    });
-
-    function buildOptionRow(zone) {
-        const selected = zone === pendingTimezone;
+    function buildOption(zone) {
+        const selected = zone.id === pendingTimezone;
 
         return `
             <button type="button" class="akd-timezone-picker__option" role="option"
-                data-timezone-option="${zone}" aria-selected="${selected}">
-                <span class="akd-timezone-picker__option-name">${formatZoneLabel(zone)}</span>
-                <span class="akd-timezone-picker__option-offset">${getTimezoneOffsetLabel(zone)}</span>
+                data-timezone-option="${escapeHtml(zone.id)}" aria-selected="${selected}">
+                <span class="akd-timezone-picker__option-name">${escapeHtml(formatZoneLabel(zone.id))}</span>
+                <span class="akd-timezone-picker__option-offset">${escapeHtml(zone.offset)}</span>
                 <i class="fa-solid fa-check akd-timezone-picker__option-check" aria-hidden="true"></i>
             </button>
         `;
     }
 
-    function getOrderedTimezones(timezones, selectedTimezone) {
-        return [
-            selectedTimezone,
-            ...timezones.filter((zone) => zone !== selectedTimezone),
-        ];
-    }
-
-    function buildContent() {
+    function buildPicker() {
         const wrap = document.createElement('div');
         wrap.className = 'akd-timezone-picker';
 
@@ -1663,49 +1543,30 @@ function initTimezone(root, modal) {
                     data-timezone-search aria-label="Search timezones">
             </div>
             <div class="akd-timezone-picker__list" role="listbox" aria-label="Timezones" data-timezone-list>
-                ${getOrderedTimezones(ALL_TIMEZONES, pendingTimezone).map(buildOptionRow).join('')}
+                ${orderedZones().map(buildOption).join('')}
             </div>
             <p class="akd-timezone-picker__empty" data-timezone-empty hidden>No timezones match your search.</p>
+            <p class="akd-2fa__error" role="alert" data-timezone-error hidden></p>
         `;
 
         return wrap;
     }
 
-    function buildFooter() {
-        const fragment = document.createDocumentFragment();
-        const cancel = document.createElement('button');
-        cancel.type = 'button';
-        cancel.className = 'akd-btn akd-btn--secondary';
-        cancel.textContent = 'Cancel';
-        cancel.addEventListener('click', () => modal.close());
-        const save = document.createElement('button');
-        save.type = 'button';
-        save.className = 'akd-btn akd-btn--primary';
-        save.textContent = 'Save';
-        save.addEventListener('click', () => {
-            currentTimezone = pendingTimezone;
-            modal.close();
-            updateStatus();
-        });
-        fragment.append(cancel, save);
-        return fragment;
-    }
-
-    function wireEvents() {
+    function wirePicker() {
         const body = modal.getBody();
         const list = body.querySelector('[data-timezone-list]');
         const search = body.querySelector('[data-timezone-search]');
         const empty = body.querySelector('[data-timezone-empty]');
+        const error = body.querySelector('[data-timezone-error]');
 
-        list.addEventListener('click', (e) => {
-            const option = e.target.closest('[data-timezone-option]');
+        list.addEventListener('click', (event) => {
+            const option = event.target.closest('[data-timezone-option]');
             if (!option) return;
             pendingTimezone = option.dataset.timezoneOption;
+            error.hidden = true;
 
             list.querySelectorAll('[data-timezone-option]').forEach((el) => {
-                el.setAttribute('aria-selected',
-                    String(el.dataset.timezoneOption === pendingTimezone)
-                );
+                el.setAttribute('aria-selected', String(el.dataset.timezoneOption === pendingTimezone));
             });
         });
 
@@ -1723,99 +1584,53 @@ function initTimezone(root, modal) {
         });
     }
 
-    function updateStatus() {
-        statusText.textContent = `${formatZoneLabel(currentTimezone)} (${getTimezoneOffsetLabel(currentTimezone)})`;
-    }
+    async function saveTimezone() {
+        if (saving) return;
 
-    updateStatus();
-}
-
-// ------------------------------------------------------------
-// In-app notification preferences
-// ------------------------------------------------------------
-function initNotificationPreferences(root, modal) {
-    const row = root.querySelector('[data-settings-row="notifications"]');
-    if (!row) return;
-    const trigger = row.querySelector('[data-notifications-trigger]');
-    const summary = row.querySelector('[data-notifications-summary]');
-
-    const prefs = {
-        achievements: true,
-        quizzes: true,
-        challenges: true,
-        communityAwards: true,
-        animeAwards: true,
-    };
-
-    const categories = [
-        { key: 'achievements', label: 'Achievements', desc: 'When you unlock an achievement or move up the leaderboard.' },
-        { key: 'quizzes', label: 'Quizzes', desc: 'Reminders and results for quizzes you have joined.' },
-        { key: 'challenges', label: 'Community Challenges', desc: 'Updates on community challenges you can take part in.' },
-        { key: 'communityAwards', label: 'Community Awards', desc: 'Nominations, voting, and results for community awards.' },
-        { key: 'animeAwards', label: 'Anime Awards', desc: 'Nominations, voting, and results for the anime awards.' },
-    ];
-
-    trigger.addEventListener('click', () => {
-        modal.open({
-            title: 'In-app notification preferences',
-            subtitle: "Choose which in-app notifications you'd like to receive",
-            content: buildContent(),
-            footer: buildFooter(),
-            className: 'akd-modal--notifications',
-        });
-    });
-
-    function buildContent() {
-        const wrap = document.createElement('div');
-        wrap.className = 'akd-email-prefs'; // reuse email-prefs modal styling exactly
-
-        wrap.innerHTML = categories.map(({ key, label, desc }) => `
-            <div class="akd-email-prefs__row">
-                <div>
-                    <span class="akd-email-prefs__label" id="notif-${key}-label">${label}</span>
-                    <p class="akd-email-prefs__desc">${desc}</p>
-                </div>
-                <button type="button" class="akd-switch" role="switch" aria-checked="${prefs[key]}"
-                    aria-labelledby="notif-${key}-label" data-notif-switch="${key}">
-                    <span class="akd-switch__track"><span class="akd-switch__thumb"></span></span>
-                </button>
-            </div>
-        `).join('');
-
-        wrap.querySelectorAll('[data-notif-switch]').forEach((el) => {
-            el.addEventListener('click', () => {
-                const key = el.dataset.notifSwitch;
-                prefs[key] = !prefs[key];
-                el.setAttribute('aria-checked', String(prefs[key]));
-            });
-        });
-
-        return wrap;
-    }
-
-    function buildFooter() {
-        const done = document.createElement('button');
-        done.type = 'button';
-        done.className = 'akd-btn akd-btn--primary';
-        done.textContent = 'Done';
-        done.addEventListener('click', () => {
+        if (pendingTimezone === currentTimezone) {
             modal.close();
-            updateSummary();
-        });
-        return done;
+            return;
+        }
+
+        const saveBtn = modal.getFooter().querySelector('[data-timezone-save]');
+        const error = modal.getBody().querySelector('[data-timezone-error]');
+        saving = true;
+        setLoading(saveBtn, 'Saving…');
+
+        try {
+            const response = await api(PREFERENCES_ENDPOINT, {
+                method: 'PUT',
+                body: { timezone: pendingTimezone },
+            });
+
+            if (response.success === false) {
+                // The selection is kept so the person can retry or choose another zone.
+                if (error) {
+                    error.textContent = response.errors?.timezone || response.message || 'Unable to save your time zone.';
+                    error.hidden = false;
+                }
+                return;
+            }
+
+            const saved = response.data.preferences;
+            currentTimezone = saved.timezone;
+            currentOffset = saved.timezone_offset;
+            row.dataset.timezone = currentTimezone;
+            row.dataset.timezoneOffset = currentOffset;
+            setUserTimezone(currentTimezone);
+            updateStatus();
+            modal.close();
+            successToast('Time zone saved.');
+        } catch (err) {
+            handleApiError(err, 'Unable to save your time zone.');
+        } finally {
+            clearLoading(saveBtn);
+            saving = false;
+        }
     }
 
-    function updateSummary() {
-        const total = categories.length;
-        const onCount = Object.values(prefs).filter(Boolean).length;
-
-        if (onCount === total) {
-            summary.textContent = 'All notifications on.';
-        } else if (onCount === 0) {
-            summary.textContent = 'All notifications off.';
-        } else {
-            summary.textContent = `${onCount} of ${total} notifications on.`;
-        }
+    function updateStatus() {
+        statusText.textContent = `${formatZoneLabel(currentTimezone)} (${currentOffset})`;
     }
 }
 

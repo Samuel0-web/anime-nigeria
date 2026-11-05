@@ -15,14 +15,14 @@ class GoogleAuth {
     // =========================================================================
     private PDO $db;
     private User $users;
-    private GoogleClient $google;
+    private ?GoogleClient $google;
     private Auth $auth;
     private array $errors = [];
 
     // =========================================================================
     // CONSTRUCTOR
     // =========================================================================
-    public function __construct(PDO $db, GoogleClient $google, Auth $auth) {
+    public function __construct(PDO $db, ?GoogleClient $google, Auth $auth) {
         $this->db = $db;
         $this->users = new User($db);
         $this->google = $google;
@@ -55,6 +55,10 @@ class GoogleAuth {
             'state' => $state,
             'created_at' => time(),
         ];
+
+        if ($this->google === null) {
+            throw new \RuntimeException('Google sign-in is not configured.');
+        }
 
         header('Location: ' . $this->google->getAuthorizationUrl($state));
         exit;

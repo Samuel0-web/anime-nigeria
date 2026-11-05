@@ -1,19 +1,53 @@
-<?php /** @var array $achievement — expects one achievement row from achievements.php */ ?>
+<?php
+/**
+ * One achievement card (Achievements page, Profile preview, player pages).
+ *
+  * @var array $card One normalized card from AchievementService::cards().
+ *
+ * Every card carries its slides as a server-rendered <template>; achievements.js clones it into
+ * the modal. That keeps ONE artwork renderer and avoids JSON or innerHTML.
+ */
+
+$isGroup = ($card['kind'] ?? 'single') === 'group';
+?>
 <button
     type="button"
-    class="akd-achievement-card"
-    data-achievement-id="<?= htmlspecialchars($achievement['id']) ?>"
-    data-achievement-icon="<?= htmlspecialchars($achievement['icon']) ?>"
-    data-achievement-name="<?= htmlspecialchars($achievement['name']) ?>"
-    data-achievement-desc="<?= htmlspecialchars($achievement['desc']) ?>"
-    data-achievement-date="<?= htmlspecialchars($achievement['date']) ?>"
-    data-achievement-story="<?= htmlspecialchars($achievement['story']) ?>"
+    class="akd-achievement-card<?= $isGroup ? ' akd-achievement-card--group' : '' ?>"
+    data-achievement-key="<?= htmlspecialchars($card['key']) ?>"
+    aria-haspopup="dialog"
 >
-    <?php if (!empty($achievement['isNew'])): ?>
+    <?php if (!empty($card['is_new'])): ?>
         <span class="akd-achievement-card__new">New</span>
     <?php endif; ?>
-    <span class="akd-achievement-card__icon-wrap"><i class="<?= htmlspecialchars($achievement['icon']) ?>"></i></span>
-    <span class="akd-achievement-card__name"><?= htmlspecialchars($achievement['name']) ?></span>
-    <span class="akd-achievement-card__desc"><?= htmlspecialchars($achievement['desc']) ?></span>
-    <span class="akd-achievement-card__date">Earned <?= htmlspecialchars($achievement['date']) ?></span>
+    <?php if ($isGroup): ?>
+        <span class="akd-achievement-card__count">
+            <span aria-hidden="true"><?= (int) $card['count'] ?></span>
+            <span class="akd-visually-hidden"><?= (int) $card['count'] ?> achievements</span>
+        </span>
+    <?php endif; ?>
+    <span class="akd-achievement-card__icon-wrap"><?php $artwork = $card['artwork']; require __DIR__ . '/achievement-artwork.php'; ?></span>
+    <span class="akd-achievement-card__name"><?= htmlspecialchars($card['name']) ?></span>
+    <span class="akd-achievement-card__desc"><?= htmlspecialchars($card['desc']) ?></span>
+    <span class="akd-achievement-card__date"><?= htmlspecialchars($card['earned_line']) ?></span>
+
+    <template data-achievement-slides>
+        <?php foreach ($card['items'] as $item): ?>
+            <article class="akd-achievement-slide" data-achievement-slide>
+                <div class="akd-achievement-slide__head" data-slide-head>
+                    <span class="akd-achievement-modal__art"><?php $artwork = $item['artwork']; require __DIR__ . '/achievement-artwork.php'; ?></span>
+                    <h3 class="akd-achievement-modal__name"><?= htmlspecialchars($item['name']) ?></h3>
+                    <p class="akd-achievement-modal__desc"><?= htmlspecialchars($item['desc']) ?></p>
+                    <div class="akd-achievement-modal__meta">
+                        <span class="akd-achievement-modal__date"><?= htmlspecialchars($item['earned_line']) ?></span>
+                        <?php if ($item['is_new']): ?>
+                            <span class="akd-achievement-modal__new">New</span>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                <?php if ($item['story'] !== ''): ?>
+                    <p class="akd-achievement-modal__story" data-slide-story><?= htmlspecialchars($item['story']) ?></p>
+                <?php endif; ?>
+            </article>
+        <?php endforeach; ?>
+    </template>
 </button>

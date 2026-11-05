@@ -46,6 +46,8 @@ export default defineConfig(({ command }) => ({
                 memberReact: path.resolve(__dirname, "resources/js/react/main.jsx"),
                 admin: path.resolve(__dirname, 'resources/js/admin.js'),
             },
+
+            external: [/^\/uploads\//, /^\/storage\/uploads\//],
         },
     },
 }));
