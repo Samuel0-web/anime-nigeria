@@ -519,7 +519,7 @@ function init2fa(root, modal, confirmDialog) {
 
                 setupData = null;
                 recoveryCodes = null;
-                applyTwoFactorState(response.data['2fa']);
+                applyTwoFactorState(response.data);
                 return true;
             } catch (err) {
                 handleApiError(err, 'Unable to cancel setup. Please try again.');

@@ -8,15 +8,13 @@
 
 /storage/cache/*
 /storage/logs/*
-/storage/temp/*
+/storage/private/*
 /public/storage/cache/*
-/public/storage/logs/*
-/public/storage/temp/*
 /public/storage/uploads/*
 
 !/storage/cache/.gitkeep
 !/storage/logs/.gitkeep
-!/storage/temp/.gitkeep
+!/storage/private/.gitkeep
 
 .DS_Store
 Thumbs.db

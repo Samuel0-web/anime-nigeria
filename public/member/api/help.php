@@ -15,7 +15,7 @@ use App\Services\HelpService;
  * for role "member" only, so staff browsing never inflates them.
  */
 header('Content-Type: application/json');
-header('Cache-Control: no-store');
+header('Cache-Control: no-store, no-cache, must-revalidate');
 
 $respond = static function (int $status, array $payload): never {
     http_response_code($status);

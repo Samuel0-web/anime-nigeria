@@ -103,8 +103,10 @@ final class FileCache {
      * Sweep the whole cache tree and delete what can never be served again:
      * expired, corrupted and badly named *.json entries, entries under an
      * outdated namespace version token, and orphaned atomicWrite() temp files.
-     * Directories left empty are removed bottom-up; the root and any
-     * directory holding a _version file or a live entry are kept.
+     * Directories left empty are removed bottom-up. A directory whose only
+     * remaining item is its _version file holds no live entry, so that file
+     * goes too (re-checked just before deleting) and then the directory.
+     * The root and any directory holding a live entry are always kept.
      *
      * Safety: symlinks are never followed or deleted, every deletion is
      * re-checked to resolve inside the cache root, files that changed since
@@ -270,6 +272,9 @@ final class FileCache {
         $token = $this->readToken($dir);
         $now = time();
         $left = 0;
+        $dirMtime = (int) @filemtime($dir); // before we change its contents
+        $versionPath = null;
+        $versionSignature = null;
 
         foreach ($names as $name) {
             if ($name === '.' || $name === '..') {
@@ -326,6 +331,11 @@ final class FileCache {
             }
 
             [$verdict, $reason] = $decision;
+        
+            if ($reason === 'version-file') {
+                $versionPath = $path;
+                $versionSignature = $signature;
+            }
 
             if ($verdict === 'remove') {
                 $why = null;

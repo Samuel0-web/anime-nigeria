@@ -641,11 +641,10 @@ final class BlogAdminService {
         return ['success' => true, 'url' => $stored['publicPath']];
     }
 
-        /** Blog images: seed artwork in /uploads, files uploaded through the blog, or http(s). Nothing else in storage. */
+    /** Blog images: seed artwork in /uploads or files uploaded through the blog. Nothing else. */
     private static function resolveImage(?string $src): ?string {
         $src = trim((string) $src);
         $allowed = preg_match('#^(/uploads/|/storage/uploads/blog/[a-f0-9]{32}\.(png|jpg|webp)$)#i', $src) === 1;
-
         return $allowed ? AnnouncementService::resolveImageUrl($src) : null;
     }
 
@@ -858,6 +857,8 @@ final class BlogAdminService {
 
             if (mb_strlen($v) > 160) {
                 $e['title'] = 'Title must not exceed 160 characters.';
+            } elseif (preg_match('/[<>]/', $v)) {
+                $e['title'] = 'Titles cannot contain < or >.';
             } else {
                 $c['title'] = $v;
             }

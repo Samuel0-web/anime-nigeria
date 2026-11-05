@@ -17,7 +17,7 @@ declare(strict_types=1);
  */
 return [
     'year'  => 2026,
-    'phase' => 'winners', // coming_soon | nominations | voting | winners
+    'phase' => 'voting', // coming_soon | nominations | voting | winners
 
     /*
      * Per-phase copy and calls to action, shared across ANAA pages.

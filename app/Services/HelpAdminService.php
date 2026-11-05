@@ -443,6 +443,8 @@ final class HelpAdminService {
 
             if (mb_strlen($v) < 3 || mb_strlen($v) > 160) {
                 $e['title'] = 'The title must be between 3 and 160 characters.';
+            } elseif (preg_match('/[<>]/', $v)) {
+                $e['title'] = 'Titles cannot contain < or >.';
             } else {
                 $c['title'] = $v;
             }
