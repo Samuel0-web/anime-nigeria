@@ -358,7 +358,31 @@ final class FileCache {
             $left++;
         }
 
+        // The token only gives meaning to entries. When _version is the only thing left,
+        // no valid entry remains in this namespace: remove it so the directory can go too.
+        if ($versionPath !== null && $left === 1 && $now - $dirMtime >= $grace) {
+            $why = null;
+
+            if ($this->onlyVersionLeft($dir, $dryRun) && $this->discard($root, $versionPath, $versionSignature, $dryRun, $why)) {
+                $this->cleanupNote($report, 'removed', $root, $versionPath, 'obsolete-version');
+                $report['kept']--; // it was counted as kept above
+                $left = 0;
+            } elseif ($why !== null) {
+                $this->cleanupNote($report, 'skipped', $root, $versionPath, $why);
+            }
+        }
+
         return $left;
+    }
+
+    /** Last-moment re-listing: a writer may have added an entry or temp file since sweep() looked. */
+    private function onlyVersionLeft(string $dir, bool $dryRun): bool {
+        if ($dryRun) {
+            return true; // nothing was deleted, so a re-listing would still show the old entries
+        }
+
+        $names = @scandir($dir);
+        return $names !== false && array_diff($names, ['.', '..', self::VERSION_FILE]) === [];
     }
 
     /**
