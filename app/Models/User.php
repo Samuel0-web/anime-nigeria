@@ -187,6 +187,20 @@ class User {
         ]);
     }
 
+    /**
+     * Soft-delete a user without removing the row immediately.
+     * This keeps the audit trail and preserves unique constraints while
+     * preventing login and access to the account.
+     */
+    public function softDelete(int $id): bool {
+        $stmt = $this->db->prepare("UPDATE users SET deleted_at = CURRENT_TIMESTAMP
+            WHERE id = :id AND deleted_at IS NULL");
+
+        return $stmt->execute([
+            ':id' => $id,
+        ]);
+    }
+
     public function verifyPassword(array $user, string $password): bool {
         if (empty($user['password'])) {
             return false;

@@ -12,10 +12,8 @@ const PROCESSING_MS = 2500;
 function initVoting() {
     const app = document.querySelector('[data-vote-app]');
     if (!app) return;
-
     const dataScript = app.querySelector('[data-vote-data]');
     if (!dataScript) return;
-
     let payload;
 
     try {

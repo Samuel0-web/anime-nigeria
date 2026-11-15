@@ -4,6 +4,7 @@ import { useConfirmDialog } from '../modules/confirm-dialog';
 import { success, error } from '../modules/toast';
 import { api } from '../modules/api';
 import { optimistic } from '../modules/optimistic';
+import { formatDate } from '../modules/user-time';
 import { settleImage } from './blog';
 
 const API = '/member/api/blog/comments';
@@ -50,7 +51,7 @@ function relativeTime(iso) {
     if (diff < 3600) { const m = Math.floor(diff / 60); return `${m} minute${m === 1 ? '' : 's'} ago`; }
     if (diff < 86400) { const h = Math.floor(diff / 3600); return `${h} hour${h === 1 ? '' : 's'} ago`; }
     if (diff < 2592000) { const d = Math.floor(diff / 86400); return `${d} day${d === 1 ? '' : 's'} ago`; }
-    return new Date(time).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return formatDate(iso);
 }
 
 /** Plain text with line breaks, matching what nl2br(htmlspecialchars()) renders on the server. */

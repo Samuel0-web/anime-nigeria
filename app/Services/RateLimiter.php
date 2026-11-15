@@ -61,6 +61,12 @@ class RateLimiter {
             'block' => 900,  // 15 minutes
         ],
 
+        'account_delete' => [
+            'max' => 5,
+            'window' => 900,
+            'block' => 900,
+        ],
+
         'bug_report' => [
             'max' => 5,
             'window' => 3600,

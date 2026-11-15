@@ -1,0 +1,7 @@
+SHELL=/bin/sh
+
+# Set this to the deployed project directory before installing in /etc/cron.d.
+ANIMENIGERIA_ROOT=/var/www/animenigeria
+
+# Permanently remove accounts 30 days after soft deletion; run weekly on Sunday at 03:00.
+0 3 * * 0 www-data /usr/bin/php "$ANIMENIGERIA_ROOT/bin/purge-deleted-accounts.php" >> "$ANIMENIGERIA_ROOT/storage/logs/deleted-account-purge.log" 2>&1

@@ -8,8 +8,25 @@ if (!defined('AKD_BLOG_COMMENT_MAX_LENGTH')) {
 if (!function_exists('akd_blog_format_date')) {
     function akd_blog_format_date(string $date): string
     {
-        $timestamp = strtotime($date);
-        return $timestamp ? date('M j, Y', $timestamp) : $date;
+        try {
+            $utc = new DateTimeImmutable($date, new DateTimeZone('UTC'));
+            return $utc->setTimezone(akd_blog_timezone())->format('M j, Y');
+        } catch (\Throwable) {
+            return $date;
+        }
+    }
+}
+
+if (!function_exists('akd_blog_timezone')) {
+    function akd_blog_timezone(): DateTimeZone
+    {
+        $timezone = $GLOBALS['userTimezone'] ?? null;
+
+        if (!is_string($timezone) || !\App\Services\PreferencesService::isValidTimezone($timezone)) {
+            $timezone = \App\Services\PreferencesService::DEFAULT_TIMEZONE;
+        }
+
+        return new DateTimeZone($timezone);
     }
 }
 
@@ -57,7 +74,8 @@ if (!function_exists('akd_blog_relative_time')) {
             return $days . ' day' . ($days === 1 ? '' : 's') . ' ago';
         }
 
-        return date('M j, Y', $timestamp);
+        return (new DateTimeImmutable('@' . $timestamp))
+            ->setTimezone(akd_blog_timezone())->format('M j, Y');
     }
 }
 

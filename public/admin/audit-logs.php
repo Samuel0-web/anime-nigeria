@@ -44,6 +44,19 @@ $page_key = 'audit-logs';
 
 require_once __DIR__ . '/partials/header.php';
 $auditCatalog = AuditService::actions();
+$auditActionOptions = [['value' => '', 'label' => 'All events']];
+foreach ($auditCatalog['actions'] as $key => $definition) {
+    $auditActionOptions[] = ['value' => (string) $key, 'label' => $definition['label']];
+}
+$auditResourceOptions = [['value' => '', 'label' => 'All resources']];
+foreach ($auditCatalog['resources'] as $key => $label) {
+    $auditResourceOptions[] = ['value' => (string) $key, 'label' => $label];
+}
+$auditSelectOptions = static fn (array $options): string => htmlspecialchars(
+    json_encode($options, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP),
+    ENT_QUOTES,
+    'UTF-8'
+);
 ?>
 
 <main class="akd-content">
@@ -58,33 +71,39 @@ $auditCatalog = AuditService::actions();
             </div>
 
             <div class="akd-admin-field">
-                <label class="akd-admin-field__label" for="auditAction">Event</label>
-                <select id="auditAction" name="action" class="akd-admin-field__input">
-                    <option value="">All events</option>
-                    <?php foreach ($auditCatalog['actions'] as $key => $definition): ?>
-                        <option value="<?= htmlspecialchars($key) ?>"><?= htmlspecialchars($definition['label']) ?></option>
-                    <?php endforeach; ?>
-                </select>
+                <label class="akd-admin-field__label" id="auditActionLabel" for="auditAction">Event</label>
+                <div class="akd-select" data-audit-select="action" data-options="<?= $auditSelectOptions($auditActionOptions) ?>">
+                    <button type="button" id="auditAction" class="akd-admin-field__input akd-select__trigger"
+                        aria-haspopup="listbox" aria-expanded="false" aria-labelledby="auditActionLabel">
+                        <span class="akd-select__label" data-select-label></span>
+                        <i class="fa-solid fa-chevron-down akd-select__chevron" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <input type="hidden" name="action" value="">
             </div>
 
             <div class="akd-admin-field">
-                <label class="akd-admin-field__label" for="auditResource">Resource</label>
-                <select id="auditResource" name="resource" class="akd-admin-field__input">
-                    <option value="">All resources</option>
-                    <?php foreach ($auditCatalog['resources'] as $key => $label): ?>
-                        <option value="<?= htmlspecialchars($key) ?>"><?= htmlspecialchars($label) ?></option>
-                    <?php endforeach; ?>
-                </select>
+                <label class="akd-admin-field__label" id="auditResourceLabel" for="auditResource">Resource</label>
+                <div class="akd-select" data-audit-select="resource" data-options="<?= $auditSelectOptions($auditResourceOptions) ?>">
+                    <button type="button" id="auditResource" class="akd-admin-field__input akd-select__trigger"
+                        aria-haspopup="listbox" aria-expanded="false" aria-labelledby="auditResourceLabel">
+                        <span class="akd-select__label" data-select-label></span>
+                        <i class="fa-solid fa-chevron-down akd-select__chevron" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <input type="hidden" name="resource" value="">
             </div>
 
             <div class="akd-admin-field">
-                <label class="akd-admin-field__label" for="auditOutcome">Outcome</label>
-                <select id="auditOutcome" name="outcome" class="akd-admin-field__input">
-                    <option value="">Any outcome</option>
-                    <option value="success">Success</option>
-                    <option value="failure">Failure</option>
-                    <option value="denied">Denied</option>
-                </select>
+                <label class="akd-admin-field__label" id="auditOutcomeLabel" for="auditOutcome">Outcome</label>
+                <div class="akd-select" data-audit-select="outcome">
+                    <button type="button" id="auditOutcome" class="akd-admin-field__input akd-select__trigger"
+                        aria-haspopup="listbox" aria-expanded="false" aria-labelledby="auditOutcomeLabel">
+                        <span class="akd-select__label" data-select-label></span>
+                        <i class="fa-solid fa-chevron-down akd-select__chevron" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <input type="hidden" name="outcome" value="">
             </div>
 
             <div class="akd-admin-field">

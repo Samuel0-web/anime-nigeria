@@ -198,6 +198,13 @@ class Auth {
             return false;
         }
 
+        if (!empty($user['deleted_at'])) {
+            $this->loginSessions->revokeAllForUser((int) $_SESSION['user_id']);
+            $this->rememberMe->deleteAllForUser((int) $_SESSION['user_id']);
+            $this->clearAuthenticatedState();
+            return false;
+        }
+
         $currentAuthSessionVersion = (int) ($user['auth_session_version'] ?? 1);
         $loginSessionVersion = (int) ($loginSession['auth_session_version'] ?? 1);
 
@@ -232,8 +239,15 @@ class Auth {
         if ($id === null) {
             return null;
         }
-        
-        return $this->users->findById($id) ?: null;
+
+        $user = $this->users->findById($id);
+
+        if ($user === false || !empty($user['deleted_at'])) {
+            $this->logout();
+            return null;
+        }
+
+        return $user;
     }
 
     public function currentLoginSession(): ?array {
@@ -729,6 +743,10 @@ class Auth {
 
         if ($user === false) {
             return $this->failedLogin('Invalid email or password.');
+        }
+
+        if (!empty($user['deleted_at'])) {
+            return $this->failedLogin('This account has been deleted.');
         }
 
         if (empty($user['password'])) {

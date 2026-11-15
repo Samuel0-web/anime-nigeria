@@ -29,6 +29,11 @@ final class FileCache {
     private const ENTRY_NAME = '/^([a-f0-9]{16})-[a-f0-9]{40}\.json$/';
     private const TMP_NAME = '/^(?:_version|[a-f0-9]{16}-[a-f0-9]{40}\.json)\.[a-f0-9]{8}\.tmp$/';
 
+    // Permanent entries: namespaces with this prefix never expire, are never swept, and can never
+    // be invalidated. Expiry is 2100-01-01 UTC (needs a 64-bit PHP, as XAMPP and Namecheap have).
+    private const PERMANENT_PREFIX = 'perm-';
+    private const PERMANENT_EXPIRES = 4102444800;
+
     /** @var array<string, ?string> */
     private array $versions = [];
     private bool $reported = false;
@@ -66,6 +71,24 @@ final class FileCache {
         return $value;
     }
 
+    /**
+     * Like remember(), for data that never changes (archived public winners). Only namespaces
+     * starting with 'perm-' are accepted. The entry does not expire, the 24-hour sweep skips the
+     * namespace, and invalidate() refuses it. If the files are lost the callback runs again, so it
+     * must rebuild from immutable database snapshots, never from live tables.
+     */
+    public function rememberPermanent(string $namespace, string $key, callable $compute,
+        ?callable $shouldStore = null
+    ): mixed {
+        if (!self::isPermanentNamespace($namespace)) {
+            throw new \InvalidArgumentException(
+                "Permanent entries need a namespace starting with '" . self::PERMANENT_PREFIX . "'."
+            );
+        }
+
+        return $this->remember($namespace, $key, self::PERMANENT_EXPIRES - time(), $compute, $shouldStore);
+    }
+
     /** Diagnostics only. */
     public function note(string $key, string $result): void {
         $this->trace[] = preg_replace('/[^A-Za-z0-9:_.-]/', '', $key) . '=' . $result;
@@ -78,6 +101,10 @@ final class FileCache {
 
     /** Make every entry in the namespace unreachable and remove the files. */
     public function invalidate(string $namespace): void {
+        if (self::isPermanentNamespace($namespace)) {
+            throw new \LogicException('Permanent cache namespaces cannot be invalidated.');
+        }
+
         unset($this->versions[$namespace]);
         $dir = $this->directory($namespace);
 
@@ -133,6 +160,10 @@ final class FileCache {
         $report = ['root' => $root, 'dry_run' => $dryRun, 'scanned' => 0, 'kept' => 0, 'removed' => [], 'skipped' => []];
         $this->sweep($root, $root, 0, max(0, $tmpMaxAge), $dryRun, $report);
         return $report;
+    }
+
+    private static function isPermanentNamespace(string $namespace): bool {
+        return str_starts_with($namespace, self::PERMANENT_PREFIX);
     }
 
     // -------------------------------------------------------------------------
@@ -213,7 +244,10 @@ final class FileCache {
                 return;
             }
 
-            if (random_int(1, self::GC_ODDS) === 1 && ($dir = $this->directory($namespace)) !== null) {
+            if (!self::isPermanentNamespace($namespace)
+                && random_int(1, self::GC_ODDS) === 1
+                && ($dir = $this->directory($namespace)) !== null
+            ) {
                 $this->collectGarbage($dir);
             }
         } catch (\Throwable $e) {
@@ -237,6 +271,10 @@ final class FileCache {
     }
 
     private function collectGarbage(string $dir): void {
+        if (self::isPermanentNamespace(basename($dir))) {
+            return; // second guard: a permanent namespace is never swept
+        }
+
         $cutoff = time() - self::GC_MAX_AGE;
         $files = array_merge(glob($dir . '/*.json') ?: [], glob($dir . '/*.tmp') ?: []);
 

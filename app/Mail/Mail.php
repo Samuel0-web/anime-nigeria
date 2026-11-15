@@ -7,6 +7,7 @@ use App\Mail\Templates\VerifyEmail;
 use App\Mail\Templates\PasswordReset;
 use App\Mail\Templates\StepUpCode;
 use App\Mail\Templates\ConfigChanged;
+use App\Mail\Templates\AwardActionNotice;
 use App\Models\UserPreference;
 
 class Mail {
@@ -55,6 +56,24 @@ class Mail {
         try {
             return $this->mailer->send($email, 'Security notice: a system setting was changed',
                 ConfigChanged::render($name, $area, $summary, $when, $actorLabel));
+        } catch (\Throwable $e) {
+            Logger::error($e);
+            return false;
+        }
+    }
+
+    /**
+     * Mandatory security notice for an Anime Awards administrative action. Distinct from the
+     * configuration notice: nothing about system settings changed. Returns false on any failure.
+     *
+     * @param list<string> $summary Counts and outcomes only, never user-entered text.
+     */
+    public function sendAwardActionNotice(string $email, string $name, string $did, array $summary,
+        string $when, string $actorLabel
+    ): bool {
+        try {
+            return $this->mailer->send($email, 'Security notice: an Anime Awards action was confirmed with your account',
+                AwardActionNotice::render($name, $did, $summary, $when, $actorLabel));
         } catch (\Throwable $e) {
             Logger::error($e);
             return false;

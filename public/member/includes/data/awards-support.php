@@ -13,8 +13,7 @@ if (!function_exists('akd_award_phase_order')) {
     /**
      * @return list<string>
      */
-    function akd_award_phase_order(): array
-    {
+    function akd_award_phase_order(): array {
         return ['nominations', 'voting', 'winners'];
     }
 }
@@ -27,8 +26,7 @@ if (!function_exists('akd_award_timeline_state')) {
      * @param string $currentPhase One of: coming_soon, nominations, voting, winners.
      * @return string One of: closed, open, available, upcoming.
      */
-    function akd_award_timeline_state(string $stepKey, string $currentPhase): string
-    {
+    function akd_award_timeline_state(string $stepKey, string $currentPhase): string {
         if ($currentPhase === 'coming_soon') {
             return 'upcoming';
         }
@@ -64,8 +62,7 @@ if (!function_exists('akd_award_phase_config')) {
      * @param string $currentPhase
      * @return array<string, mixed>
      */
-    function akd_award_phase_config(array $phases, string $currentPhase): array
-    {
+    function akd_award_phase_config(array $phases, string $currentPhase): array {
         return $phases[$currentPhase] ?? $phases['coming_soon'];
     }
 }
@@ -78,8 +75,7 @@ if (!function_exists('akd_award_nominations_page_config')) {
      * @param string $currentPhase
      * @return array{statusLabel: string, heading: string, description: string, formActive: bool, ctaLabel: string|null, ctaLink: string|null}
      */
-    function akd_award_nominations_page_config(array $phases, string $currentPhase): array
-    {
+    function akd_award_nominations_page_config(array $phases, string $currentPhase): array {
         $phase = akd_award_phase_config($phases, $currentPhase);
 
         return $phase['nominationsPage'] ?? [
@@ -88,7 +84,7 @@ if (!function_exists('akd_award_nominations_page_config')) {
             'description' => '',
             'formActive'  => false,
             'ctaLabel'    => 'ANAA Overview',
-            'ctaLink'     => '/member/awards',
+            'ctaLink'     => '/member/awards/overview',
         ];
     }
 }
@@ -102,8 +98,7 @@ if (!function_exists('akd_award_entries_for_category')) {
      * @param array<string, list<array<string, mixed>>> $eligibleEntries
      * @return list<array<string, mixed>>
      */
-    function akd_award_entries_for_category(array $category, array $eligibleEntries): array
-    {
+    function akd_award_entries_for_category(array $category, array $eligibleEntries): array {
         $pool   = $eligibleEntries[$category['entryType']] ?? [];
         $filter = $category['filter'] ?? null;
 
@@ -131,8 +126,7 @@ if (!function_exists('akd_award_entry_subtitle')) {
      *
      * @param array<string, mixed> $entry
      */
-    function akd_award_entry_subtitle(string $entryType, array $entry): string
-    {
+    function akd_award_entry_subtitle(string $entryType, array $entry): string {
         switch ($entryType) {
             case 'anime':
                 $parts = array_filter([$entry['studio'] ?? null, $entry['format'] ?? null]);
@@ -159,10 +153,8 @@ if (!function_exists('akd_award_format_date')) {
      * Format a Y-m-d date string from awards-data.php for display.
      * Falls back to the raw string if it can't be parsed.
      */
-    function akd_award_format_date(string $date): string
-    {
+    function akd_award_format_date(string $date): string {
         $timestamp = strtotime($date);
-
         return $timestamp ? date('F j, Y', $timestamp) : $date;
     }
 }
@@ -175,8 +167,7 @@ if (!function_exists('akd_award_voting_page_config')) {
      * @param string $currentPhase
      * @return array{statusLabel: string, heading: string, description: string, formActive: bool, ctaLabel: string|null, ctaLink: string|null}
      */
-    function akd_award_voting_page_config(array $phases, string $currentPhase): array
-    {
+    function akd_award_voting_page_config(array $phases, string $currentPhase): array {
         $phase = akd_award_phase_config($phases, $currentPhase);
 
         return $phase['votingPage'] ?? [
@@ -185,7 +176,7 @@ if (!function_exists('akd_award_voting_page_config')) {
             'description' => '',
             'formActive'  => false,
             'ctaLabel'    => 'ANAA Overview',
-            'ctaLink'     => '/member/awards',
+            'ctaLink'     => '/member/awards/overview',
         ];
     }
 }
@@ -198,8 +189,7 @@ if (!function_exists('akd_award_winners_page_config')) {
      * @param string $currentPhase
      * @return array{statusLabel: string, heading: string, description: string, revealWinners: bool, ctaLabel: string|null, ctaLink: string|null}
      */
-    function akd_award_winners_page_config(array $phases, string $currentPhase): array
-    {
+    function akd_award_winners_page_config(array $phases, string $currentPhase): array {
         $phase = akd_award_phase_config($phases, $currentPhase);
 
         return $phase['winnersPage'] ?? [
@@ -208,7 +198,7 @@ if (!function_exists('akd_award_winners_page_config')) {
             'description'   => '',
             'revealWinners' => false,
             'ctaLabel'      => 'ANAA Overview',
-            'ctaLink'       => '/member/awards',
+            'ctaLink'       => '/member/awards/overview',
         ];
     }
 }
@@ -224,8 +214,7 @@ if (!function_exists('akd_award_winner_for_category')) {
      * @param array{winnerId?: string|null, nominees: list<array{id: string, name: string, image: string|null}>} $category
      * @return array{id: string, name: string, image: string|null}|null
      */
-    function akd_award_winner_for_category(array $category): ?array
-    {
+    function akd_award_winner_for_category(array $category): ?array {
         $winnerId = $category['winnerId'] ?? null;
 
         if ($winnerId === null) {

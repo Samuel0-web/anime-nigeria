@@ -4,7 +4,7 @@ $page_description = "Cast your vote for the 2026 ANAA.";
 
 $breadcrumbs = [
     ['label' => 'Dashboard', 'url' => '/dashboard'],
-    ['label' => 'Awards', 'url' => '/member/awards'],
+    ['label' => 'Awards', 'url' => '/member/awards/overview'],
     ['label' => 'Voting', 'url' => null],
 ];
 

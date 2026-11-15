@@ -10,6 +10,7 @@ import { useModal } from '../modules/modal';
 import { useConfirmDialog } from '../modules/confirm-dialog';
 import { initSelect } from '../modules/select-menu';
 import { optimistic } from '../modules/optimistic';
+import { formatDate, formatDateTime, getUserTimezone, localDateTimeInputToIso, toLocalDateTimeInput } from '../modules/user-time';
 import { collapseSpaces, escapeHtml, setFieldError, clearFieldError, focusFirstError } from './form-utils';
 import { BlogFigure } from './blog-figure';
 import { featuredQueue } from './blog-featured';
@@ -33,18 +34,6 @@ const confirmDialog = useConfirmDialog();
 const countWords = (text) => (text.trim() === '' ? 0 : text.trim().split(/\s+/u).length);
 const readingMinutes = (words) => Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const pad = (n) => String(n).padStart(2, '0');
-
-function toLocalInput(iso) {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '';
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
-
-function localInputToIso(value) {
-    const d = new Date(value);
-    return Number.isNaN(d.getTime()) ? null : d.toISOString();
-}
 
 function localSlug(value) {
     return value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
@@ -422,18 +411,18 @@ function mount(initial, ctx) {
 
         if (s === 'published') {
             statusNote.textContent = article.published_at
-                ? `Live since ${new Date(article.published_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}` : 'Live';
+                ? `Live since ${formatDate(article.published_at, { dateStyle: 'medium' })}` : 'Live';
         } else if (s === 'scheduled') {
             const due = new Date(article.published_at);
             statusNote.textContent = due.getTime() < Date.now() && incomplete()
                 ? 'Overdue: complete the missing items below to publish it'
-                : `Goes live ${due.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}`;
+                : `Goes live ${formatDateTime(article.published_at, { dateStyle: 'medium', timeStyle: 'short' })}`;
         } else {
             statusNote.textContent = 'Not visible to members yet';
         }
 
         fields.scheduled_at.hidden = s === 'published';
-        scheduleHint.textContent = `Your local time (${Intl.DateTimeFormat().resolvedOptions().timeZone}). Leave empty to publish right away.`;
+        scheduleHint.textContent = `Your local time (${getUserTimezone()}). Leave empty to publish right away.`;
     }
 
     function renderChecklist() {
@@ -456,7 +445,7 @@ function mount(initial, ctx) {
         const s = status();
         const missing = incomplete();
         const hasTime = scheduleInput.value !== '';
-        const scheduleChanged = s === 'scheduled' && toLocalInput(article.published_at) !== scheduleInput.value;
+        const scheduleChanged = s === 'scheduled' && toLocalDateTimeInput(article.published_at) !== scheduleInput.value;
 
         const add = (label, cls, handler, disabled = false) => {
             const b = document.createElement('button');
@@ -690,7 +679,7 @@ function mount(initial, ctx) {
 
     async function schedule(button, message) {
         clearFieldError(fields.scheduled_at);
-        const iso = localInputToIso(scheduleInput.value);
+        const iso = localDateTimeInputToIso(scheduleInput.value);
 
         if (!iso || new Date(iso).getTime() <= Date.now() + 60000) {
             setFieldError(fields.scheduled_at, 'Choose a time in the future.');
@@ -1064,8 +1053,8 @@ function mount(initial, ctx) {
     coverAlt.value = saved.cover_image_alt;
     slugInput.value = saved.slug;
     slugSuffix.textContent = article ? `-${initial.public_id}` : '-xxxxxxxx';
-    scheduleInput.min = toLocalInput(new Date(Date.now() + 60000).toISOString());
-    scheduleInput.value = article?.status === 'scheduled' ? toLocalInput(article.published_at) : '';
+    scheduleInput.min = toLocalDateTimeInput(new Date(Date.now() + 60000));
+    scheduleInput.value = article?.status === 'scheduled' ? toLocalDateTimeInput(article.published_at) : '';
     syncTitle();
     syncExcerptCounter();
     renderTags();

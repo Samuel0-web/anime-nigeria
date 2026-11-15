@@ -4,7 +4,7 @@ $page_description = "The winners of the Anime Nigeria Anime Awards.";
 
 $breadcrumbs = [
     ['label' => 'Dashboard', 'url' => '/dashboard'],
-    ['label' => 'Awards', 'url' => '/member/awards'],
+    ['label' => 'Awards', 'url' => '/member/awards/overview'],
     ['label' => 'Winners', 'url' => null],
 ];
 

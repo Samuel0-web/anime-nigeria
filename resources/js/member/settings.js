@@ -1708,8 +1708,18 @@ function initDeleteAccount(root, modal, confirmDialog) {
             modalSubtitle: 'For your security, re-enter your password to continue.',
             description: "Enter your current password to confirm you'd like to permanently delete your account.",
             confirmLabel: 'Confirm deletion',
-            successTitle: 'Deletion scheduled',
-            successText: 'This is a preview. Nothing has been deleted. Once this is connected, your account and data would be permanently removed.',
+            successTitle: 'Account deleted',
+            successText: 'Your account has been deleted and you have been signed out.',
+            onConfirmed: async (password) => {
+                const response = await api(SETTINGS_ENDPOINT, {
+                    method: 'DELETE',
+                    body: { password },
+                });
+
+                if (!response.success) {
+                    throw new Error(response.message || 'Unable to delete your account.');
+                }
+            },
         });
     }
 }

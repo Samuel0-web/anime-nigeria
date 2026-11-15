@@ -10,6 +10,7 @@ use App\Core\Logger;
 use App\Models\LoginSession;
 use App\Services\LoginSessionService;
 use App\Services\PreferencesService;
+use App\Services\BugReportRetentionService;
 
 /**
  * Settings API Endpoint
@@ -186,17 +187,21 @@ try {
     // GET /api/settings
     // =========================================================================
     if ($resource === null) {
-        if ($method !== 'GET') {
-            respondMethodNotAllowed(['GET']);
+        if ($method === 'GET') {
+            respond(200, [
+                'success' => true,
+                'data' => [
+                    '2fa' => $buildTwoFactorState(),
+                    'preferences' => $preferencesService->forUser($userId),
+                ],
+            ]);
         }
 
-        respond(200, [
-            'success' => true,
-            'data' => [
-                '2fa' => $buildTwoFactorState(),
-                'preferences' => $preferencesService->forUser($userId),
-            ],
-        ]);
+        if ($method === 'DELETE') {
+            deleteCurrentAccount();
+        }
+
+        respondMethodNotAllowed(['GET', 'DELETE']);
     }
 
     // =========================================================================
@@ -501,5 +506,76 @@ function handleTimezones(): void {
     respond(200, [
         'success' => true,
         'data' => ['timezones' => PreferencesService::timezones()],
+    ]);
+}
+
+function deleteCurrentAccount(): void {
+    global $auth, $db, $currentUser, $userId, $rateLimiter, $loginSessionService;
+
+    $data = getInput();
+    $password = trim((string) ($data['password'] ?? ''));
+
+    if ($password === '') {
+        respondValidationError('password', 'Enter your password to continue.');
+    }
+
+    if ($rateLimiter->tooManyAttempts('account_delete')) {
+        respond(429, [
+            'success' => false,
+            'message' => 'Too many incorrect attempts. Please try again later.',
+            'retry_after' => $rateLimiter->remainingSeconds('account_delete'),
+        ]);
+    }
+
+    if (!$auth->verifyPassword($password)) {
+        $rateLimiter->hit('account_delete');
+        respondValidationError('password', 'Incorrect password.');
+    }
+
+    $rateLimiter->clear('account_delete');
+
+    if (!empty($currentUser['deleted_at'])) {
+        respondError(409, 'This account has already been deleted.');
+    }
+
+    $users = new User($db);
+    $rememberMe = new \App\Auth\RememberMe($db);
+    $bugReportRetention = new BugReportRetentionService(
+        $db,
+        (defined('STORAGE_PATH') ? STORAGE_PATH : __DIR__ . '/../storage') . '/private/bug-reports'
+    );
+
+    $db->beginTransaction();
+
+    try {
+        $bugReportRetention->anonymizeForUser($userId);
+
+        if (!$users->softDelete($userId)) {
+            throw new RuntimeException('Unable to delete account.');
+        }
+
+        if (!$loginSessionService->revokeAll($userId)) {
+            throw new RuntimeException('Unable to sign out active sessions.');
+        }
+
+        if (!$rememberMe->deleteAllForUser($userId)) {
+            throw new RuntimeException('Unable to clear saved sign-ins.');
+        }
+
+        $db->commit();
+    } catch (Throwable $e) {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+
+        Logger::error($e);
+        respondError(500, 'Unable to delete your account right now.');
+    }
+
+    $auth->logout();
+
+    respond(200, [
+        'success' => true,
+        'message' => 'Your account has been deleted.',
     ]);
 }

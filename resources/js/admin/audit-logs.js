@@ -3,8 +3,15 @@
 // with textContent, never innerHTML, so log data can't inject markup.
 import { api } from '../modules/api';
 import { formatDate } from '../modules/user-time';
+import { initSelect } from '../modules/select-menu';
 
 const OUTCOME_LABELS = { success: 'Success', failure: 'Failed', denied: 'Denied' };
+const OUTCOME_OPTIONS = [
+    { value: '', label: 'Any outcome' },
+    { value: 'success', label: 'Success' },
+    { value: 'failure', label: 'Failure' },
+    { value: 'denied', label: 'Denied' },
+];
 
 function humanize(key) {
     const text = key.replace(/_/g, ' ');
@@ -40,6 +47,19 @@ export function initAuditLogs() {
     const pageEl = root.querySelector('[data-audit-page]');
     const prevBtn = root.querySelector('[data-audit-prev]');
     const nextBtn = root.querySelector('[data-audit-next]');
+    const filterSelects = ['action', 'resource', 'outcome'].map((name) => {
+        const wrapper = root.querySelector(`[data-audit-select="${name}"]`);
+        const input = form.querySelector(`[name="${name}"]`);
+        const options = name === 'outcome' ? OUTCOME_OPTIONS : JSON.parse(wrapper.dataset.options);
+        const select = initSelect(wrapper, {
+            options,
+            value: input.value,
+            title: name === 'action' ? 'Event' : name === 'resource' ? 'Resource' : 'Outcome',
+            onChange: (value) => { input.value = value; },
+        });
+
+        return { input, select };
+    });
 
     let page = 1;
     let pages = 1;
@@ -186,6 +206,10 @@ export function initAuditLogs() {
 
     clearBtn.addEventListener('click', () => {
         form.reset();
+        filterSelects.forEach(({ input, select }) => {
+            input.value = '';
+            select.setValue('');
+        });
         page = 1;
         load();
     });

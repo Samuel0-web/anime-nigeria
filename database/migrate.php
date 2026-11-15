@@ -64,8 +64,9 @@ foreach ($files as $file) {
     $class = 'App\\Database\\Migrations\\' . $className;
 
     if (!class_exists($class)) {
-        echo $line('!', $yellow, $name) . $gray(" (class not found)") . PHP_EOL;
-        continue;
+        echo $line('!', $yellow, $name). $gray(" (class not found)") . PHP_EOL;
+        fwrite(STDERR, $red("    Expected class: {$class}") . PHP_EOL);
+        exit(1);
     }
 
     if (in_array($name, $executed, true)) {

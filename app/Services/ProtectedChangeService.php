@@ -107,13 +107,16 @@ final class ProtectedChangeService {
 
     private function notify(array $actor, array $scopeConfig, string $scope, string $resourceId, array $summary): string {
         $snapshot = AuditService::actorFrom($actor);
+        $award = ($scopeConfig['notice'] ?? '') === 'award';
+        $noticeAction = $award ? 'anaa.change_notified' : 'system_config.change_notified';
+        $noticeResource = $award ? 'anaa_edition' : 'system_config';
 
         try {
             $fresh = (new User($this->db))->findById((int) $actor['id']);
             $email = $fresh === false ? '' : (string) $fresh['email'];
 
             if ($fresh === false || empty($fresh['email_verified_at']) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                AuditService::record('system_config.change_notified', 'system_config', $resourceId, 'failure',
+                AuditService::record($noticeAction, $noticeResource, $resourceId, 'failure',
                     ['scope' => $scope, 'reason' => 'no_verified_email'], $snapshot);
 
                 return 'unavailable';
@@ -121,10 +124,13 @@ final class ProtectedChangeService {
 
             $timezone = PreferencesService::make()->timezone((int) $actor['id']);
             $when = (new \DateTimeImmutable('now', new \DateTimeZone($timezone)))->format('j M Y, H:i') . " ({$timezone})";
-            $sent = $this->mail->sendConfigChangeNotice($email, (string) $fresh['fullname'],
-                $scopeConfig['area'], $summary, $when, $snapshot['label']);
+            $sent = $award
+                ? $this->mail->sendAwardActionNotice($email, (string) $fresh['fullname'],
+                    (string) ($scopeConfig['did'] ?? $scopeConfig['label']), $summary, $when, $snapshot['label'])
+                : $this->mail->sendConfigChangeNotice($email, (string) $fresh['fullname'],
+                    $scopeConfig['area'], $summary, $when, $snapshot['label']);
 
-            AuditService::record('system_config.change_notified', 'system_config', $resourceId,
+            AuditService::record($noticeAction, $noticeResource, $resourceId,
                 $sent ? 'success' : 'failure', ['scope' => $scope, 'reason' => $sent ? null : 'delivery'], $snapshot);
 
             return $sent ? 'sent' : 'failed';

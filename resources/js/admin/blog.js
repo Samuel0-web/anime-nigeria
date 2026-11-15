@@ -16,6 +16,7 @@ import { openArticleEditor, BLOG_CHANGED_EVENT } from './blog-editor';
 import { initSelect } from '../modules/select-menu';
 import { optimistic } from '../modules/optimistic';
 import { initFeaturedStrip, featuredQueue } from './blog-featured';
+import { formatDate, formatDateTime } from '../modules/user-time';
 
 const API = '/admin/api/blog';
 const TABS = ['blog', 'categories', 'words', 'archive'];
@@ -23,17 +24,7 @@ const HASHES = { blog: '', categories: '#categories', words: '#banned-words', ar
 const STATUS_LABELS = { draft: 'Draft', scheduled: 'Scheduled', published: 'Published', archived: 'Archived' };
 const LABEL_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N} &'\u2019().,\/-]*$/u;
 const SEARCH_DEBOUNCE_MS = 300;
-const dateFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
-const dateTimeFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
-
-function parseIso(value) {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? null : date;
-}
-
-const formatDate = (iso) => { const d = parseIso(iso); return d ? dateFormatter.format(d) : ''; };
-const formatDateTime = (iso) => { const d = parseIso(iso); return d ? dateTimeFormatter.format(d) : ''; };
 
 export function initAdminBlog() {
     const root = document.getElementById('akdBlog');
