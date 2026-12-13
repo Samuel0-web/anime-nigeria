@@ -1,23 +1,26 @@
 <?php
+/** @var array<string, mixed> $awards */
 /**
- * Expects the following to be defined by the parent view (awards.php):
- *
- * @var array{
- *     phase: string,
- *     phases: array<string, array{ctaHeading: string, ctaDescription: string, ctaButtonLabel: string, ctaButtonLink: string}>,
- * } $awardsOverview
+ * Expects $awards (public/member/includes/data/awards-view.php) from the parent view. Not shown when the
+ * current state has no call to action.
  */
 
-$phaseKey = $awardsOverview['phase'];
-$phase    = akd_award_phase_config($awardsOverview['phases'], $phaseKey);
+$cta  = $awards['copy']['cta'];
+$year = $awards['edition']['year'] ?? null;
+
+if ($cta === null) {
+    return;
+}
+
+[$heading, $description, $label, $link] = $cta;
 ?>
 <section class="akd-award-cta" aria-labelledby="anaa-cta-heading">
     <div class="akd-award-cta__grain" aria-hidden="true"></div>
     <div class="akd-award-cta__content">
-        <h2 class="akd-award-cta__heading" id="anaa-cta-heading"><?= htmlspecialchars($phase['ctaHeading']) ?></h2>
-        <p class="akd-award-cta__desc"><?= htmlspecialchars($phase['ctaDescription']) ?></p>
-        <a href="<?= htmlspecialchars($phase['ctaButtonLink']) ?>" class="akd-award-btn akd-award-btn--primary akd-award-btn--lg">
-            <?= htmlspecialchars($phase['ctaButtonLabel']) ?>
+        <h2 class="akd-award-cta__heading" id="anaa-cta-heading"><?= htmlspecialchars(akd_award_text($heading, $year)) ?></h2>
+        <p class="akd-award-cta__desc"><?= htmlspecialchars(akd_award_text($description, $year)) ?></p>
+        <a href="<?= htmlspecialchars($link) ?>" class="akd-award-btn akd-award-btn--primary akd-award-btn--lg">
+            <?= htmlspecialchars($label) ?>
         </a>
     </div>
 </section>

@@ -1,6 +1,11 @@
 <?php
+$awards = require __DIR__ . '/../includes/data/awards-view.php';
+$awardsYear = $awards['edition']['year'] ?? null;
+
 $page_title       = "Anime Awards";
-$page_description = "The 2026 ANAA. Chosen by the Anime Nigeria community.";
+$page_description = $awardsYear !== null
+    ? "ANAA {$awardsYear}. Chosen by the Anime Nigeria community."
+    : "The Anime Nigeria Anime Awards. Chosen by the community.";
 
 $breadcrumbs = [
     ['label' => 'Dashboard', 'url' => '/dashboard'],
@@ -10,8 +15,6 @@ $breadcrumbs = [
 
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/data/awards-support.php';
-
-$awardsOverview = require __DIR__ . '/../includes/data/awards-data.php';
 ?>
 
 <main class="akd-content">

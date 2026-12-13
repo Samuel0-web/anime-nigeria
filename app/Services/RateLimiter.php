@@ -81,6 +81,9 @@ class RateLimiter {
         // SMTP test emails, and the cap on audit rows written for denied / rate-limited events
         'config_test' => ['max' => 6, 'window' => 600, 'block' => 300],
         'audit_event' => ['max' => 5, 'window' => 600, 'block' => 600],
+
+        // Anime Awards member submissions (nominate, vote, runoff vote)
+        'awards_submit' => ['max' => 30, 'window' => 600, 'block' => 600],
     ];
 
     private string $ip;

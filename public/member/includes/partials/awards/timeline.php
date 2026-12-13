@@ -1,15 +1,19 @@
 <?php
 /**
- * Expects the following to be defined by the parent view (awards.php):
- *
- * @var array{
- *     phase: string,
- *     timelineSteps: list<array{key: string, label: string}>,
- * } $awardsOverview
+ * Expects $awards (public/member/includes/data/awards-view.php) from the parent view. Not shown without an edition.
  */
 
-$phaseKey = $awardsOverview['phase'];
-$steps    = $awardsOverview['timelineSteps'];
+/** @var array<string, mixed> $awards */
+
+if ($awards['edition'] === null) {
+    return;
+}
+
+$steps = [
+    ['key' => 'nominations', 'label' => 'Nominations'],
+    ['key' => 'voting',      'label' => 'Voting'],
+    ['key' => 'winners',     'label' => 'Winners'],
+];
 
 $stateMeta = [
     'closed'    => ['label' => 'Closed',      'icon' => 'check'],
@@ -22,7 +26,7 @@ $stateMeta = [
     <ol class="akd-award-timeline__list">
         <?php foreach ($steps as $step): ?>
             <?php
-            $state = akd_award_timeline_state($step['key'], $phaseKey);
+            $state = akd_award_timeline_state_for($step['key'], $awards['phase'], $awards['status']);
             $meta  = $stateMeta[$state];
             ?>
             <li class="akd-award-timeline__item akd-award-timeline__item--<?= htmlspecialchars($state) ?>">

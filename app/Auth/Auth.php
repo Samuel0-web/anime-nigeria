@@ -642,8 +642,8 @@ class Auth {
             return false;
         }
 
-        if (!empty($user['verification_expires_at']) && 
-            strtotime($user['verification_expires_at']) < time()) {
+        if (!empty($user['email_verification_expires_at']) &&
+            strtotime($user['email_verification_expires_at']) < time()) {
             $this->addError('token', 'This verification link has expired.');
             return false;
         }

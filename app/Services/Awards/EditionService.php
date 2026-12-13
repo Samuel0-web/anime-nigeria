@@ -7,6 +7,8 @@ use App\Database\Database;
 use App\Models\AnaaEdition;
 use App\Models\AnaaPhaseWindow;
 use App\Services\AuditService;
+use App\Services\AnnouncementService;
+use App\Support\ImageUpload;
 use DateTimeImmutable;
 
 /**
@@ -23,10 +25,17 @@ final class EditionService {
         'default_shortlist_size', 'default_official_limit'];
 
     private const ISO = 'Y-m-d\TH:i:s\Z';
+    private const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 
     private static ?self $instance = null;
 
-    public function __construct(private AnaaEdition $editions, private AnaaPhaseWindow $windows) {}
+    public function __construct(private AnaaEdition $editions, private AnaaPhaseWindow $windows,
+        private ?ImageUpload $images = null
+    ) {}
+
+    private function uploader(): ImageUpload {
+        return $this->images ??= new ImageUpload('anaa', self::IMAGE_MAX_BYTES);
+    }
 
     public static function make(): self {
         $db = Database::connection();
@@ -297,6 +306,100 @@ final class EditionService {
         });
     }
 
+    /**
+     * Sets or replaces the hero image from an upload ($files['image']). The previous file is removed only
+     * after the commit, and only if ImageUpload created it.
+     */
+    public function setHeroImage(int $id, array $files, array $user): array {
+        return Result::run(function () use ($id, $files, $user): array {
+            Guard::staff($user);
+            $images = $this->uploader();
+            $upload = null;
+            $obsolete = null;
+
+            try {
+                $result = Database::transaction(function () use (&$upload, &$obsolete, $images, $id, $files, $user): array {
+                    $edition = $this->editions->find($id, true);
+
+                    if ($edition === null) {
+                        throw new AwardsException('Edition not found.', 404);
+                    }
+
+                    self::assertWritable($edition);
+
+                    if (!$images->hasUpload($files, 'image')) {
+                        throw new AwardsException('Please fix the highlighted fields.', 422, ['hero_image' => 'Choose an image.']);
+                    }
+
+                    $problem = $images->inspect($files['image']);
+
+                    if ($problem !== null) {
+                        throw new AwardsException('Please fix the highlighted fields.', 422, ['hero_image' => $problem]);
+                    }
+
+                    $upload = $images->store($files['image']);
+
+                    if ($upload === null) {
+                        throw new AwardsException('Please fix the highlighted fields.', 422,
+                            ['hero_image' => 'Unable to save the image. Please try again.']);
+                    }
+
+                    $this->editions->update($id, ['hero_image' => $upload['publicPath']]);
+                    $obsolete = $edition['hero_image'];
+
+                    AuditService::record('anaa.edition.updated', 'anaa_edition', (string) $id, 'success',
+                        ['award_year' => (int) $edition['award_year'], 'changed' => ['hero_image']],
+                        AuditService::actorFrom($user));
+
+                    return Result::ok(['edition' => $this->presentById($id)], 'Hero image saved.');
+                });
+            } catch (\Throwable $e) {
+                $images->delete($upload['publicPath'] ?? null);
+                throw $e;
+            }
+
+            $images->delete($obsolete);
+
+            return $result;
+        });
+    }
+
+    /** Removes the hero image and its description. */
+    public function removeHeroImage(int $id, array $user): array {
+        return Result::run(function () use ($id, $user): array {
+            Guard::staff($user);
+            $images = $this->uploader();
+            $obsolete = null;
+
+            $result = Database::transaction(function () use (&$obsolete, $id, $user): array {
+                $edition = $this->editions->find($id, true);
+
+                if ($edition === null) {
+                    throw new AwardsException('Edition not found.', 404);
+                }
+
+                self::assertWritable($edition);
+
+                if ($edition['hero_image'] === null || $edition['hero_image'] === '') {
+                    return Result::ok(['edition' => $this->presentById($id)], 'There is no image to remove.');
+                }
+
+                $this->editions->update($id, ['hero_image' => null, 'hero_image_alt' => null]);
+                $obsolete = $edition['hero_image'];
+
+                AuditService::record('anaa.edition.updated', 'anaa_edition', (string) $id, 'success',
+                    ['award_year' => (int) $edition['award_year'], 'changed' => ['hero_image', 'hero_image_alt']],
+                    AuditService::actorFrom($user));
+
+                return Result::ok(['edition' => $this->presentById($id)], 'Hero image removed.');
+            });
+
+            $images->delete($obsolete);
+
+            return $result;
+        });
+    }
+
     // =========================================================================
     // Presentation
     // =========================================================================
@@ -319,6 +422,7 @@ final class EditionService {
             'read_only' => $edition['archived_at'] !== null || in_array($phase, ['winners', 'archived'], true),
             'description' => $edition['description'],
             'hero_image' => $edition['hero_image'],
+            'hero_image_url' => AnnouncementService::resolveImageUrl($edition['hero_image']),
             'hero_image_alt' => $edition['hero_image_alt'],
             'eligibility' => ['start' => $edition['eligibility_start'], 'end' => $edition['eligibility_end']],
             'defaults' => [

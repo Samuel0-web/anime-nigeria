@@ -1,0 +1,7 @@
+SHELL=/bin/sh
+
+# Set this to the deployed project directory before installing in /etc/cron.d.
+ANIMENIGERIA_ROOT=/var/www/animenigeria
+
+# Anime Awards dispatcher: ban sweep, planning, and sending. Every minute; overlapping runs are prevented by a lock.
+* * * * * www-data /usr/bin/php "$ANIMENIGERIA_ROOT/bin/anaa-dispatch.php" >> "$ANIMENIGERIA_ROOT/storage/logs/anaa-dispatch.log" 2>&1

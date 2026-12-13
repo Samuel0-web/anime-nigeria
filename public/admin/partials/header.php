@@ -138,12 +138,22 @@ $navGroups = [
             ]
             : []),
         [
-            'label' => 'Awards',
+            'label' => 'Anime Awards',
             'icon' => 'fa-solid fa-trophy',
             'url' => null,
             'children' => [
-                ['label' => 'Anime Awards (ANAA)', 'url' => '/admin/awards/anaa'],
-                ['label' => 'Community Awards (ANCA)', 'url' => '/admin/awards/anca'],
+                ['label' => 'Overview', 'url' => '/admin/awards/anaa'],
+                ['label' => 'Setup', 'url' => '/admin/awards/anaa/setup'],
+                ['label' => 'Review & results', 'url' => '/admin/awards/anaa/results'],
+            ],
+        ],
+        [
+            'label' => 'Community',
+            'icon' => 'fa-solid fa-people-group',
+            'url' => null,
+            'children' => [
+                ['label' => 'Challenges', 'url' => '/admin/challenges'],
+                ['label' => 'Community Awards', 'url' => '/admin/awards/anca'],
             ],
         ],
     ],

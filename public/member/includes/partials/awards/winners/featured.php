@@ -1,36 +1,13 @@
 <?php
 /**
- * The featured Best Anime winner. Only required from winners.php when
- * the current phase reveals winners.
- *
- * Expects the following to be defined by the parent view (winners.php):
- *
- * @var array{
- *     categories: list<array{
- *         slug: string, name: string, winnerId?: string|null,
- *         nominees: list<array{id: string, name: string, image: string|null}>,
- *     }>,
- * } $awardsOverview
+ * The featured winner. Expects $featured (a category with a winner) from winners.php. Not shown without one.
  */
 
-$featuredCategory = null;
-
-foreach ($awardsOverview['categories'] as $category) {
-    if ($category['slug'] === 'best-anime') {
-        $featuredCategory = $category;
-        break;
-    }
-}
-
-if ($featuredCategory === null) {
+if ($featured === null) {
     return;
 }
 
-$winner = akd_award_winner_for_category($featuredCategory);
-
-if ($winner === null) {
-    return;
-}
+$winner = $featured['winner'];
 ?>
 <section class="akd-winner-feature" aria-labelledby="anaa-featured-winner-heading">
     <?php if (!empty($winner['image'])): ?>
@@ -43,10 +20,12 @@ if ($winner === null) {
         <span class="akd-winner-tag akd-winner-tag--lg">
             <i class="fa-solid fa-star" aria-hidden="true"></i> Winner
         </span>
-        <p class="akd-winner-feature__category"><?= htmlspecialchars($featuredCategory['name']) ?></p>
+        <p class="akd-winner-feature__category"><?= htmlspecialchars($featured['name']) ?></p>
         <h2 class="akd-winner-feature__name" id="anaa-featured-winner-heading">
-            <?= htmlspecialchars($winner['name']) ?>
+            <?= htmlspecialchars($winner['title']) ?>
         </h2>
-        <p class="akd-winner-feature__note">Chosen by the Anime Nigeria community.</p>
+        <?php if ($winner['subtitle'] !== ''): ?>
+            <p class="akd-winner-feature__note"><?= htmlspecialchars($winner['subtitle']) ?></p>
+        <?php endif; ?>
     </div>
 </section>

@@ -1,8 +1,7 @@
 <?php
 /**
  * Pure PHP helpers for the Announcements page. Kept separate from
- * announcements-data.php the same way awards-support.php sits alongside
- * awards-data.php.
+ * announcements-data.php
  */
 
 if (!function_exists('akd_announce_slug')) {

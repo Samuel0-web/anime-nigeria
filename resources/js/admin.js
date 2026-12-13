@@ -30,6 +30,21 @@ const pageModules = {
             initAdminAnnouncements()
         ),
 
+    "anaa-overview": () =>
+        import("./admin/anaa-overview").then(({ initAnaaOverview }) =>
+            initAnaaOverview()
+        ),
+
+    "anaa-setup": () =>
+        import("./admin/anaa-setup").then(({ initAnaaSetup }) =>
+            initAnaaSetup()
+        ),
+
+    "anaa-results": () =>
+        import("./admin/anaa-results").then(({ initAnaaResults }) =>
+            initAnaaResults()
+        ),
+
     blog: () =>
         import("./admin/blog").then(({ initAdminBlog }) =>
             initAdminBlog()

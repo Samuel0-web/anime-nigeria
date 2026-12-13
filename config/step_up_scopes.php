@@ -116,4 +116,12 @@ return [
         'did' => 'published the winners',
         'roles' => ['admin', 'moderator'],
     ],
+    'anaa.edition.archive' => [
+        'label' => 'Archive the edition',
+        'verb' => 'archive the Anime Awards edition',
+        'area' => 'Anime Awards',
+        'notice' => 'award',
+        'did' => 'archived the edition',
+        'roles' => ['admin'],
+    ],
 ];

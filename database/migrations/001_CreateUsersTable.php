@@ -23,6 +23,7 @@ class CreateUsersTable {
                 ban_reason TEXT NULL,
                 suspended_until TIMESTAMP NULL DEFAULT NULL,
                 last_login_at TIMESTAMP NULL DEFAULT NULL,
+                auth_session_version INT UNSIGNED NOT NULL DEFAULT 1,
                 created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                 deleted_at TIMESTAMP NULL DEFAULT NULL,

@@ -144,3 +144,141 @@
         margin-bottom: 0;
     }
 }
+
+// ==========================================
+// ARCHIVED NOMINEE LISTS
+// One expandable row per category (native <details>). The winner is
+// first and carries the gold tag. No positions, no vote counts.
+// ==========================================
+.akd-award-nominees {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+    margin-top: $space-md;
+
+    &__title {
+        font-family: $font-mono;
+        font-size: $fs-xs;
+        font-weight: $fw-semibold;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: $white-muted;
+        margin: 0 0 $space-xxs;
+    }
+
+    &__category {
+        border: 1px solid $black-line;
+        border-radius: $radius-md;
+        background: $black-soft;
+        overflow: hidden;
+
+        &[open] {
+            border-color: rgba($gold, 0.25);
+
+            .akd-award-nominees__chevron { transform: rotate(180deg); }
+        }
+    }
+
+    &__summary {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+        padding: $space-sm $space-md;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker { display: none; }
+
+        &:hover { background: rgba($white, 0.03); }
+
+        &:focus-visible {
+            outline: 2px solid $gold;
+            outline-offset: -2px;
+        }
+    }
+
+    &__name {
+        flex: 1;
+        min-width: 0;
+        font-weight: $fw-semibold;
+        color: $white;
+        overflow-wrap: anywhere;
+    }
+
+    &__count {
+        font-family: $font-mono;
+        font-size: $fs-xs;
+        color: $white-faint;
+        white-space: nowrap;
+    }
+
+    &__chevron {
+        font-size: $fs-xs;
+        color: $white-muted;
+        transition: transform $transition-base;
+
+        @media (prefers-reduced-motion: reduce) { transition: none; }
+    }
+
+    &__items {
+        display: flex;
+        flex-direction: column;
+        gap: $space-xs;
+        list-style: none;
+        margin: 0;
+        padding: 0 $space-sm $space-sm;
+
+        @media (max-width: $bp-sm) { padding: 0 $space-xs $space-xs; }
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+        padding: $space-xs;
+        border: 1px solid transparent;
+        border-radius: $radius-sm;
+
+        &--winner {
+            background: rgba($gold, 0.08);
+            border-color: rgba($gold, 0.3);
+        }
+
+        .akd-winner-tag {
+            align-self: center;
+            flex-shrink: 0;
+            margin-bottom: 0;
+        }
+    }
+
+    &__thumb {
+        flex: 0 0 3rem;
+        width: 3rem;
+        height: 4rem;
+        border-radius: $radius-sm;
+        object-fit: cover;
+        background: rgba($white, 0.05);
+    }
+
+    &__text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    &__nominee {
+        font-size: $fs-sm;
+        font-weight: $fw-semibold;
+        color: $white;
+        line-height: $lh-snug;
+        overflow-wrap: anywhere;
+    }
+
+    &__sub {
+        font-size: $fs-xs;
+        color: $white-muted;
+        overflow-wrap: anywhere;
+    }
+}

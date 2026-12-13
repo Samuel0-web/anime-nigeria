@@ -1,40 +1,40 @@
 <?php
+/** @var array<string, mixed> $awards */
 /**
- * Expects the following to be defined by the parent view (voting.php):
- *
- * @var array{
- *     phase: string,
- *     phases: array<string, array<string, mixed>>,
- * } $awardsOverview
+ * Expects $awards (public/member/includes/data/awards-view.php) from the parent view.
  */
 
-$phaseKey = $awardsOverview['phase'];
-$page     = akd_award_voting_page_config($awardsOverview['phases'], $phaseKey);
+$copy   = $awards['copy']['voting'];
+$year   = $awards['edition']['year'] ?? null;
+$badge  = $awards['phase'] !== null ? ' akd-award-hero__badge--' . $awards['phase'] : '';
+$overview = '/member/awards/overview';
 ?>
 <section class="akd-award-status" aria-labelledby="anaa-voting-heading">
     <div class="akd-award-status__grain" aria-hidden="true"></div>
     <div class="akd-award-status__content">
         <div class="akd-award-status__top">
-            <p class="akd-award-status__kicker">ANAA 2026</p>
-            <span class="akd-award-hero__badge akd-award-hero__badge--<?= htmlspecialchars($phaseKey) ?>">
+            <p class="akd-award-status__kicker"><?= $year !== null ? 'ANAA ' . htmlspecialchars((string) $year) : 'Anime Nigeria Anime Awards' ?></p>
+            <span class="akd-award-hero__badge<?= htmlspecialchars($badge) ?>">
                 <span class="akd-award-hero__badge-dot"></span>
-                <?= htmlspecialchars($page['statusLabel']) ?>
+                <?= htmlspecialchars($copy['statusLabel']) ?>
             </span>
         </div>
 
         <h1 class="akd-award-status__heading" id="anaa-voting-heading">
-            <?= htmlspecialchars($page['heading']) ?>
+            <?= htmlspecialchars(akd_award_text($copy['heading'], $year)) ?>
         </h1>
 
-        <p class="akd-award-status__desc"><?= htmlspecialchars($page['description']) ?></p>
+        <p class="akd-award-status__desc"><?= htmlspecialchars(akd_award_text($copy['description'], $year)) ?></p>
 
         <div class="akd-award-status__actions">
-            <?php if (!empty($page['ctaLabel']) && !empty($page['ctaLink'])): ?>
-                <a href="<?= htmlspecialchars($page['ctaLink']) ?>" class="akd-award-btn akd-award-btn--primary">
-                    <?= htmlspecialchars($page['ctaLabel']) ?>
+            <?php if (!empty($copy['ctaLabel']) && !empty($copy['ctaLink'])): ?>
+                <a href="<?= htmlspecialchars($copy['ctaLink']) ?>" class="akd-award-btn akd-award-btn--primary">
+                    <?= htmlspecialchars($copy['ctaLabel']) ?>
                 </a>
             <?php endif; ?>
-            <a href="/member/awards/overview" class="akd-award-btn akd-award-btn--ghost">ANAA Overview</a>
+            <?php if (($copy['ctaLink'] ?? null) !== $overview): ?>
+                <a href="<?= $overview ?>" class="akd-award-btn akd-award-btn--ghost">ANAA Overview</a>
+            <?php endif; ?>
         </div>
     </div>
 </section>

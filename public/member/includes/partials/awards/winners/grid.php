@@ -1,41 +1,30 @@
 <?php
 /**
- * The remaining eight category winners (all categories except Best
- * Anime, which gets its own featured treatment above). Only required
- * from winners.php when the current phase reveals winners.
+ * The other category winners. Expects $awards and $others (categories with a winner, minus the featured one)
+ * from winners.php. Not shown without any.
  *
- * Expects the following to be defined by the parent view (winners.php):
- *
- * @var array{
- *     categories: list<array{
- *         slug: string, name: string, accent: string, winnerId?: string|null,
- *         nominees: list<array{id: string, name: string, image: string|null}>,
- *     }>,
- * } $awardsOverview
+ * @var array<string, mixed> $awards
+ * @var list<array<string, mixed>> $others
  */
 
-$remaining = array_values(array_filter(
-    $awardsOverview['categories'],
-    static fn(array $category): bool => $category['slug'] !== 'best-anime'
-));
+if ($others === []) {
+    return;
+}
+
+$year = $awards['edition']['year'] ?? null;
 ?>
 <section class="akd-award-section" aria-labelledby="anaa-winners-grid-heading">
     <header class="akd-award-section__header">
         <div class="akd-award-section__heading-group">
             <p class="akd-award-section__eyebrow">Award Results</p>
-            <h2 class="akd-award-section__title" id="anaa-winners-grid-heading">2026 Winners</h2>
+            <h2 class="akd-award-section__title" id="anaa-winners-grid-heading"><?= htmlspecialchars((string) $year) ?> Winners</h2>
             <p class="akd-award-section__desc">A look at the anime, characters and moments the community chose this year.</p>
         </div>
     </header>
 
     <div class="akd-award-categories">
-        <?php foreach ($remaining as $category): ?>
-            <?php
-            $winner = akd_award_winner_for_category($category);
-            if ($winner === null) {
-                continue;
-            }
-            ?>
+        <?php foreach ($others as $category): ?>
+            <?php $winner = $category['winner']; ?>
             <div class="akd-award-category akd-award-category--<?= htmlspecialchars($category['accent']) ?>">
                 <?php if (!empty($winner['image'])): ?>
                     <img src="<?= htmlspecialchars($winner['image']) ?>" alt="" class="akd-award-category__img" aria-hidden="true">
@@ -47,7 +36,10 @@ $remaining = array_values(array_filter(
                         <i class="fa-solid fa-star" aria-hidden="true"></i> Winner
                     </span>
                     <span class="akd-award-category__count"><?= htmlspecialchars($category['name']) ?></span>
-                    <span class="akd-award-category__name"><?= htmlspecialchars($winner['name']) ?></span>
+                    <span class="akd-award-category__name"><?= htmlspecialchars($winner['title']) ?></span>
+                    <?php if ($winner['subtitle'] !== ''): ?>
+                        <span class="akd-award-category__blurb"><?= htmlspecialchars($winner['subtitle']) ?></span>
+                    <?php endif; ?>
                 </span>
             </div>
         <?php endforeach; ?>

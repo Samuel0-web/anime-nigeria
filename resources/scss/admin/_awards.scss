@@ -1,0 +1,1170 @@
+@use '../tokens' as *;
+@use 'sass:color';
+
+// =============================================================================
+// ADMIN ANIME AWARDS (akd-aw-)
+// =============================================================================
+
+.akd-aw {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    container-type: inline-size;
+    container-name: aw;
+
+    [hidden] { display: none !important; }
+}
+
+.akd-aw-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-sm;
+    padding: $space-sm $space-md;
+    border: 1px solid rgba($accent-crimson, 0.45);
+    border-radius: $radius-md;
+    background-color: $accent-crimson-dim;
+
+    &__icon {
+        padding-top: 2px;
+        color: color.adjust($accent-crimson, $lightness: 14%);
+        font-size: $fs-md;
+    }
+
+    &__title { color: $white; font-weight: $fw-semibold; }
+
+    &__text {
+        margin-top: 2px;
+        font-size: $fs-sm;
+        line-height: $lh-snug;
+        color: $white-muted;
+    }
+
+    code { font-family: $font-mono; font-size: 0.8125rem; color: $white; }
+}
+
+.akd-aw-card {
+    padding: $space-md;
+    border: 1px solid $admin-border;
+    border-radius: $radius-md;
+    background-color: $admin-elevated;
+
+    &__title { margin: 0; font-size: $fs-md; color: $white; }
+
+    &__text {
+        margin: 0.375rem 0 0;
+        font-size: $fs-sm;
+        line-height: $lh-snug;
+        color: $white-muted;
+    }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $space-sm;
+        margin-bottom: $space-sm;
+    }
+}
+
+.akd-aw-eyebrow {
+    margin: 0 0 0.375rem;
+    font-family: $font-mono;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $white-faint;
+}
+
+.akd-aw-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-md;
+
+    @container aw (min-width: 52rem) {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+}
+
+.akd-aw-edition {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    &__year {
+        font-family: $font-mono;
+        font-size: $fs-2xl;
+        line-height: $lh-tight;
+        color: $white;
+    }
+
+    &__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    &__meta { font-size: $fs-sm; color: $white-muted; }
+}
+
+.akd-aw-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border: 1px solid $admin-border-strong;
+    border-radius: $radius-full;
+    font-family: $font-mono;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $white-muted;
+
+    &--live      { color: $accent-teal;   border-color: rgba($accent-teal, 0.4);   background-color: $accent-teal-dim; }
+    &--attention { color: $gold;          border-color: rgba($gold, 0.4);          background-color: $gold-dim; }
+    &--done      { color: $accent-violet; border-color: rgba($accent-violet, 0.4); background-color: $accent-violet-dim; }
+}
+
+.akd-aw-pill {
+    padding: 2px 8px;
+    border-radius: $radius-full;
+    background-color: rgba($white, 0.08);
+    font-size: $fs-xs;
+    color: $white-muted;
+}
+
+.akd-aw-next {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-left: 3px solid var(--an-accent);
+
+    .akd-admin-btn { margin-top: $space-sm; }
+
+    &--attention { border-left-color: $gold; }
+    &--done      { border-left-color: $accent-violet; }
+}
+
+.akd-aw-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-md;
+
+    @container aw (min-width: 52rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.akd-aw-window {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0.75rem 0;
+    border-top: 1px solid $admin-border;
+    font-size: $fs-sm;
+
+    &:first-of-type { border-top: 0; padding-top: 0; }
+    &__name  { color: $white; font-weight: $fw-semibold; }
+    &__days  { color: $white-muted; }
+    &__state { color: $white-faint; }
+}
+
+.akd-aw-note { margin: $space-sm 0 0; font-size: $fs-xs; color: $white-faint; }
+
+.akd-aw-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.75rem;
+}
+
+.akd-aw-stat {
+    padding: 0.75rem;
+    border: 1px solid $admin-border;
+    border-radius: $radius-sm;
+    background-color: rgba($white, 0.02);
+
+    &__value { font-family: $font-mono; font-size: $fs-lg; color: $white; }
+    &__label { margin-top: 2px; font-size: $fs-xs; color: $admin-muted; }
+}
+
+.akd-aw-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li { display: flex; align-items: flex-start; gap: 0.625rem; font-size: $fs-sm; color: $white-muted; }
+    i  { padding-top: 3px; }
+    .is-pass i { color: $accent-teal; }
+    .is-fail i { color: $gold; }
+    &__detail { display: block; font-size: $fs-xs; color: $white-faint; }
+}
+
+.akd-aw-history {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 0;
+        border-top: 1px solid $admin-border;
+
+        &:first-child { border-top: 0; }
+    }
+
+    &__year  { min-width: 3.5rem; font-family: $font-mono; color: $white; }
+    &__phase { font-size: $fs-sm; color: $white-muted; }
+}
+
+.akd-aw-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: $space-xl $space-md;
+    text-align: center;
+
+    &__icon {
+        display: grid;
+        place-items: center;
+        width: 3.25rem;
+        height: 3.25rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid $admin-border-strong;
+        border-radius: 50%;
+        background-color: $admin-elevated;
+        color: $white-muted;
+        font-size: $fs-md;
+    }
+
+    &__title { margin: 0; font-size: $fs-md; }
+
+    &__text {
+        max-width: 28rem;
+        margin: 0 0 0.75rem;
+        font-size: $fs-sm;
+        color: $admin-muted;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Setup: tabs and forms
+// -----------------------------------------------------------------------------
+.akd-aw-tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 0.25rem;
+    overflow-x: auto;
+    border: 1px solid $admin-border;
+    border-radius: $radius-full;
+    background-color: $admin-elevated;
+
+    &__tab {
+        min-height: 2.5rem;
+        padding: 0 1.125rem;
+        border-radius: $radius-full;
+        color: $admin-muted;
+        font-size: $fs-sm;
+        font-weight: $fw-semibold;
+        white-space: nowrap;
+        transition: background-color $transition-fast, color $transition-fast;
+
+        &:hover { color: $white; }
+        &[aria-selected="true"] { background-color: rgba($white, 0.1); color: $white; }
+        &:focus-visible { outline: 2px solid var(--an-accent); outline-offset: 2px; }
+    }
+}
+
+.akd-aw-setup,
+.akd-aw-panel {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+}
+
+.akd-aw-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-sm;
+
+    &__title { margin: 0; font-size: $fs-lg; color: $white; }
+    &__meta { margin: 2px 0 0; font-size: $fs-sm; color: $white-muted; }
+    &__badges { display: flex; align-items: center; gap: 0.5rem; }
+}
+
+.akd-aw-form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+
+    [hidden] { display: none !important; }
+}
+
+.akd-aw-section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+    padding: $space-md;
+    border: 1px solid $admin-border;
+    border-radius: $radius-md;
+    background-color: $admin-elevated;
+
+    &__title { margin: 0; font-size: $fs-md; color: $white; }
+    &__text { margin: 0; font-size: $fs-sm; line-height: $lh-snug; color: $admin-muted; }
+
+    .akd-aw-card__head { margin-bottom: 0; }
+}
+
+.akd-aw-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-sm;
+
+    @container aw (min-width: 40rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.akd-aw-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-sm;
+}
+
+.akd-aw-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend { padding: 0; margin-bottom: 0.4rem; }
+}
+
+.akd-aw-radios { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.akd-aw-radio {
+    position: relative;
+    cursor: pointer;
+
+    input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 0.625rem 0.875rem;
+        border: 1px solid $admin-border-strong;
+        border-radius: $radius-sm;
+        background-color: rgba($white, 0.02);
+        color: $white-muted;
+        font-size: $fs-sm;
+        transition: border-color $transition-fast, background-color $transition-fast, color $transition-fast;
+    }
+
+    &__hint { font-size: $fs-xs; color: $white-faint; }
+
+    &:hover &__body { border-color: rgba($white, 0.26); color: $white; }
+
+    input:checked + &__body {
+        border-color: var(--an-accent);
+        background-color: var(--an-accent-dim);
+        color: $white;
+    }
+
+    input:focus-visible + &__body { outline: 2px solid var(--an-accent); outline-offset: 2px; }
+    input:disabled + &__body { opacity: 0.55; cursor: not-allowed; }
+    input:disabled { cursor: not-allowed; }
+}
+
+.akd-aw-period {
+    &__status { font-family: $font-mono; font-size: $fs-xs; color: $white-muted; }
+}
+
+.akd-aw-preview { margin: 0; min-height: 1.1em; font-size: $fs-xs; color: $admin-muted; }
+
+.akd-admin-field__input.akd-aw-textarea {
+    height: auto;
+    min-height: 6rem;
+    padding: 0.75rem 0.875rem;
+    line-height: $lh-snug;
+    resize: vertical;
+}
+
+.akd-aw .akd-admin-field__input:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.akd-aw-image {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: $space-sm;
+
+    &__preview {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 10rem;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border: 1px dashed $admin-border-strong;
+        border-radius: $radius-sm;
+        background-color: $admin-elevated;
+        color: $white-faint;
+        font-size: $fs-lg;
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    &__controls {
+        display: flex;
+        flex: 1 1 14rem;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+    }
+
+    &__buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+}
+
+// Character counter (resources/js/admin/char-counter.js). Top-level so modals pick it up too.
+.akd-aw-labelrow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $space-sm;
+}
+
+.akd-aw-counter {
+    font-family: $font-mono;
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    color: $white-faint;
+    transition: color $transition-fast;
+
+    &.is-near { color: $gold; }
+    &.is-over { color: color.adjust($accent-crimson, $lightness: 14%); }
+}
+
+// -----------------------------------------------------------------------------
+// Setup: categories list (inside .akd-aw)
+// -----------------------------------------------------------------------------
+.akd-aw-cats {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    border: 1px solid $admin-border;
+    border-radius: $radius-md;
+    background-color: $admin-elevated;
+}
+
+.akd-aw-cat {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        'handle accent main actions'
+        '.      .      meta meta';
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem;
+    border-top: 1px solid $admin-border;
+    background-color: $admin-elevated;
+    transition: background-color $transition-fast;
+
+    &:first-child { border-top: 0; }
+    &:hover { background-color: $admin-elevated-hover; }
+    &.is-ghost { opacity: 0.4; }
+    &.is-chosen { background-color: $admin-elevated-hover; }
+
+    &__handle {
+        grid-area: handle;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2.25rem;
+        border-radius: $radius-sm;
+        color: $white-faint;
+        cursor: grab;
+        touch-action: none;
+        transition: color $transition-fast, background-color $transition-fast;
+
+        &:hover { color: $white; background-color: rgba($white, 0.06); }
+        &:focus-visible { outline: 2px solid var(--an-accent); outline-offset: 2px; }
+        &:active { cursor: grabbing; }
+    }
+
+    &__accent {
+        grid-area: accent;
+        width: 0.5rem;
+        height: 2.25rem;
+        border-radius: $radius-full;
+        background-color: var(--accent);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
+    &__main { grid-area: main; min-width: 0; }
+
+    &__name {
+        max-width: 100%;
+        padding: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: $white;
+        font-size: $fs-base;
+        font-weight: $fw-semibold;
+        text-align: left;
+        transition: color $transition-fast;
+
+        &:hover { color: var(--accent); }
+    }
+
+    &__blurb {
+        margin: 2px 0 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: $fs-sm;
+        color: $admin-muted;
+    }
+
+    &__meta {
+        grid-area: meta;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.375rem 0.75rem;
+        font-size: $fs-sm;
+        color: $white-muted;
+    }
+
+    &__limits { font-family: $font-mono; font-size: $fs-xs; color: $white-faint; }
+    &__actions { grid-area: actions; display: flex; gap: 0.125rem; }
+
+    @container aw (min-width: 48rem) {
+        grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+        grid-template-areas: 'handle accent main meta actions';
+    }
+}
+
+.akd-aw-iconbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $radius-full;
+    color: $white-muted;
+    font-size: $fs-sm;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &:hover { background-color: rgba($white, 0.08); color: $white; }
+    &:focus-visible { outline: 2px solid var(--an-accent); outline-offset: 2px; }
+
+    &--danger:hover {
+        background-color: $accent-crimson-dim;
+        color: color.adjust($accent-crimson, $lightness: 14%);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Category form (modal content lives outside .akd-aw, so these are top-level)
+// -----------------------------------------------------------------------------
+.akd-aw-optional {
+    margin-left: 0.375rem;
+    font-weight: $fw-regular;
+    font-size: $fs-xs;
+    color: $white-faint;
+}
+
+.akd-aw-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+
+    input { position: absolute; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+    &__track {
+        position: relative;
+        flex-shrink: 0;
+        width: 2.5rem;
+        height: 1.5rem;
+        border: 1px solid $admin-border-strong;
+        border-radius: $radius-full;
+        background-color: $admin-elevated-hover;
+        transition: background-color $transition-fast, border-color $transition-fast;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 1.1rem;
+            height: 1.1rem;
+            border-radius: 50%;
+            background-color: $white-muted;
+            transition: transform $transition-fast, background-color $transition-fast;
+        }
+    }
+
+    input:checked + &__track {
+        background-color: var(--an-accent-dim);
+        border-color: rgba(var(--an-accent-rgb), 0.6);
+
+        &::after { transform: translateX(1rem); background-color: var(--an-accent); }
+    }
+
+    input:focus-visible + &__track { outline: 2px solid var(--an-accent); outline-offset: 2px; }
+    input:disabled + &__track { opacity: 0.55; }
+    input:disabled { cursor: not-allowed; }
+    &__text { font-size: $fs-sm; color: $white-muted; }
+}
+
+.akd-aw-palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 0.5rem;
+}
+
+.akd-aw-swatch {
+    position: relative;
+    cursor: pointer;
+
+    input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+
+    &__body {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 0.5rem 0.625rem;
+        border: 1px solid $admin-border-strong;
+        border-radius: $radius-sm;
+        background-color: $admin-elevated;
+        color: $white-muted;
+        font-size: $fs-sm;
+        transition: border-color $transition-fast, background-color $transition-fast, color $transition-fast;
+    }
+
+    &__dot {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 1.375rem;
+        height: 1.375rem;
+        border-radius: 50%;
+        background-color: var(--accent);
+        color: $black;
+        font-size: 0.6rem;
+
+        i { opacity: 0; transition: opacity $transition-fast; }
+    }
+
+    &__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    &:hover &__body { border-color: rgba($white, 0.26); color: $white; }
+
+    input:checked + &__body {
+        border-color: var(--accent);
+        background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+        color: $white;
+
+        .akd-aw-swatch__dot i { opacity: 1; }
+    }
+
+    input:focus-visible + &__body { outline: 2px solid var(--an-accent); outline-offset: 2px; }
+    input:disabled + &__body { opacity: 0.55; cursor: not-allowed; }
+    input:disabled { cursor: not-allowed; }
+}
+
+.akd-aw-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    &__group { display: flex; flex-direction: column; gap: 0.375rem; }
+    &__label { font-size: $fs-sm; color: $white-muted; }
+}
+
+// -----------------------------------------------------------------------------
+// Setup: catalogue (list inside .akd-aw; entry dialog content is top-level)
+// -----------------------------------------------------------------------------
+.akd-aw-badge--no { color: color.adjust($accent-crimson, $lightness: 14%); border-color: rgba($accent-crimson, 0.4); background-color: $accent-crimson-dim; }
+
+button.akd-aw-badge {
+    cursor: pointer;
+    transition: filter $transition-fast;
+
+    &:hover { filter: brightness(1.2); }
+    &:focus-visible { outline: 2px solid var(--an-accent); outline-offset: 2px; }
+}
+
+.akd-aw-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.akd-aw-search {
+    position: relative;
+    max-width: 24rem;
+
+    i {
+        position: absolute;
+        left: 0.875rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $white-faint;
+        pointer-events: none;
+    }
+
+    .akd-admin-field__input { padding-left: 2.5rem; border-radius: $radius-full; }
+}
+
+.akd-aw-chipset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.akd-aw-selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-sm;
+    padding: 0.625rem $space-sm;
+    border: 1px solid rgba(var(--an-accent-rgb), 0.35);
+    border-radius: $radius-md;
+    background-color: var(--an-accent-dim);
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $white;
+
+    &__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+}
+
+.akd-aw-entries-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+    font-family: $font-mono;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $white-faint;
+}
+
+.akd-aw-entries {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    border: 1px solid $admin-border;
+    border-radius: $radius-md;
+    background-color: $admin-elevated;
+    transition: opacity $transition-fast;
+
+    &.is-loading { opacity: 0.55; pointer-events: none; }
+}
+
+.akd-aw-entry {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        'check thumb main actions'
+        '.     .     meta meta';
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem;
+    border-top: 1px solid $admin-border;
+    transition: background-color $transition-fast;
+
+    &:first-child { border-top: 0; }
+    &:hover { background-color: $admin-elevated-hover; }
+    &.is-selected { background-color: rgba(var(--an-accent-rgb), 0.07); }
+    &.is-archived { opacity: 0.65; }
+
+    > .akd-aw-check { grid-area: check; }
+
+    &__thumb {
+        grid-area: thumb;
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        overflow: hidden;
+        border: 1px solid $admin-border;
+        border-radius: $radius-sm;
+        background-color: $admin-elevated;
+        color: $white-faint;
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    &__main { grid-area: main; min-width: 0; }
+
+    &__titleline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.625rem; }
+
+    &__title {
+        max-width: 100%;
+        padding: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: $white;
+        font-size: $fs-base;
+        font-weight: $fw-semibold;
+        text-align: left;
+        transition: color $transition-fast;
+
+        &:hover { color: var(--an-accent); }
+    }
+
+    &__sub {
+        margin: 2px 0 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: $fs-sm;
+        color: $admin-muted;
+    }
+
+    &__meta {
+        grid-area: meta;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.375rem 0.75rem;
+        font-size: $fs-sm;
+        color: $white-muted;
+    }
+
+    &__date { font-family: $font-mono; font-size: $fs-xs; color: $white-faint; }
+    &__actions { grid-area: actions; display: flex; gap: 0.125rem; }
+
+    @container aw (min-width: 52rem) {
+        grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+        grid-template-areas: 'check thumb main meta actions';
+    }
+}
+
+.akd-aw-more { display: flex; justify-content: center; padding: $space-sm 0; }
+
+.akd-aw-check {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    cursor: pointer;
+
+    input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+
+    &__box {
+        display: grid;
+        place-items: center;
+        width: 1.25rem;
+        height: 1.25rem;
+        border: 1px solid rgba($white, 0.28);
+        border-radius: 6px;
+        color: $black;
+        font-size: 0.65rem;
+        transition: background-color $transition-fast, border-color $transition-fast;
+
+        i { grid-area: 1 / 1; opacity: 0; transition: opacity $transition-fast; }
+    }
+
+    &:hover &__box { border-color: rgba($white, 0.5); }
+
+    input:checked + &__box,
+    input:indeterminate + &__box { background-color: var(--an-accent); border-color: var(--an-accent); }
+
+    input:checked + &__box .fa-check { opacity: 1; }
+    input:indeterminate + &__box .fa-minus { opacity: 1; }
+    input:indeterminate:checked + &__box .fa-check { opacity: 0; }
+    input:focus-visible + &__box { outline: 2px solid var(--an-accent); outline-offset: 2px; }
+}
+
+// ---- Entry dialog ----------------------------------------------------------------------------
+.akd-aw-attrs { display: flex; flex-direction: column; gap: $space-sm; }
+.akd-aw-attr { display: flex; flex-direction: column; gap: 0.375rem; }
+
+.akd-aw-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    &__list { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+    &__list:empty { display: none; }
+}
+
+.akd-aw-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 2px 4px 2px 10px;
+    border: 1px solid $admin-border-strong;
+    border-radius: $radius-full;
+    background-color: rgba($white, 0.05);
+    font-size: $fs-sm;
+    color: $white;
+
+    button {
+        display: grid;
+        place-items: center;
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+        color: $white-muted;
+        font-size: 0.625rem;
+
+        &:hover { background-color: rgba($white, 0.12); color: $white; }
+    }
+}
+
+.akd-aw-parent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-sm;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid rgba(var(--an-accent-rgb), 0.35);
+    border-radius: $radius-md;
+    background-color: var(--an-accent-dim);
+
+    &__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: $white; font-weight: $fw-semibold; }
+}
+
+.akd-aw-picker { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.akd-aw-results {
+    max-height: 13rem;
+    margin: 0;
+    padding: 0.25rem;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid $admin-border;
+    border-radius: $radius-md;
+    background-color: rgba($white, 0.02);
+
+    &:empty { display: none; }
+
+    &__item {
+        width: 100%;
+        padding: 0.5rem 0.625rem;
+        border-radius: $radius-sm;
+        color: $white;
+        font-size: $fs-sm;
+        text-align: left;
+        transition: background-color $transition-fast;
+
+        &:hover,
+        &:focus-visible { background-color: rgba($white, 0.07); }
+        &:focus-visible { outline: 2px solid var(--an-accent); outline-offset: -2px; }
+    }
+}
+
+.akd-aw-errorlist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li { display: flex; flex-direction: column; gap: 2px; font-size: $fs-sm; color: $white-muted; }
+    strong { color: $white; }
+}
+
+// -----------------------------------------------------------------------------
+// Setup: shortlists (list inside .akd-aw; picker content is top-level)
+// -----------------------------------------------------------------------------
+.akd-aw-slcats { display: flex; flex-direction: column; gap: $space-sm; }
+
+.akd-aw-slcat {
+    overflow: hidden;
+    border: 1px solid $admin-border;
+    border-radius: $radius-md;
+    background-color: $admin-elevated;
+
+    > summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        padding: 0.875rem $space-sm;
+        list-style: none;
+        cursor: pointer;
+        transition: background-color $transition-fast;
+
+        &::-webkit-details-marker { display: none; }
+        &:hover { background-color: $admin-elevated-hover; }
+        &:focus-visible { outline: 2px solid var(--an-accent); outline-offset: -2px; }
+    }
+
+    &__chevron { color: $white-faint; font-size: $fs-xs; transition: transform $transition-fast; }
+    &[open] > summary > &__chevron { transform: rotate(90deg); }
+    &__name { color: $white; font-weight: $fw-semibold; }
+    &__type { font-size: $fs-sm; color: $admin-muted; }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: $space-sm;
+        padding: $space-sm $space-sm $space-md;
+        border-top: 1px solid $admin-border;
+    }
+}
+
+.akd-aw-cands,
+.akd-aw-picklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.akd-aw-picklist {
+    max-height: 22rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid $admin-border;
+    border-radius: $radius-md;
+
+    &:empty { display: none; }
+}
+
+.akd-aw-cand,
+.akd-aw-pick {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-top: 1px solid $admin-border;
+
+    &:first-child { border-top: 0; }
+}
+
+.akd-aw-cand__thumb {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border: 1px solid $admin-border;
+    border-radius: $radius-sm;
+    background-color: $admin-elevated;
+    color: $white-faint;
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.akd-aw-cand__main { flex: 1; min-width: 0; }
+
+.akd-aw-cand__title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: $white;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+}
+
+.akd-aw-cand__sub {
+    margin: 2px 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: $fs-xs;
+    color: $admin-muted;
+}
+
+.akd-aw-pick:hover { background-color: rgba($white, 0.03); }
+
+.akd-aw-pickinfo {
+    margin-right: auto;
+    font-size: $fs-sm;
+    color: $white-muted;
+
+    &.is-over { color: color.adjust($accent-crimson, $lightness: 14%); }
+}
+
+// ---- Review & results: Nominations tab --------------
+.akd-aw-rvstatus {
+    gap: 0.5rem;
+
+    .akd-admin-btn { margin-top: 0; }
+    .akd-aw-banner { align-self: stretch; }
+    .akd-aw-section { align-self: stretch; max-width: 40rem; }
+}
+
+.akd-aw-section--inset { background-color: rgba($white, 0.02); }
+
+.akd-aw-rvhead { flex-wrap: wrap; }
+
+.akd-aw-rvbadges { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+
+.akd-aw-rvrow {
+    flex-wrap: wrap;
+
+    .akd-aw-cand__main { flex: 1 1 12rem; }
+
+    &__rank {
+        min-width: 2rem;
+        font-family: $font-mono;
+        font-size: $fs-sm;
+        color: $white-faint;
+    }
+
+    &__stats,
+    &__flags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+}
+
+.akd-aw-rvchoices { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.akd-aw-rvchoice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $white-muted;
+    font-size: $fs-sm;
+    cursor: pointer;
+
+    &:hover { color: $white; }
+    &:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }
+}
+
+.akd-aw-check input:disabled { cursor: not-allowed; }
+
+.akd-aw-rvstack { display: flex; flex-direction: column; gap: $space-sm; }
+
+// ---- Review & results: archive ----------------------------------------------------------------
+// Image paths in the problem list are long, so they must be able to break.
+.akd-aw-checklist--wrap li > span { min-width: 0; overflow-wrap: anywhere; }
+.akd-aw-archivewarn { display: flex; flex-direction: column; gap: $space-sm; margin-bottom: $space-sm; }
+
+// ---- Overview: Phases, Winners & history, Community Picks -------------------------------------
+.akd-aw-history__when {
+    margin-left: auto;
+    font-family: $font-mono;
+    font-size: $fs-xs;
+    color: $white-faint;
+}
+
+// Rows being dragged (SortableJS) in the Community Picks list.
+.akd-aw-cand {
+    &.is-ghost { opacity: 0.4; }
+    &.is-chosen { background-color: $admin-elevated-hover; }
+}
+
+// Search results in the pick dialog are buttons: let the title and the sub line each take a line.
+.akd-aw-results__item {
+    .akd-aw-cand__title,
+    .akd-aw-cand__sub { display: block; }
+}

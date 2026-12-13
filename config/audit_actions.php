@@ -76,5 +76,12 @@ return [
         'anaa.fallback.confirmed' => ['label' => 'Winner selection confirmed', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'slug', 'nominee_id', 'revision', 'reason']],
         'anaa.results.confirmed' => ['label' => 'Results confirmed', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'revision', 'categories', 'acknowledged', 'reason']],
         'anaa.winners.published' => ['label' => 'Winners published', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'revision', 'categories', 'reason']],
+
+        'anaa.edition.archived' => ['label' => 'Anime Awards edition archived', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'categories', 'nominees', 'images', 'checksum', 'campaign', 'reason']],
+
+        'anaa.pick.added' => ['label' => 'Community Pick added', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'entry_id', 'title', 'accent']],
+        'anaa.pick.updated' => ['label' => 'Community Pick changed', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'entry_id', 'title', 'changed']],
+        'anaa.pick.removed' => ['label' => 'Community Pick removed', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'entry_id', 'title']],
+        'anaa.pick.reordered' => ['label' => 'Community Picks reordered', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'count']],
     ],
 ];

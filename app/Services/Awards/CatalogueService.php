@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 namespace App\Services\Awards;
 
+use App\Core\Logger;
 use App\Database\Database;
 use App\Models\AnaaEdition;
 use App\Models\AnaaEntry;
 use App\Models\AnaaEntryEligibility;
+use App\Models\AnaaImageReferences;
 use App\Services\AnnouncementService;
 use App\Services\AuditService;
 use App\Support\ImageUpload;
@@ -297,8 +299,7 @@ final class CatalogueService {
                 throw $e;
             }
 
-            $this->images->delete($obsolete);
-
+            $this->deleteUnused($obsolete);
             return $result;
         });
     }
@@ -726,6 +727,25 @@ final class CatalogueService {
     private function encodeAttributes(array $attributes): ?string {
         return $attributes === [] ? null
             : json_encode($attributes, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+    }
+
+    /** Removes a replaced entry image unless anything in the awards still points at it. If unsure, the file is kept. */
+    private function deleteUnused(?string $path): void {
+        if (!$this->images->owns($path)) {
+            return;
+        }
+
+        try {
+            if ((new AnaaImageReferences(Database::connection()))->exists($path)) {
+                return;
+            }
+        } catch (\Throwable $e) {
+            Logger::error($e);
+
+            return;
+        }
+
+        $this->images->delete($path);
     }
 
     private static function isDuplicate(\PDOException $e): bool {

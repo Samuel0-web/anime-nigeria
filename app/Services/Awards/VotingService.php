@@ -105,6 +105,38 @@ final class VotingService {
         ]);
     }
 
+    /**
+     * The member's own most recent saved vote in each category of the running edition, for their vote card:
+     * category slug => official nominee id. Only while the edition is in the voting phase (which includes its runoffs). Never includes
+     * runoff votes, counts, or anyone else's votes.
+     *
+     * @param array<string, mixed> $user the authenticated member's users row
+     * @return array<string, int>
+     */
+    public function latest(array $user): array {
+        $edition = $this->editions->active();
+
+        if ($edition === null || (string) $edition['phase'] !== 'voting') {
+            return [];
+        }
+
+        $editionId = (int) $edition['id'];
+        $slugs = [];
+
+        foreach ($this->categories->forEdition($editionId) as $category) {
+            $slugs[(int) $category['id']] = (string) $category['slug'];
+        }
+
+        $latest = [];
+
+        foreach ($this->votes->latestForUser($editionId, (int) $user['id']) as $row) {
+            $slug = $slugs[(int) $row['category_id']] ?? null;
+            $slug === null || $latest[$slug] = (int) $row['official_nominee_id'];
+        }
+
+        return $latest;
+    }
+
     // =========================================================================
     // Closing voting early (protected by step-up)
     // =========================================================================
@@ -178,6 +210,59 @@ final class VotingService {
                     'reason' => (string) $context['reason']],
             ];
         });
+    }
+
+    // =========================================================================
+    // Reading (administrators only)
+    // =========================================================================
+    /**
+     * The Voting tab: the voting period, whether it can be closed early, and per category how many votes and
+     * distinct voters there are so far. Totals only: no nominee's count is shown while voting runs.
+     */
+    public function overview(int $editionId, ?DateTimeImmutable $now = null): array {
+        $now ??= DailyWindow::now();
+        $edition = $this->editions->find($editionId);
+
+        if ($edition === null) {
+            return Result::fail('Edition not found.', 404);
+        }
+
+        $window = $this->windows->forEdition($editionId)['voting'] ?? null;
+        $presented = $window === null ? null : EditionService::presentWindow($window, $now);
+        $tally = $this->votes->tally($editionId);
+        $totals = $this->votes->categoryTotals($editionId);
+        $byCategory = [];
+
+        foreach ($this->official->forEdition($editionId) as $nominee) {
+            $category = (int) $nominee['category_id'];
+            $byCategory[$category]['nominees'] = ($byCategory[$category]['nominees'] ?? 0) + 1;
+            $byCategory[$category]['votes'] = ($byCategory[$category]['votes'] ?? 0) + ($tally[(int) $nominee['id']]['votes'] ?? 0);
+        }
+
+        $categories = [];
+
+        foreach ($this->categories->forEdition($editionId) as $category) {
+            $id = (int) $category['id'];
+
+            if ((int) $category['is_active'] !== 1 || !isset($byCategory[$id])) {
+                continue;
+            }
+
+            $categories[] = [
+                'category' => ['id' => $id, 'slug' => (string) $category['slug'], 'name' => (string) $category['name']],
+                'nominees' => $byCategory[$id]['nominees'],
+                'votes' => $byCategory[$id]['votes'],
+                'voters' => (int) ($totals[$id]['voters'] ?? 0),
+            ];
+        }
+
+        return Result::ok([
+            'phase' => (string) $edition['phase'],
+            'window' => $presented,
+            'closed' => ($presented['state']['period'] ?? null) === 'closed',
+            'can_close_early' => $this->closeEarlyProblem($edition, $now) === null,
+            'categories' => $categories,
+        ]);
     }
 
     // =========================================================================

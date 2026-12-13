@@ -166,6 +166,11 @@ final class RunoffService {
             return $fail(['decision' => 'Choose keep or void.'], 'validation');
         }
 
+        // Voiding writes a new results revision, and only administrators create revisions.
+        if ($decision === 'void' && (string) ($user['role'] ?? '') !== 'admin') {
+            return $fail(['permission' => 'Only administrators can void a runoff.'], 'forbidden');
+        }
+
         $slug = is_string($input['category'] ?? null) ? strtolower(trim($input['category'])) : '';
         $revision = Input::intIn($input['revision'] ?? null, 1, 999999999);
 
@@ -200,6 +205,10 @@ final class RunoffService {
 
             if ($edition === null) {
                 throw new AwardsException('Edition not found.', 404);
+            }
+
+            if ((string) $context['decision'] === 'void' && (string) ($user['role'] ?? '') !== 'admin') {
+                throw new AwardsException('Only administrators can void a runoff.', 403);
             }
 
             $plan = $this->reviewPlan($edition, (string) $context['category'], (string) $context['decision'], (int) $context['revision']);

@@ -19,4 +19,14 @@ class AnaaPhaseTransition {
                 ':checklist' => $checklist,
             ]);
     }
+
+    /** Oldest first. created_ts is a Unix timestamp, so it never depends on the database time zone. */
+    public function forEdition(int $editionId): array {
+        $stmt = $this->db->prepare('SELECT id, from_phase, to_phase, actor_user_id, actor_label,
+                UNIX_TIMESTAMP(created_at) AS created_ts
+            FROM anaa_phase_transitions WHERE edition_id = :edition_id ORDER BY created_at ASC, id ASC');
+
+        $stmt->execute([':edition_id' => $editionId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

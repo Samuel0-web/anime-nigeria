@@ -636,6 +636,7 @@ final class WinnersService {
             $winner = null;
             $method = null;
             $fallback = null;
+            $selection = null;
             $tied = [];
 
             if ($live && PhaseStatus::windowState($runoff, $now)['period'] !== 'closed') {
@@ -652,6 +653,13 @@ final class WinnersService {
                 // Tied after its runoff (or tied again after a void): the admin_selection fallback decides.
                 $tied = $leaders[$categoryId][$live ? 'runoff' : 'original'] ?? [];
                 $resolution = $resolutions[$categoryId] ?? null;
+                $selection = $resolution !== null && in_array((int) $resolution['selected_nominee_id'], $tied, true)
+                    ? [
+                        'id' => (int) $resolution['selected_nominee_id'],
+                        'title' => $title((int) $resolution['selected_nominee_id']),
+                        'reason' => (string) $resolution['reason'],
+                    ]
+                    : null;
 
                 if ($resolution === null || !in_array((int) $resolution['selected_nominee_id'], $tied, true)) {
                     $fallback = 'none';
@@ -693,6 +701,7 @@ final class WinnersService {
                 'winner' => $winner === null ? null : ['id' => $winner, 'title' => $title($winner), 'method' => $method],
                 'fallback' => $fallback,
                 'tied' => array_map(static fn (int $id): array => ['id' => $id, 'title' => $title($id)], $tied),
+                'selection' => $selection,
             ];
         }
 

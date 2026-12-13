@@ -89,6 +89,19 @@ foreach ($files as $file) {
         $replace($line('+', $green, $name) . $gray(" applied"));
         $ran++;
     } catch (\Throwable $e) {
+        // A database or migration table can exist without migration history (for example,
+        // when restoring or copying a database). Reconcile CREATE TABLE migrations that
+        // already have their table, rather than treating a baseline as an applied migration.
+        if ($e instanceof \PDOException
+            && $e->getCode() === '42S01'
+            && str_contains($name, '_Create')) {
+            $stmt = $db->prepare("INSERT IGNORE INTO migrations (migration) VALUES (?)");
+            $stmt->execute([$name]);
+            $replace($line('+', $green, $name) . $gray(" already exists; recorded"));
+            $ran++;
+            continue;
+        }
+
         $replace($line('x', $red, $name) . $gray(" failed"));
         fwrite(STDERR, $red("    " . $e->getMessage()) . PHP_EOL);
         exit(1);

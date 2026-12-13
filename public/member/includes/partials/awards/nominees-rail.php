@@ -12,18 +12,22 @@
  *     phases: array<string, array{communityPicksDescription: string}>,
  *     communityPicks: list<array{title: string, subtitle: string, category: string, accent: string, image: string|null}>,
  * } $awardsOverview
+ *
+ * @var array<string, mixed> $awards
  */
 
-$phaseKey = $awardsOverview['phase'];
-$phase    = akd_award_phase_config($awardsOverview['phases'], $phaseKey);
-$picks    = $awardsOverview['communityPicks'];
+$picks = $awards['communityPicks'];
+
+if ($picks === []) {
+    return; // Community Picks are admin-curated (Stage 5e). Until there are some, the section is not shown.
+}
 ?>
 <section class="akd-award-section akd-award-section--rail" aria-labelledby="anaa-picks-heading">
     <header class="akd-award-section__header">
         <div class="akd-award-section__heading-group">
             <p class="akd-award-section__eyebrow">Community Highlight</p>
             <h2 class="akd-award-section__title" id="anaa-picks-heading">Community Picks</h2>
-            <p class="akd-award-section__desc"><?= htmlspecialchars($phase['communityPicksDescription']) ?></p>
+            <p class="akd-award-section__desc">The anime, characters and moments the Anime Nigeria community is talking about.</p>
         </div>
     </header>
 
@@ -37,10 +41,14 @@ $picks    = $awardsOverview['communityPicks'];
                         <?php endif; ?>
                         <span class="akd-award-nominee__gradient" aria-hidden="true"></span>
 
-                        <span class="akd-award-nominee__category"><?= htmlspecialchars($pick['category']) ?></span>
+                        <?php if ($pick['category'] !== ''): ?>
+                            <span class="akd-award-nominee__category"><?= htmlspecialchars($pick['category']) ?></span>
+                        <?php endif; ?>
                         <span class="akd-award-nominee__body">
                             <span class="akd-award-nominee__title"><?= htmlspecialchars($pick['title']) ?></span>
-                            <span class="akd-award-nominee__subtitle"><?= htmlspecialchars($pick['subtitle']) ?></span>
+                            <?php if ($pick['subtitle'] !== ''): ?>
+                                <span class="akd-award-nominee__subtitle"><?= htmlspecialchars($pick['subtitle']) ?></span>
+                            <?php endif; ?>
                         </span>
                     </div>
                 </li>

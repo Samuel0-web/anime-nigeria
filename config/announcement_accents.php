@@ -11,14 +11,14 @@
  * Nothing else changes.
  */
 return [
-    'gold'    => ['label' => 'Gold',    'hex' => '#DF9A1B'],
-    'teal'    => ['label' => 'Teal',    'hex' => '#6BBFBA'],
-    'violet'  => ['label' => 'Violet',  'hex' => '#A88CD8'],
-    'ember'   => ['label' => 'Ember',   'hex' => '#E0935F'],
-    'crimson' => ['label' => 'Crimson', 'hex' => '#D73B5D'],
-    'sakura'  => ['label' => 'Sakura',  'hex' => '#E8A3B3'],
-    'sky'     => ['label' => 'Sky',     'hex' => '#6AA9E0'],
-    'lime'    => ['label' => 'Lime',    'hex' => '#9AC96B'],
-    'indigo'  => ['label' => 'Indigo',  'hex' => '#7D86E8'],
-    'slate'   => ['label' => 'Slate',   'hex' => '#8F9AA8'],
+	'gold'    => ['label' => 'Gold',    'hex' => '#DF9A1B'],
+	'teal'    => ['label' => 'Teal',    'hex' => '#6BBFBA'],
+	'violet'  => ['label' => 'Violet',  'hex' => '#A88CD8'],
+	'ember'   => ['label' => 'Ember',   'hex' => '#E0935F'],
+	'crimson' => ['label' => 'Crimson', 'hex' => '#D73B5D'],
+	'sakura'  => ['label' => 'Sakura',  'hex' => '#E8A3B3'],
+	'sky'     => ['label' => 'Sky',     'hex' => '#6AA9E0'],
+	'lime'    => ['label' => 'Lime',    'hex' => '#9AC96B'],
+	'indigo'  => ['label' => 'Indigo', 'hex' => '#7D86E8'],
+	'slate'   => ['label' => 'Slate',  'hex' => '#8F9AA8'],
 ];

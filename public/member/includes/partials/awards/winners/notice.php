@@ -1,22 +1,19 @@
 <?php
+/** @var array<string, mixed> $awards */
 /**
- * Shown when the current phase does not yet reveal winners. The status
- * message itself lives in hero.php; this partial keeps the page
- * populated with a category preview rather than an empty gap.
- *
- * Expects the following to be defined by the parent view (winners.php):
- *
- * @var array{
- *     categories: list<array{name: string, accent: string, image: string|null}>,
- * } $awardsOverview
+ * Shown when winners are not revealed. Expects $awards from the parent view. Not shown without categories.
  */
 
-$categories = $awardsOverview['categories'];
+$categories = $awards['categories'];
+
+if ($categories === []) {
+    return;
+}
 ?>
 <section class="akd-award-section" aria-labelledby="anaa-winners-preview-heading">
     <header class="akd-award-section__header">
         <div class="akd-award-section__heading-group">
-            <p class="akd-award-section__eyebrow">The Nine Categories</p>
+            <p class="akd-award-section__eyebrow">The <?= htmlspecialchars(akd_award_plural(count($categories), 'Category', 'Categories')) ?></p>
             <h2 class="akd-award-section__title" id="anaa-winners-preview-heading">What's up for the win</h2>
             <p class="akd-award-section__desc">Winners are revealed once the award season reaches its final stage.</p>
         </div>

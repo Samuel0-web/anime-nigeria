@@ -27,7 +27,7 @@ return [
     'name'      => 'Anime Nigeria Community Awards',
     'shortName' => 'ANCA',
     'edition'   => 2026,
-    'phase'     => 'winners', // coming_soon | nominations | voting | winners
+    'phase'     => 'nominations', // coming_soon | nominations | voting | winners
 
     'description' => 'ANCA is where the Anime Nigeria community recognises its own: the admins, the members, and the personalities who make the community what it is.',
 

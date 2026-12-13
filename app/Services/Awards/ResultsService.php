@@ -51,7 +51,7 @@ final class ResultsService {
     /** The first calculation, once voting has closed. Idempotent: a second call returns the existing revision. */
     public function calculate(int $editionId, array $user, ?DateTimeImmutable $now = null): array {
         return Result::run(function () use ($editionId, $user, $now): array {
-            Guard::staff($user);
+            self::assertAdmin($user);
             $now ??= DailyWindow::now();
 
             return Database::transaction(function () use ($editionId, $user, $now): array {
@@ -97,7 +97,7 @@ final class ResultsService {
      */
     public function calculateAfterRunoffs(int $editionId, array $user, ?DateTimeImmutable $now = null): array {
         return Result::run(function () use ($editionId, $user, $now): array {
-            Guard::staff($user);
+            self::assertAdmin($user);
             $now ??= DailyWindow::now();
 
             return Database::transaction(function () use ($editionId, $user, $now): array {
@@ -379,6 +379,15 @@ final class ResultsService {
     // =========================================================================
     // Internals
     // =========================================================================
+    /** Only administrators calculate results. Moderators keep every other Awards action. */
+    private static function assertAdmin(array $user): void {
+        Guard::staff($user);
+
+        if ((string) ($user['role'] ?? '') !== 'admin') {
+            throw new AwardsException('Only administrators can calculate results.', 403);
+        }
+    }
+    
     /**
      * @param array<int, int> $votes nominee id => votes
      * @param array<int, int> $voters nominee id => distinct voters

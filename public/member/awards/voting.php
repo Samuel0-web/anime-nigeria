@@ -1,6 +1,11 @@
 <?php
+$awards = require __DIR__ . '/../includes/data/awards-view.php';
+$awardsYear = $awards['edition']['year'] ?? null;
+
 $page_title       = "ANAA Voting";
-$page_description = "Cast your vote for the 2026 ANAA.";
+$page_description = $awardsYear !== null
+    ? "Cast your vote for ANAA {$awardsYear}."
+    : "Voting for the Anime Nigeria Anime Awards.";
 
 $breadcrumbs = [
     ['label' => 'Dashboard', 'url' => '/dashboard'],
@@ -11,13 +16,15 @@ $breadcrumbs = [
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/data/awards-support.php';
 
-$awardsOverview = require __DIR__ . '/../includes/data/awards-data.php';
-$votingPage     = akd_award_voting_page_config($awardsOverview['phases'], $awardsOverview['phase']);
+$votingPage = $awards['copy']['voting'];
+$ballotOpen = !empty($votingPage['active']);
 ?>
 
 <main class="akd-content">
-    <div class="akd-anaa akd-award-container<?= !empty($votingPage['formActive']) ? ' akd-award-container--voting' : '' ?>">
-        <?php if (!empty($votingPage['formActive'])): ?>
+    <div class="akd-anaa akd-award-container<?= $ballotOpen ? ' akd-award-container--voting' : '' ?>">
+        <?php require __DIR__ . '/../includes/partials/awards/voting/runoffs.php'; ?>
+
+        <?php if ($ballotOpen): ?>
             <?php require __DIR__ . '/../includes/partials/awards/voting/experience.php'; ?>
         <?php else: ?>
             <?php require __DIR__ . '/../includes/partials/awards/voting/closed.php'; ?>

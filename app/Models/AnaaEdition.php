@@ -143,6 +143,12 @@ class AnaaEdition {
         $this->db->prepare($sql)->execute([':id' => $id]);
     }
 
+    /** Winners to archived in one write. Never stores 0 in is_active. $at is UTC. */
+    public function archive(int $id, string $at): void {
+        $this->db->prepare("UPDATE anaa_editions SET phase = 'archived', archived_at = :at, is_active = NULL WHERE id = :id")
+            ->execute([':at' => $at, ':id' => $id]);
+    }
+
     /** $at is a UTC 'Y-m-d H:i:s'. */
     public function setWinnersPublished(int $id, string $at): void {
         $this->db->prepare('UPDATE anaa_editions SET winners_published_at = :at WHERE id = :id')

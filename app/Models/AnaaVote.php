@@ -39,6 +39,26 @@ class AnaaVote {
     }
 
     /**
+     * The member's most recent saved vote in each category of the edition (the latest vote_day wins). One row per
+     * category: the unique key allows a single vote per category per day.
+     *
+     * @return list<array{category_id: int|string, official_nominee_id: int|string}>
+     */
+    public function latestForUser(int $editionId, int $userId): array {
+        $stmt = $this->db->prepare('SELECT v.category_id, v.official_nominee_id FROM anaa_votes v
+            INNER JOIN (SELECT category_id, MAX(vote_day) AS last_day FROM anaa_votes
+                WHERE edition_id = :inner_edition AND user_id = :inner_user GROUP BY category_id) m
+                ON m.category_id = v.category_id AND m.last_day = v.vote_day
+            WHERE v.edition_id = :edition_id AND v.user_id = :user_id');
+        $stmt->execute([
+            ':inner_edition' => $editionId, ':inner_user' => $userId,
+            ':edition_id' => $editionId, ':user_id' => $userId,
+        ]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
      * The member's current standing straight from the users table. Read inside the voting transaction,
      * so a ban that committed after the request began is still seen.
      */
@@ -115,7 +135,6 @@ class AnaaVote {
         $stmt = $this->db->prepare('SELECT 1 FROM anaa_votes
             WHERE edition_id = :edition_id AND category_id = :category_id AND user_id = :user_id LIMIT 1');
         $stmt->execute([':edition_id' => $editionId, ':category_id' => $categoryId, ':user_id' => $userId]);
-
         return $stmt->fetchColumn() !== false;
     }
 }

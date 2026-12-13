@@ -157,7 +157,11 @@ final class NominationReviewService {
         return Result::ok([
             'phase' => (string) $edition['phase'],
             'state' => $generated ? 'final' : 'live',
-            'window' => $state,
+            'window' => $state === null ? null : $state + [
+                'opens_at' => self::iso((string) $window['opens_at']),
+                'closes_at' => self::iso((string) $window['closes_at']),
+                'closed_early_at' => self::iso($window['closed_early_at'] ?? null),
+            ],
             'generated_at' => self::iso($generatedAt),
             'confirmed' => $confirmed,
             'confirmed_at' => $confirmed ? self::iso((string) $window['review_confirmed_at']) : null,

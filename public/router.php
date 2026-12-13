@@ -291,6 +291,8 @@ $routes = [
     '/admin/bug-reports'                     => 'admin/bug-reports.php',
     '/admin/settings'                        => 'admin/settings.php',
     '/admin/audit-logs'                      => 'admin/audit-logs.php',
+    '/admin/awards/anaa'                     => 'admin/awards/anaa.php',
+    '/admin/awards/anaa/{section}'           => 'admin/awards/anaa.php',
 ];
 
 /*
