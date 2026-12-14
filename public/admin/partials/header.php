@@ -148,12 +148,19 @@ $navGroups = [
             ],
         ],
         [
+            'label' => 'Community Awards',
+            'icon' => 'fa-solid fa-award',
+            'url' => null,
+            'children' => [
+                ['label' => 'Setup', 'url' => '/admin/awards/anca/setup'],
+            ],
+        ],
+        [
             'label' => 'Community',
             'icon' => 'fa-solid fa-people-group',
             'url' => null,
             'children' => [
                 ['label' => 'Challenges', 'url' => '/admin/challenges'],
-                ['label' => 'Community Awards', 'url' => '/admin/awards/anca'],
             ],
         ],
     ],

@@ -10,6 +10,7 @@ use App\Models\AnaaEdition;
 use App\Models\AnaaOutbox;
 use App\Models\AnaaPhaseWindow;
 use App\Models\AnaaRunoff;
+use App\Services\SystemConfigService;
 use DateTimeImmutable;
 
 /**
@@ -50,17 +51,25 @@ final class CommsReport {
             Guard::staff($user);
             $now ??= DailyWindow::now();
             $at = $now->format(DailyWindow::DATETIME_FORMAT);
-            $limits = CommsSender::envLimits();
+            $limitView = SystemConfigService::make()->mailLimitsView();
+            $limits = [
+                'daily' => (int) $limitView['daily'],
+                'reserved' => (int) $limitView['reserved'],
+                'per_run' => (int) $limitView['per_run'],
+            ];
             $campaign = max(0, $limits['daily'] - $limits['reserved']);
             $sent = $this->outbox->sentSince('email', $now->modify('-24 hours')->format(DailyWindow::DATETIME_FORMAT));
             $zero = ['sent' => 0, 'skipped' => 0, 'failed' => 0, 'pending' => 0];
             $payload = [
                 'now' => $now->format(self::ISO),
                 'edition' => null,
+                'admin' => ($user['role'] ?? '') === 'admin',
                 'mail' => [
                     'daily' => $limits['daily'], 'reserved' => $limits['reserved'], 'campaign' => $campaign,
                     'per_run' => $limits['per_run'], 'sent_24h' => $sent, 'remaining' => max(0, $campaign - $sent),
                     'waiting' => $this->outbox->dueCount('email', $at),
+                    'source' => (string) $limitView['source'], 'status' => (string) $limitView['status'],
+                    'updated_at' => $limitView['updated_at'], 'updated_by' => $limitView['updated_by'],
                 ],
                 'totals' => ['email' => $zero, 'in_app' => $zero],
                 'history' => [],

@@ -45,6 +45,11 @@ const pageModules = {
             initAnaaResults()
         ),
 
+    "anca-setup": () =>
+        import("./admin/anca-setup").then(({ initAncaSetup }) =>
+            initAncaSetup()
+        ),
+
     blog: () =>
         import("./admin/blog").then(({ initAdminBlog }) =>
             initAdminBlog()

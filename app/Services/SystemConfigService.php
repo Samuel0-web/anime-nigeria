@@ -27,9 +27,9 @@ final class SystemConfigService {
     public const SMTP = 'smtp';
     public const MAINTENANCE = 'maintenance';
     public const GOOGLE = 'google_oauth';
+    public const ANAA_MAIL = 'anaa_mail';
 
     private const GOOGLE_SECRET_CONTEXT = 'system_settings:google_oauth';
-
     private const DEFAULT_MAINTENANCE_MESSAGE = 'We are making improvements and will be back shortly. Thank you for your patience.';
     private const MAINTENANCE_MESSAGE_MAX = 500;
 
@@ -876,6 +876,187 @@ final class SystemConfigService {
             if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
                 return 'This host points to a private or reserved address, which is not allowed.';
             }
+        }
+
+        return null;
+    }
+    // =========================================================================
+    // ANAA communications mail limits
+    // =========================================================================
+    public function mailLimitsEffective(): array {
+        $row = $this->settings->find(self::ANAA_MAIL);
+
+        if ($row === null) {
+            return $this->mailLimitsFromEnvironment();
+        }
+
+        try {
+            return $this->readMailLimitsOverride($row);
+        } catch (\Throwable) {
+            // An unreadable saved override is not silently replaced at send time.
+            throw new \RuntimeException('Saved ANAA mail limits are unreadable.');
+        }
+    }
+
+    public function mailLimitsView(): array {
+        $env = $this->mailLimitsFromEnvironment();
+        $row = $this->settings->find(self::ANAA_MAIL);
+
+        if ($row === null) {
+            return $env + [
+                'source' => 'environment',
+                'status' => 'default',
+                'updated_at' => null,
+                'updated_by' => null,
+            ];
+        }
+
+        try {
+            $limits = $this->readMailLimitsOverride($row);
+            $status = 'configured';
+        } catch (\Throwable) {
+            $limits = $env;
+            $status = 'unreadable';
+        }
+
+        $updater = $row['updated_by'] !== null ? $this->users->findById((int) $row['updated_by']) : false;
+
+        return $limits + [
+            'source' => 'database',
+            'status' => $status,
+            'updated_at' => gmdate('Y-m-d\TH:i:s\Z', (int) $row['updated_ts']),
+            'updated_by' => $updater === false ? null : (string) $updater['fullname'],
+        ];
+    }
+
+    public function prepareMailLimitsUpdate(array $input): array {
+        $current = $this->mailLimitsView();
+        $errors = [];
+
+        $daily = $this->integerField($input, 'daily');
+        $reserved = $this->integerField($input, 'reserved');
+        $perRun = $this->integerField($input, 'per_run');
+
+        if ($daily === null || $daily < 1 || $daily > 100000) {
+            $errors['daily'] = 'Enter a daily limit from 1 to 100,000.';
+        }
+
+        if ($reserved === null || $reserved < 0 || $reserved >= ($daily ?? 0)) {
+            $errors['reserved'] = 'Enter a reserved amount below the daily limit.';
+        }
+
+        if ($perRun === null || $perRun < 1 || $perRun > 1000) {
+            $errors['per_run'] = 'Enter a per-run limit from 1 to 1,000.';
+        }
+
+        if (!$errors && $daily === (int) $current['daily']
+            && $reserved === (int) $current['reserved']
+            && $perRun === (int) $current['per_run']) {
+            $errors['general'] = 'There are no changes to save.';
+        }
+
+        if ($errors) {
+            return ['errors' => $errors, 'reason' => 'validation'];
+        }
+
+        $limits = ['daily' => $daily, 'reserved' => $reserved, 'per_run' => $perRun];
+
+        return ['errors' => [], 'context' => [
+            'limits' => $limits,
+            'previous' => [
+                'daily' => (int) $current['daily'],
+                'reserved' => (int) $current['reserved'],
+                'per_run' => (int) $current['per_run'],
+            ],
+        ]];
+    }
+
+    public function commitMailLimitsUpdate(array $context, int $adminId): array {
+        $limits = $context['limits'];
+        $previous = $context['previous'];
+
+        $this->settings->save(self::ANAA_MAIL, json_encode($limits, JSON_THROW_ON_ERROR), null, $adminId);
+
+        $changed = [];
+        foreach (['daily', 'reserved', 'per_run'] as $key) {
+            if ($limits[$key] !== $previous[$key]) {
+                $changed[] = $key;
+            }
+        }
+
+        if ($previous === $this->mailLimitsFromEnvironment()) {
+            $changed[] = 'source';
+        }
+
+        $labels = [
+            'daily' => 'Rolling email daily limit',
+            'reserved' => 'Reserved security email allowance',
+            'per_run' => 'Emails allowed per dispatcher run',
+            'source' => 'Mail limits are now stored in the admin console instead of the server environment',
+        ];
+
+        return [
+            'summary' => array_values(array_map(static fn (string $key): string => $labels[$key], array_unique($changed))),
+            'metadata' => ['changed' => array_values(array_unique($changed)), 'reason' => 'admin_update'],
+        ];
+    }
+
+    public function prepareMailLimitsReset(): array {
+        $row = $this->settings->find(self::ANAA_MAIL);
+
+        if ($row === null) {
+            return ['errors' => ['general' => 'There are no saved mail limits to reset.'], 'reason' => 'validation'];
+        }
+
+        return ['errors' => [], 'context' => null];
+    }
+
+    public function commitMailLimitsReset(): array {
+        $this->settings->delete(self::ANAA_MAIL);
+
+        return [
+            'summary' => ['Saved ANAA mail limits were removed. The server environment defaults now apply.'],
+            'metadata' => ['reason' => 'reset'],
+        ];
+    }
+
+    private function mailLimitsFromEnvironment(): array {
+        return [
+            'daily' => max(0, (int) Config::get('ANAA_MAIL_DAILY_LIMIT', 450)),
+            'reserved' => max(0, (int) Config::get('ANAA_MAIL_RESERVED', 100)),
+            'per_run' => max(1, (int) Config::get('ANAA_MAIL_PER_RUN', 20)),
+        ];
+    }
+
+    private function readMailLimitsOverride(array $row): array {
+        $stored = json_decode((string) $row['settings'], true);
+
+        if (!is_array($stored)
+            || !isset($stored['daily'], $stored['reserved'], $stored['per_run'])
+            || !is_int($stored['daily']) || !is_int($stored['reserved']) || !is_int($stored['per_run'])
+            || $stored['daily'] < 1 || $stored['daily'] > 100000
+            || $stored['reserved'] < 0 || $stored['reserved'] >= $stored['daily']
+            || $stored['per_run'] < 1 || $stored['per_run'] > 1000
+        ) {
+            throw new \RuntimeException('Saved ANAA mail limits are unreadable.');
+        }
+
+        return [
+            'daily' => $stored['daily'],
+            'reserved' => $stored['reserved'],
+            'per_run' => $stored['per_run'],
+        ];
+    }
+
+    private function integerField(array $input, string $key): ?int {
+        $value = $input[$key] ?? null;
+
+        if (is_int($value)) {
+            return $value;
+        }
+
+        if (is_string($value) && preg_match('/^\d+$/', trim($value))) {
+            return (int) trim($value);
         }
 
         return null;

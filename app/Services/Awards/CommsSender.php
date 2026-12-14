@@ -17,6 +17,7 @@ use App\Models\AnaaPhaseWindow;
 use App\Models\AnaaRunoff;
 use App\Models\UserPreference;
 use App\Services\NotificationService;
+use App\Services\SystemConfigService;
 use DateTimeImmutable;
 use PDO;
 
@@ -80,12 +81,14 @@ final class CommsSender {
         return new self(Database::connection(), new Mail(new SmtpMailer(), $appUrl), $appUrl, self::envLimits());
     }
 
-    /** The caps from .env. Also shown, read-only, on the admin Communications tab. */
+    /** The effective caps: a saved admin override, otherwise the server environment defaults. */
     public static function envLimits(): array {
+        $limits = SystemConfigService::make()->mailLimitsEffective();
+
         return [
-            'daily' => (int) Config::get('ANAA_MAIL_DAILY_LIMIT', 450),
-            'reserved' => (int) Config::get('ANAA_MAIL_RESERVED', 100),
-            'per_run' => (int) Config::get('ANAA_MAIL_PER_RUN', 20),
+            'daily' => (int) $limits['daily'],
+            'reserved' => (int) $limits['reserved'],
+            'per_run' => (int) $limits['per_run'],
         ];
     }
 

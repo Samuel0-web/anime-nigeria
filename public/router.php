@@ -293,6 +293,8 @@ $routes = [
     '/admin/audit-logs'                      => 'admin/audit-logs.php',
     '/admin/awards/anaa'                     => 'admin/awards/anaa.php',
     '/admin/awards/anaa/{section}'           => 'admin/awards/anaa.php',
+    '/admin/awards/anca'                     => 'admin/awards/anca.php',
+    '/admin/awards/anca/{section}'           => 'admin/awards/anca.php',
 ];
 
 /*

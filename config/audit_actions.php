@@ -15,6 +15,8 @@ return [
         'anaa_edition' => 'ANAA edition',
         'anaa_category' => 'ANAA category',
         'anaa_entry' => 'ANAA catalogue entry',
+        'anca_edition' => 'ANCA edition',
+        'anca_category' => 'ANCA category',
     ],
 
     'actions' => [
@@ -83,5 +85,14 @@ return [
         'anaa.pick.updated' => ['label' => 'Community Pick changed', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'entry_id', 'title', 'changed']],
         'anaa.pick.removed' => ['label' => 'Community Pick removed', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'entry_id', 'title']],
         'anaa.pick.reordered' => ['label' => 'Community Picks reordered', 'resource' => 'anaa_edition', 'metadata' => ['award_year', 'count']],
+
+        'anca.edition.created' => ['label' => 'Community Awards edition created', 'resource' => 'anca_edition', 'metadata' => ['award_year']],
+        'anca.edition.updated' => ['label' => 'Community Awards edition settings changed', 'resource' => 'anca_edition', 'metadata' => ['award_year', 'changed']],
+        'anca.period.updated' => ['label' => 'Community Awards period dates changed', 'resource' => 'anca_edition', 'metadata' => ['award_year', 'kind', 'first_day', 'last_day', 'previous_first_day', 'previous_last_day']],
+        'anca.phase.transitioned' => ['label' => 'Community Awards phase changed', 'resource' => 'anca_edition', 'metadata' => ['award_year', 'from_phase', 'to_phase']],
+        'anca.category.created' => ['label' => 'Community Awards category created', 'resource' => 'anca_category', 'metadata' => ['award_year', 'slug', 'eligibility']],
+        'anca.category.updated' => ['label' => 'Community Awards category changed', 'resource' => 'anca_category', 'metadata' => ['award_year', 'slug', 'changed']],
+        'anca.category.deleted' => ['label' => 'Community Awards category deleted', 'resource' => 'anca_category', 'metadata' => ['award_year', 'slug']],
+        'anca.category.reordered' => ['label' => 'Community Awards categories reordered', 'resource' => 'anca_edition', 'metadata' => ['award_year', 'count']],
     ],
 ];

@@ -16,6 +16,7 @@ use App\Services\Awards\CommunityPickService;
 use App\Services\Awards\HistoryService;
 use App\Services\Awards\CommsReport;
 use App\Services\Awards\ArchiveService;
+use App\Services\SystemConfigService;
 
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
@@ -123,6 +124,78 @@ try {
 
     if ($segments === ['communications'] && $method === 'GET') {
         $send(CommsReport::make()->view($user));
+    }
+
+    if ($segments === ['communications', 'limits']) {
+        if (($user['role'] ?? '') !== 'admin') {
+            $respond(403, ['success' => false, 'message' => 'Only administrators can change ANAA mail limits.']);
+        }
+
+        $session = $auth->currentLoginSession();
+
+        if ($session === null) {
+            $respond(401, ['success' => false, 'message' => 'Unauthorized.']);
+        }
+
+        $service = SystemConfigService::make();
+
+        if ($method === 'PUT') {
+            $body = $readJson();
+            $result = ProtectedChangeService::make()->execute(
+                $user,
+                (int) $session['id'],
+                'anaa.mail_limits.update',
+                $stepUpToken,
+                'anaa.mail_limits.updated',
+                'anaa_edition',
+                'communications',
+                static fn () => $service->prepareMailLimitsUpdate($body),
+                static fn (array $context) => $service->commitMailLimitsUpdate($context, (int) $user['id'])
+            );
+
+            if (!empty($result['success'])) {
+                $respond(200, ['success' => true, 'notification' => $result['notification'] ?? null,
+                    'data' => CommsReport::make()->view($user)]);
+            }
+
+            $payload = ['success' => false];
+            foreach (['code', 'message', 'errors'] as $key) {
+                if (isset($result[$key])) {
+                    $payload[$key] = $result[$key];
+                }
+            }
+            $respond((int) ($result['status'] ?? 422), $payload);
+        }
+
+        if ($method === 'DELETE') {
+            $result = ProtectedChangeService::make()->execute(
+                $user,
+                (int) $session['id'],
+                'anaa.mail_limits.reset',
+                $stepUpToken,
+                'anaa.mail_limits.reset',
+                'anaa_edition',
+                'communications',
+                static fn () => $service->prepareMailLimitsReset(),
+                static fn () => $service->commitMailLimitsReset()
+            );
+
+            if (!empty($result['success'])) {
+                $respond(200, ['success' => true, 'notification' => $result['notification'] ?? null,
+                    'data' => CommsReport::make()->view($user)]);
+            }
+
+            $payload = ['success' => false];
+            foreach (['code', 'message', 'errors'] as $key) {
+                if (isset($result[$key])) {
+                    $payload[$key] = $result[$key];
+                }
+            }
+            $respond((int) ($result['status'] ?? 422), $payload);
+        }
+
+        header('Allow: GET, PUT, DELETE');
+        $respond(405, ['success' => false, 'message' => 'Method not allowed.']);
     }
 
     // ---- /editions ------------------------------------------------------------

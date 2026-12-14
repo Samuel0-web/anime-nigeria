@@ -1168,3 +1168,27 @@ button.akd-aw-badge {
     .akd-aw-cand__title,
     .akd-aw-cand__sub { display: block; }
 }
+
+// ---- Community Awards Setup: read-only details ------------------------------------------------
+.akd-aw-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-sm;
+    margin: 0;
+
+    dt { font-size: $fs-xs; color: $white-faint; }
+
+    dd {
+        margin: 2px 0 0;
+        font-size: $fs-sm;
+        color: $white-muted;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    @container aw (min-width: 40rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        &__wide { grid-column: 1 / -1; }
+    }
+}

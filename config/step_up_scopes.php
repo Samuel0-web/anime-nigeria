@@ -124,4 +124,20 @@ return [
         'did' => 'archived the edition',
         'roles' => ['admin'],
     ],
+    'anaa.mail_limits.update' => [
+        'label' => 'Change ANAA email limits',
+        'verb' => 'change the Anime Awards email delivery limits',
+        'area' => 'Anime Awards',
+        'notice' => 'award',
+        'did' => 'changed the Anime Awards email delivery limits',
+        'roles' => ['admin'],
+    ],
+    'anaa.mail_limits.reset' => [
+        'label' => 'Reset ANAA email limits',
+        'verb' => 'reset the Anime Awards email delivery limits to the server defaults',
+        'area' => 'Anime Awards',
+        'notice' => 'award',
+        'did' => 'reset the Anime Awards email delivery limits',
+        'roles' => ['admin'],
+    ],
 ];
